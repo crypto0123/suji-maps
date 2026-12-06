@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>転職エージェント数字比較 — 求人数の「数え方」から読む10社データ</title>
+<meta name="description" content="転職エージェント10社の求人数を、採用予定人数／求人票・公開／非公開・確認時点の定義つきで併記。ランキングではなく、数字の読み方を比べるサイト。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+--bg:#f4f3ef;
+--bg2:#eceae3;
+--surface:#ffffff;
+--surface2:#f8f7f2;
+--ink:#171a1e;
+--ink2:#3d434b;
+--ink3:#6b7280;
+--line:#d8d4c8;
+--line2:#b9b3a2;
+--navy:#14365e;
+--navy2:#0e2a4a;
+--accent:#c2410c;
+--accent-bg:#fff1e6;
+--amber:#92400e;
+--amber-bg:#fef3c7;
+--red:#b91c1c;
+--red-bg:#fef2f2;
+--green:#166534;
+--green-bg:#f0fdf4;
+--blue-bg:#eff6ff;
+--mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#101214;
+--bg2:#16191d;
+--surface:#1a1e24;
+--surface2:#20252d;
+--ink:#e8e6e0;
+--ink2:#c3c8cf;
+--ink3:#9aa1ab;
+--line:#333a44;
+--line2:#4a525e;
+--navy:#7fb0e6;
+--navy2:#a8c8ef;
+--accent:#fb923c;
+--accent-bg:#2c1e12;
+--amber:#fbbf24;
+--amber-bg:#2a2110;
+--red:#f87171;
+--red-bg:#2b1414;
+--green:#4ade80;
+--green-bg:#12251a;
+--blue-bg:#16233a;
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--navy);text-underline-offset:2px}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+@media(min-width:760px){.wrap{padding:0 22px}}
+
+/* PR bar */
+.prbar{background:repeating-linear-gradient(-45deg,#111 0 14px,#1c1c1c 14px 28px);color:#fff}
+.prbar-in{max-width:1180px;margin:0 auto;padding:9px 14px;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55}
+.pr-tag{flex:none;background:#facc15;color:#111;font-weight:900;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:2px;margin-top:1px}
+.prbar b{color:#fde68a}
+
+/* top meta strip */
+.masthead{background:var(--navy2);color:#fff}
+@media (prefers-color-scheme: dark){.masthead{background:#0b1524}}
+.masthead-in{max-width:1180px;margin:0 auto;padding:18px 14px 14px}
+@media(min-width:760px){.masthead-in{padding:26px 22px 18px}}
+.masthead .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#fbbf24;text-transform:uppercase}
+.masthead h1{margin:6px 0 6px;font-size:clamp(24px,5.2vw,40px);line-height:1.15;font-weight:900;letter-spacing:.01em}
+.masthead h1 .thin{font-weight:500;font-size:.52em;display:block;margin-top:6px;color:#cbd5e1;letter-spacing:0;line-height:1.5}
+.mast-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mast-meta span{font-family:var(--mono);font-size:11.5px;border:1px solid rgba(255,255,255,.35);padding:3px 8px;border-radius:2px;color:#e2e8f0;background:rgba(255,255,255,.06)}
+.mast-meta span b{color:#fff}
+
+/* sticky nav */
+.snav{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:2px solid var(--navy);box-shadow:0 1px 0 var(--line)}
+.snav-in{max-width:1180px;margin:0 auto;padding:0 8px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.snav-in::-webkit-scrollbar{display:none}
+.snav a{flex:none;display:flex;align-items:center;min-height:42px;padding:0 11px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.snav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:18px 0 10px}
+section{margin:0 0 26px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:3px double var(--line2);padding-bottom:6px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--navy);padding:2px 7px;border-radius:2px}
+@media (prefers-color-scheme: dark){.sec-head .no{color:#0b1524}}
+.sec-head h2{margin:0;font-size:19px;font-weight:900;line-height:1.3}
+.sec-head p{margin:0;font-size:12px;color:var(--ink3);flex-basis:100%}
+@media(min-width:760px){.sec-head p{flex-basis:auto;margin-left:auto;text-align:right}}
+h3{font-size:15px;font-weight:900;margin:18px 0 8px}
+p{margin:0 0 10px}
+.small{font-size:12px;color:var(--ink2)}
+.tiny{font-size:11.5px;color:var(--ink3)}
+ul.tight{margin:6px 0 10px;padding-left:18px}
+ul.tight li{margin:2px 0}
+
+/* alert / note boxes — flat, bordered, no radius soup */
+.box{border:1px solid var(--line2);background:var(--surface);padding:12px 14px}
+.box.warn{border:2px solid var(--red);background:var(--red-bg)}
+.box.note{border-left:5px solid var(--amber);background:var(--amber-bg)}
+.box.info{border-left:5px solid var(--navy);background:var(--blue-bg)}
+.box h3{margin-top:0}
+.box .box-title{font-weight:900;font-size:13.5px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:1px 6px;border:1px solid currentColor;border-radius:2px;vertical-align:1px;white-space:nowrap}
+.tag.red{color:var(--red)}.tag.amber{color:var(--amber)}.tag.green{color:var(--green)}.tag.navy{color:var(--navy)}.tag.accent{color:var(--accent)}
+
+.grid2{display:grid;gap:12px}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;gap:12px}
+@media(min-width:820px){.grid3{grid-template-columns:repeat(3,1fr)}}
+
+/* counting-method cards */
+.method{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--navy);padding:12px 14px}
+.method .m-no{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.1em}
+.method h3{margin:4px 0 6px;font-size:15.5px}
+.method p{font-size:12.5px;color:var(--ink2)}
+.method .ex{font-family:var(--mono);font-size:11.5px;background:var(--surface2);border:1px dashed var(--line2);padding:7px 9px;margin-top:8px;line-height:1.6}
+
+/* definition table (dl style) */
+table{border-collapse:collapse;width:100%;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;font-size:12.5px;line-height:1.55}
+th{background:var(--surface2);font-weight:700;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl-caption{font-size:11.5px;color:var(--ink3);margin:6px 0 0}
+
+/* main comparison table */
+.cmp-wrap{border:1px solid var(--line2);background:var(--surface)}
+.cmp-table th{position:sticky;top:44px;background:var(--navy2);color:#fff;border-color:var(--navy2);z-index:2}
+@media (prefers-color-scheme: dark){.cmp-table th{background:#0b1524}}
+.cmp-table td:first-child{min-width:150px}
+.co-name{font-weight:900;font-size:13.5px;line-height:1.35}
+.co-type{font-size:11px;color:var(--ink3);font-family:var(--mono)}
+.jobs{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--navy);line-height:1.45}
+.jobs-sub{font-family:var(--mono);font-size:11px;color:var(--ink2);font-weight:400;display:block;margin-top:2px}
+.flag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--red);border:1px solid var(--red);padding:0 5px;border-radius:2px;margin-top:3px}
+.cmp-table tr[data-hidden="true"]{display:none}
+
+/* mobile: table -> stacked blocks (no horizontal scroll) */
+@media(max-width:759px){
+.cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table td{display:block;width:100%}
+.cmp-table thead{display:none}
+.cmp-table tr{border-bottom:3px solid var(--line2);padding:10px 4px 6px}
+.cmp-table td{border:none;padding:3px 10px}
+.cmp-table td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink3);margin-bottom:1px}
+.cmp-table td:first-child::before{display:none}
+}
+
+/* filters */
+.filters{background:var(--surface);border:1px solid var(--line2);padding:12px 14px;margin-bottom:12px}
+.f-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.f-row:last-child{margin-bottom:0}
+.f-label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink3);width:64px;flex:none}
+.fbtn{min-height:38px;padding:6px 13px;font-size:12.5px;font-weight:700;background:var(--surface2);color:var(--ink2);border:1px solid var(--line2);border-radius:999px}
+.fbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.fbtn[aria-pressed="true"]{color:#0b1524;background:var(--navy)}}
+.f-count{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:700}
+
+/* checker */
+.checker{background:var(--surface);border:2px solid var(--navy);padding:14px}
+.checker select{width:100%;min-height:44px;font-size:14px;font-family:inherit;padding:8px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:4px}
+.checker-grid{display:grid;gap:0;margin-top:12px;border:1px solid var(--line)}
+@media(min-width:760px){.checker-grid{grid-template-columns:repeat(4,1fr)}}
+.checker-cell{padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface2)}
+@media(min-width:760px){.checker-cell{border-bottom:none;border-right:1px solid var(--line)}.checker-cell:last-child{border-right:none}}
+.checker-cell .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3);display:block;margin-bottom:3px}
+.checker-cell .v{font-weight:700;font-size:13.5px;line-height:1.5}
+.checker-cell .v.mono{font-size:12.5px}
+
+/* free-flow diagram */
+.flow{display:grid;gap:10px}
+@media(min-width:820px){.flow{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.flow-node{background:var(--surface);border:1px solid var(--line2);padding:12px 14px}
+.flow-node .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:700}
+.flow-node h4{margin:3px 0 5px;font-size:15px}
+.flow-node p{font-size:12.5px;color:var(--ink2);margin:0}
+.flow-arrow{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--navy);font-size:12px;text-align:center;padding:2px 6px}
+.flow-arrow small{display:block;font-weight:400;color:var(--ink3);font-size:10.5px}
+
+/* company detail cards */
+.co-card{background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.co-card[data-hidden="true"]{display:none}
+.co-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:11px 14px 9px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.co-head .idx{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.co-head h3{margin:0;font-size:17px}
+.co-head .tags{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+.co-body{display:grid;gap:0}
+@media(min-width:860px){.co-body{grid-template-columns:1.25fr 1fr}}
+.co-main{padding:11px 14px}
+.co-side{padding:11px 14px;border-top:1px dashed var(--line2)}
+@media(min-width:860px){.co-side{border-top:none;border-left:1px dashed var(--line2)}}
+dl.spec{margin:0;display:grid;grid-template-columns:86px 1fr;row-gap:5px;column-gap:10px;font-size:12.5px}
+dl.spec dt{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:2px;letter-spacing:.03em}
+dl.spec dd{margin:0}
+.big-jobs{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--navy);line-height:1.4}
+.notfit{background:var(--red-bg);border:1px solid var(--red);padding:9px 11px;font-size:12.5px;margin-top:10px}
+.notfit b{color:var(--red)}
+.memo{font-size:12.5px;color:var(--ink2)}
+.src{font-size:11.5px;color:var(--ink3);border-top:1px dotted var(--line2);padding-top:7px;margin-top:10px;word-break:break-all}
+.pr-slot{margin-top:10px;border:1px dashed var(--line2);background:var(--bg2);padding:9px 11px;font-size:12px;color:var(--ink2);display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pr-slot .pr-tag{background:#facc15;color:#111}
+.pr-slot button{min-height:38px;padding:6px 14px;font-weight:700;font-size:12.5px;background:var(--surface);border:1px solid var(--line2);border-radius:4px;color:var(--ink3)}
+
+/* axes */
+.axis{background:var(--surface);border:1px solid var(--line);padding:12px 14px}
+.axis h3{margin-top:0}
+.axis table th,.axis table td{font-size:12px;padding:6px 8px}
+
+details.faq{background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+details.faq summary{min-height:44px;display:flex;align-items:center;padding:10px 14px;font-weight:700;font-size:13.5px;cursor:pointer;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";margin-left:auto;font-family:var(--mono);color:var(--accent)}
+details.faq[open] summary::after{content:"－"}
+details.faq .a{padding:0 14px 12px;font-size:12.5px;color:var(--ink2)}
+
+footer{border-top:3px double var(--line2);margin-top:8px;padding:16px 0 34px;font-size:12px;color:var(--ink2)}
+footer h3{font-size:13px}
+.foot-grid{display:grid;gap:14px}
+@media(min-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+.kbd{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--line2);border-bottom-width:2px;padding:0 5px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ============ PR表記 ============ -->
+<div class="prbar" role="note" aria-label="PR表記">
+<div class="prbar-in">
+<span class="pr-tag">PR</span>
+<div><b>広告を含むページです。</b>本ページにはアフィリエイト提携リンクの設置を予定しています（設置箇所には各カード内に「PR」枠を表示）。リンク経由で登録・成約があった場合、運営者が提携先から報酬を受け取ることがあります。掲載順は報酬額とは無関係で、<b>順位付け（ランキング）は行っていません</b>。</div>
+</div>
+</div>
+
+<!-- ============ Masthead ============ -->
+<header class="masthead">
+<div class="masthead-in">
+<div class="kicker">Tenshoku Agent — Numbers, With Definitions</div>
+<h1>転職エージェント数字比較
+<span class="thin">「求人◯万件」をそのまま比べない。数え方（採用予定人数／求人票）・公開／非公開の別・確認時点を全社分そろえて併記した、数字の読み方サイト。</span>
+</h1>
+<div class="mast-meta">
+<span>対象 <b>10社</b></span>
+<span>データ確認日 <b>2026-12-06</b></span>
+<span>出典 <b>各社公式表示</b></span>
+<span>順位付け <b>なし</b></span>
+<span>更新方針 <b>公式表示の変更時に随時</b></span>
+</div>
+</div>
+</header>
+
+<nav class="snav" aria-label="ページ内目次">
+<div class="snav-in">
+<a href="#yomikata">① 数え方の違い</a>
+<a href="#ichiran">② 10社一覧表</a>
+<a href="#checker">③ 読み方チェッカー</a>
+<a href="#muryo">④ 無料の理由</a>
+<a href="#kakusha">⑤ 各社詳細</a>
+<a href="#jiku">⑥ 年代・職種・年収の軸</a>
+<a href="#chui">⑦ 紹介ゼロの可能性</a>
+<a href="#faq">⑧ FAQ</a>
+</div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 数え方 ============ -->
+<section id="yomikata">
+<div class="sec-head">
+<span class="no">01</span><h2>まず前提：求人数は「単位」が各社バラバラ</h2>
+<p>ここを飛ばすと一覧表の数字が全部ミスリードになる</p>
+</div>
+
+<div class="box warn" style="margin-bottom:12px">
+<div class="box-title">⚠ 求人数の単純比較はできません</div>
+<p style="margin:0;font-size:13px">同じ「求人数」でも、<b>何を1件と数えるか</b>（採用予定人数／求人票の件数）、<b>どこまで含むか</b>（公開のみ／非公開含む）、<b>いつの数字か</b>（時点）が社ごとに違います。たとえばリクルートエージェントの「約72万件」は<b>採用予定人数</b>ベースの計数で、求人票の件数で数える他社と桁を比べても意味を持ちません。本サイトでは数字の横に必ず<b>定義・時点</b>を併記し、順位は付けません。</p>
+</div>
+
+<div class="grid3">
+<div class="method">
+<div class="m-no">DIFF-1 / 計数の単位</div>
+<h3>採用予定人数 vs 求人票</h3>
+<p>1つの求人票で5人採る企業なら、求人票ベースでは「1件」、採用予定人数ベースでは「5件（人）」と数えます。人数ベースは構造的に大きく出ます。</p>
+<div class="ex">例）リクルートエージェント：公開約72万件＝<b>採用予定人数</b>で計数（公式注記）。他社の「求人票◯万件」とは単位が違う。</div>
+</div>
+<div class="method">
+<div class="m-no">DIFF-2 / 公開範囲</div>
+<h3>公開のみ vs 非公開含む</h3>
+<p>「非公開求人」は登録者だけに提示される求人。公開分だけを出す社と、非公開込みの総数を出す社では、見かけの差が実力差とは限りません。非公開の比率自体が公表されていない社もあります。</p>
+<div class="ex">例）パソナキャリア：公開約5.3万件＋「非公開が約7割」（公式FAQ）。マイナビ：公開約7.7万件で「非公開は別途」＝総数は非表示。</div>
+</div>
+<div class="method">
+<div class="m-no">DIFF-3 / 時点と鮮度</div>
+<h3>いつの数字か</h3>
+<p>求人は日々増減します。各社の公表時点は2025-04〜2026-12と最大で1年以上ずれています。古い時点の数字と新しい時点の数字を同じ土俵に置くこと自体が近似です。</p>
+<div class="ex">例）最古：マイナビ 2025-04-21時点／最新：レバテック 2026-12-01時点。本サイトは各行に時点を明記（下表参照）。</div>
+</div>
+</div>
+
+<h3>用語の定義（本サイト内での読み方）</h3>
+<table>
+<tbody>
+<tr><th style="width:170px">公開求人</th><td>公式サイト上で誰でも検索・閲覧できる求人票。</td></tr>
+<tr><th>非公開求人</th><td>公開すると応募が殺到する等の理由で、登録者にのみ提示される求人。件数の内訳が公表されていない社もある。</td></tr>
+<tr><th>採用予定人数（計数）</th><td>求人票の件数ではなく、各求人の採用予定人数の合計で数える方式。1票で複数名採用なら人数分カウントされる。</td></tr>
+<tr><th>総合型エージェント</th><td>業界・職種を広く扱う登録型の人材紹介。面談（キャリアカウンセリング）のうえ求人を紹介する形態。</td></tr>
+<tr><th>特化型エージェント</th><td>IT・ハイクラスなど対象を絞る形態。対象外の人には求人がほぼ出ない代わり、対象内では専門性が高い。</td></tr>
+<tr><th>スカウト型サイト</th><td>エージェントではない。登録した経歴を見た企業・提携エージェントからスカウトが届く仕組みで、面談担当者は付かない（本ページではビズリーチが該当）。</td></tr>
+<tr><th><span class="flag" style="margin:0">要公式再確認</span></th><td>本サイトのデータ収集時点で、出典により数字に差があった／公式の一次情報で確定できなかった項目。鵜呑みにせず、登録前に各社公式で最新表示を確認してください。</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ============ 2. 一覧表 ============ -->
+<section id="ichiran">
+<div class="sec-head">
+<span class="no">02</span><h2>10社一覧表（定義・時点つき／順位なし）</h2>
+<p>並びは五十音順に近い収集順。数字の大小＝優劣ではありません</p>
+</div>
+
+<div class="filters" aria-label="絞り込み">
+<div class="f-row" role="group" aria-label="形態で絞り込み">
+<span class="f-label">形態</span>
+<button class="fbtn" data-filter-group="type" data-filter-value="all" aria-pressed="true">すべて</button>
+<button class="fbtn" data-filter-group="type" data-filter-value="sogo" aria-pressed="false">総合型</button>
+<button class="fbtn" data-filter-group="type" data-filter-value="tokka" aria-pressed="false">特化型</button>
+<button class="fbtn" data-filter-group="type" data-filter-value="scout" aria-pressed="false">スカウト型</button>
+</div>
+<div class="f-row" role="group" aria-label="年代で絞り込み">
+<span class="f-label">年代・対象</span>
+<button class="fbtn" data-filter-group="age" data-filter-value="all" aria-pressed="true">すべて</button>
+<button class="fbtn" data-filter-group="age" data-filter-value="20s" aria-pressed="false">20代</button>
+<button class="fbtn" data-filter-group="age" data-filter-value="30s" aria-pressed="false">30代</button>
+<button class="fbtn" data-filter-group="age" data-filter-value="40s" aria-pressed="false">40代</button>
+<button class="fbtn" data-filter-group="age" data-filter-value="daini" aria-pressed="false">第二新卒</button>
+<button class="fbtn" data-filter-group="age" data-filter-value="high" aria-pressed="false">年収600万〜</button>
+</div>
+<div class="f-row" role="group" aria-label="職種で絞り込み">
+<span class="f-label">職種・業界</span>
+<button class="fbtn" data-filter-group="job" data-filter-value="all" aria-pressed="true">すべて</button>
+<button class="fbtn" data-filter-group="job" data-filter-value="it" aria-pressed="false">IT・Web</button>
+<button class="fbtn" data-filter-group="job" data-filter-value="sales" aria-pressed="false">営業</button>
+<button class="fbtn" data-filter-group="job" data-filter-value="gaishi" aria-pressed="false">外資・管理職</button>
+<span class="f-count" id="fCount" aria-live="polite">10社を表示中</span>
+</div>
+</div>
+
+<div class="cmp-wrap">
+<table class="cmp-table" id="cmpTable">
+<thead>
+<tr>
+<th>サービス（形態）</th>
+<th>求人数＋定義・時点</th>
+<th>対応業界・職種</th>
+<th>年代・対象</th>
+<th>面談形式</th>
+<th>料金</th>
+</tr>
+</thead>
+<tbody>
+<tr data-type="sogo" data-age="20s 30s 40s daini" data-job="it sales gaishi">
+<td><div class="co-name">リクルートエージェント</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 約72万件 ＋ 非公開 約24万件<span class="jobs-sub">計数＝採用予定人数 ／ 2026-11-30時点</span></span></td>
+<td data-l="対応業界・職種">全業界・全職種</td>
+<td data-l="年代・対象">全年代（第二新卒支援あり）</td>
+<td data-l="面談形式">オンライン・電話・対面</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="sogo" data-age="20s 30s 40s" data-job="it sales">
+<td><div class="co-name">dodaエージェントサービス</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">非公開含む 29万件以上<span class="jobs-sub">2026-01時点 ／ ITエンジニア求人 5万件以上（2025-10時点）</span></span></td>
+<td data-l="対応業界・職種">全業界（営業・IT・建築・金融・企画管理等）</td>
+<td data-l="年代・対象">20〜40代中心</td>
+<td data-l="面談形式">オンライン・電話（平日9:00〜19:30開始、土曜10:00〜19:30開始）</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="sogo" data-age="20s 30s daini" data-job="it sales">
+<td><div class="co-name">マイナビエージェント</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 約7.7万件・公開企業 約8,000件<span class="jobs-sub">2025-04-21時点 ／ 非公開は別途（総数は非表示）</span></span></td>
+<td data-l="対応業界・職種">全業界（IT・営業・金融等）</td>
+<td data-l="年代・対象">20〜30代・第二新卒に強い（年齢制限なし）</td>
+<td data-l="面談形式">オンライン・対面（全国支社）・夜間／土曜相談可</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="sogo" data-age="30s 40s high" data-job="it sales gaishi">
+<td><div class="co-name">パソナキャリア</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 約5.3万件<span class="jobs-sub">2026-10時点 ／ 非公開が約7割（公式FAQ）</span></span></td>
+<td data-l="対応業界・職種">全業界、経験者・ハイクラス寄り</td>
+<td data-l="年代・対象">30〜45歳の実績が多い</td>
+<td data-l="面談形式">対面・電話・Web（予約制、平日〜20:30、土曜〜18:30）</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="tokka" data-age="30s 40s high" data-job="gaishi">
+<td><div class="co-name">JACリクルートメント</div><div class="co-type">ハイクラス特化エージェント</div></td>
+<td data-l="求人数"><span class="jobs">約8.7万件<span class="jobs-sub">2026-09-17時点、非公開含む</span></span><span class="flag">要公式再確認：非公開の内訳は出典により約2.5万〜4.7万件と差あり</span></td>
+<td data-l="対応業界・職種">管理職・専門職、外資系 約1万件</td>
+<td data-l="年代・対象">年収600万円以上中心</td>
+<td data-l="面談形式">オンライン中心・対面可</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="sogo" data-age="20s 30s" data-job="it sales">
+<td><div class="co-name">type転職エージェント</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 約1.4万〜3.8万件 ／ 非公開 約2.3万〜2.5万件<span class="jobs-sub">時点は出典により異なる</span></span><span class="flag">要公式再確認：出典により差あり</span></td>
+<td data-l="対応業界・職種">IT・Web・営業、関東圏中心</td>
+<td data-l="年代・対象">20〜35歳中心</td>
+<td data-l="面談形式">オンライン・電話・対面（東京・赤坂）</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="sogo" data-age="20s 30s 40s" data-job="it sales">
+<td><div class="co-name">エンエージェント</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 約1.4万件 ／ 非公開 1.5万件以上</span><span class="flag">要公式再確認</span></td>
+<td data-l="対応業界・職種">全職種、東京エリア中心</td>
+<td data-l="年代・対象">全年代</td>
+<td data-l="面談形式">面談（適性診断3E-p実施）</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="sogo" data-age="20s 30s" data-job="it sales">
+<td><div class="co-name">ワークポート</div><div class="co-type">総合型エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 約13万件<span class="jobs-sub">2026-11-27時点</span></span></td>
+<td data-l="対応業界・職種">IT・Web・ゲームに強み＋営業・管理部門等</td>
+<td data-l="年代・対象">20〜30代中心</td>
+<td data-l="面談形式">対面（47都道府県拠点）・オンライン・電話、夜間／土日祝可</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+<tr data-type="scout" data-age="30s 40s high" data-job="it sales gaishi">
+<td><div class="co-name">ビズリーチ</div><div class="co-type">スカウト型サイト（エージェントではない）</div></td>
+<td data-l="求人数"><span class="jobs">非公表<span class="jobs-sub">審査制のため求人数は公表されていない</span></span></td>
+<td data-l="対応業界・職種">全業界、ハイクラス</td>
+<td data-l="年代・対象">年収600万円以上中心、会員審査あり</td>
+<td data-l="面談形式">面談なし（スカウト返信から開始）</td>
+<td data-l="料金" class="num">基本無料／有料プランあり（下記詳細）</td>
+</tr>
+<tr data-type="tokka" data-age="20s 30s 40s" data-job="it">
+<td><div class="co-name">レバテックキャリア</div><div class="co-type">IT特化エージェント</div></td>
+<td data-l="求人数"><span class="jobs">公開 56,385件<span class="jobs-sub">2026-12-01時点（実数表示）</span></span></td>
+<td data-l="対応業界・職種">IT・Webエンジニア、デザイナー、PM、データサイエンティスト等</td>
+<td data-l="年代・対象">IT経験者中心</td>
+<td data-l="面談形式">カウンセリング（オンライン中心）</td>
+<td data-l="料金" class="num">無料</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-caption">※ 求人数はすべて各社公式表示の転記（2026-12-06確認）。計数の定義が社ごとに異なるため、本表は「どちらが多いか」を判定するものではありません。絞り込みは各社の公式な対象表記に基づく目安です。</p>
+</section>
+
+<!-- ============ 3. チェッカー ============ -->
+<section id="checker">
+<div class="sec-head">
+<span class="no">03</span><h2>求人数の「読み方」チェッカー</h2>
+<p>社名を選ぶと、その数字がどう数えられたかを表示</p>
+</div>
+<div class="checker">
+<label for="coSelect" style="font-weight:700;font-size:13px;display:block;margin-bottom:6px">サービスを選択</label>
+<select id="coSelect" aria-describedby="checkerNote">
+<option value="recruit">リクルートエージェント</option>
+<option value="doda">dodaエージェントサービス</option>
+<option value="mynavi">マイナビエージェント</option>
+<option value="pasona">パソナキャリア</option>
+<option value="jac">JACリクルートメント</option>
+<option value="type">type転職エージェント</option>
+<option value="en">エンエージェント</option>
+<option value="workport">ワークポート</option>
+<option value="bizreach">ビズリーチ</option>
+<option value="levtech">レバテックキャリア</option>
+</select>
+<div class="checker-grid" aria-live="polite">
+<div class="checker-cell"><span class="k">公式表示の求人数</span><span class="v mono" id="ckJobs">—</span></div>
+<div class="checker-cell"><span class="k">計数の単位</span><span class="v" id="ckUnit">—</span></div>
+<div class="checker-cell"><span class="k">公開／非公開の扱い</span><span class="v" id="ckScope">—</span></div>
+<div class="checker-cell"><span class="k">時点・確度</span><span class="v" id="ckWhen">—</span></div>
+</div>
+<p class="small" id="checkerNote" style="margin:10px 0 0"></p>
+</div>
+</section>
+
+<!-- ============ 4. 無料の理由 ============ -->
+<section id="muryo">
+<div class="sec-head">
+<span class="no">04</span><h2>なぜ求職者は無料なのか（お金の流れ）</h2>
+<p>「無料＝怪しい」ではなく、払う側が違うだけ</p>
+</div>
+<div class="flow">
+<div class="flow-node">
+<div class="who">YOU / 求職者</div>
+<h4>登録・相談・紹介：¥0</h4>
+<p>登録、キャリアカウンセリング、求人紹介、面接調整、条件交渉のサポートまで、求職者側の費用は原則かかりません（10社中9社が完全無料）。</p>
+</div>
+<div class="flow-arrow">紹介・推薦 →<small>履歴書・面談情報の提供</small></div>
+<div class="flow-node">
+<div class="who">AGENT / エージェント</div>
+<h4>企業から成功報酬を受領</h4>
+<p>紹介した人材が入社して初めて、採用企業から紹介手数料（成功報酬）を受け取ります。入社に至らなければ報酬は発生しません。</p>
+</div>
+<div class="flow-arrow">← 成功報酬を支払う<small>採用が決まった場合のみ</small></div>
+<div class="flow-node">
+<div class="who">COMPANY / 採用企業</div>
+<h4>採用コストとして負担</h4>
+<p>企業側が手数料を払う仕組みのため、求職者は無料で利用できます。裏返すと、エージェントの収益は「入社が決まること」に紐づきます。</p>
+</div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="box info">
+<div class="box-title">知っておくべき帰結</div>
+<p class="small" style="margin:0">成功報酬型である以上、エージェントには「紹介できる求人がある人」にリソースを割く合理性があります。これが次節の「登録しても紹介を受けられない場合がある」につながります。仕組みを知ったうえで、複数社併用や条件の伝え方を工夫するのが現実的です。</p>
+</div>
+<div class="box note">
+<div class="box-title">例外：ビズリーチの有料プラン</div>
+<p class="small" style="margin:0">10社で唯一、ビズリーチには有料プランがあります（Web決済 <span class="mono">5,478円/30日</span>・App Store <span class="mono">5,500円/月</span>、2026-11時点）。ただし公式説明では、有料化で<b>スカウト数が増えるわけではなく</b>、自己分析ツール・講座・相談等の機能が追加される位置づけです。「払えば求人が増える」ものではない点は正直に書いておきます。基本利用は無料です。</p>
+</div>
+</div>
+<p class="tiny" style="margin-top:8px">※ リクルートエージェントは、入社後半年以内の退職時に企業へ手数料を返金するルールまで公式に明記しています。各社の返金・成果条件の詳細は公式サイトで確認してください。</p>
+</section>
+
+<!-- ============ 5. 各社詳細 ============ -->
+<section id="kakusha">
+<div class="sec-head">
+<span class="no">05</span><h2>各社詳細（メモ・向かない人・出典つき）</h2>
+<p>「向かない人」を全社に明記。合わない登録は双方の時間の無駄になるため</p>
+</div>
+<div id="coList">
+
+<article class="co-card" data-type="sogo" data-age="20s 30s 40s daini" data-job="it sales gaishi">
+<div class="co-head"><span class="idx">CO-01</span><h3>リクルートエージェント</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 約72万件 ＋ 非公開 約24万件</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd><b>採用予定人数</b>で計数（求人票の件数ではない）。他社と桁を直接比べられない点が最大の注意点。</dd>
+<dt>時点</dt><dd class="mono">2026-11-30時点</dd>
+<dt>対応</dt><dd>全業界・全職種／全年代（第二新卒支援あり）</dd>
+<dt>面談</dt><dd>オンライン・電話・対面</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>「求人数＝求人票の多さ」と読んで他社と比較したい人（単位が違います）。幅広い分、希望条件を絞らず登録すると提案の精度が下がりやすいタイプです。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>求人数の桁は群を抜くが、それは計数方式の差を含む数字。無料の理由や、入社半年以内退職時の企業への返金ルールまで公式に明記している点は、数字の出し方として透明な部類。</p>
+<div class="src">出典：リクルートエージェント公式サイト https://r-agent.com/?vos=nragbranddnmt10229 （2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="sogo" data-age="20s 30s 40s" data-job="it sales">
+<div class="co-head"><span class="idx">CO-02</span><h3>dodaエージェントサービス</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">非公開含む 29万件以上</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>非公開求人を含む総数表示。うちITエンジニア求人は5万件以上（2025-10時点）と職種別の内訳も公表。</dd>
+<dt>時点</dt><dd class="mono">2026-01時点（総数）</dd>
+<dt>対応</dt><dd>全業界（営業・IT・建築・金融・企画管理等）／20〜40代中心</dd>
+<dt>面談</dt><dd>オンライン・電話（平日9:00〜19:30開始、土曜10:00〜19:30開始）</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>登録後すぐ面談したい人。公式注記では登録から面談まで最大2週間程度かかる場合があります。転職サイトと一体型なので「サイトで自分で探す」併用が前提の設計です。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>転職サイト＋エージェントの一体型。カウンセリングはオンライン・電話が基本。スカウトや求人検索と並行して使えるのが構造上の特徴。</p>
+<div class="src">出典：doda公式サイト https://doda.jp/engineer/consultant/ （2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="sogo" data-age="20s 30s daini" data-job="it sales">
+<div class="co-head"><span class="idx">CO-03</span><h3>マイナビエージェント</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 約7.7万件・公開企業 約8,000件</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>公開分のみの表示。<b>非公開は別途</b>で総数は出していない＝他社の「非公開含む総数」とは並べられない。</dd>
+<dt>時点</dt><dd class="mono">2025-04-21時点（10社中で最も古い）</dd>
+<dt>対応</dt><dd>全業界（IT・営業・金融等）／20〜30代・第二新卒に強い（年齢制限なし）</dd>
+<dt>面談</dt><dd>オンライン・対面（全国支社）・夜間／土曜相談可</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>40代以上でハイクラス求人を主目的にする人（実績の中心は20〜30代）。若手向けには別サービス（マイナビジョブ20's等）もあるため、年代によって入口が分かれます。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>キャリアアドバイザー＋企業担当の二軸体制が特徴。時点が2025-04と古いので、現在の公開数は公式サイト側で再確認を。</p>
+<div class="src">出典：マイナビエージェント公式サイト（2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="sogo" data-age="30s 40s high" data-job="it sales gaishi">
+<div class="co-head"><span class="idx">CO-04</span><h3>パソナキャリア</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 約5.3万件（非公開が約7割）</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>公開分のみの件数＋公式FAQで「非公開が約7割」と比率を開示。総数を概算できる珍しい開示形式。</dd>
+<dt>時点</dt><dd class="mono">2026-10時点</dd>
+<dt>対応</dt><dd>全業界、経験者・ハイクラス寄り／30〜45歳の実績が多い</dd>
+<dt>面談</dt><dd>対面・電話・Web（予約制、平日〜20:30、土曜〜18:30）</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>未経験職種への挑戦が主目的の人。公開求人の約6割が年収800万円以上条件（2026-11-27検索時点の二次確認）という構成で、経験者寄りです。登録時に履歴書／職務経歴書の添付が求められます。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>「公開が少ない＝求人が少ない」ではない典型例。非公開比率を開示している分、数字の読み手に優しい。</p>
+<div class="src">出典：パソナキャリア公式サイト https://www.pasonacareer.jp/agent/category/kumamoto/ ほか公式FAQ（2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="tokka" data-age="30s 40s high" data-job="gaishi">
+<div class="co-head"><span class="idx">CO-05</span><h3>JACリクルートメント</h3><div class="tags"><span class="tag accent">ハイクラス特化</span><span class="tag green">無料</span><span class="tag red">要公式再確認あり</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">約8.7万件（非公開含む）</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>非公開を含む総数。ただし非公開の内訳は出典により約2.5万〜4.7万件と差があり、<b>要公式再確認</b>。</dd>
+<dt>時点</dt><dd class="mono">2026-09-17時点</dd>
+<dt>対応</dt><dd>管理職・専門職、外資系 約1万件／年収600万円以上中心</dd>
+<dt>面談</dt><dd>オンライン中心・対面可</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>年収600万円未満・管理職／専門職の経験が浅い人。登録者の約8割が年収600万円以上（公式データの二次確認）で、紹介基準は厳しめ。「紹介ゼロ」の声もあるタイプで、条件が合わない場合は早めに他社併用へ切り替えるのが現実的です。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>企業と求職者を同じ担当者が持つ「両面型」。企業側の情報量が多い反面、入口の審査は相対的に厳しい。</p>
+<div class="src">出典：JACリクルートメント公式サイト（2026-12-06確認）。非公開内訳は一次情報で要再確認。</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="sogo" data-age="20s 30s" data-job="it sales">
+<div class="co-head"><span class="idx">CO-06</span><h3>type転職エージェント</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span><span class="tag red">要公式再確認あり</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 約1.4万〜3.8万件／非公開 約2.3万〜2.5万件</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>公開／非公開を分けて表示。ただし数値に出典差があり幅表示にしています（<b>要公式再確認</b>）。</dd>
+<dt>時点</dt><dd>出典により異なる</dd>
+<dt>対応</dt><dd>IT・Web・営業、関東圏中心／20〜35歳中心</dd>
+<dt>面談</dt><dd>オンライン・電話・対面（東京・赤坂）</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>関東圏以外での就業希望者、海外在住者（対象外の場合あり）。エリア特化である点は登録前に確認を。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>関東・IT／営業に寄せた総合型。数字の幅が大きいのは出典差のためで、最新値は公式の求人検索で数えるのが確実。</p>
+<div class="src">出典：type転職エージェント公式サイト（2026-12-06確認、数値は要再確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="sogo" data-age="20s 30s 40s" data-job="it sales">
+<div class="co-head"><span class="idx">CO-07</span><h3>エンエージェント</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span><span class="tag red">要公式再確認あり</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 約1.4万件／非公開 1.5万件以上</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>公開／非公開を分けて表示（数値は<b>要公式再確認</b>）。</dd>
+<dt>時点</dt><dd>要公式再確認</dd>
+<dt>対応</dt><dd>全職種、東京エリア中心／全年代</dd>
+<dt>面談</dt><dd>面談（適性診断3E-p実施）</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>求人の「量」で選びたい人。公開求人は10社中では少なめで、強みは件数ではなく適性診断（3E-p）によるマッチング補助の側にあります。東京エリア中心のため地方希望者は要注意。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>適性診断3E-pが差別化要素。「自分の適性から職種を考え直したい」用途と相性が良い設計。</p>
+<div class="src">出典：エンエージェント公式サイト（2026-12-06確認、数値は要再確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="sogo" data-age="20s 30s" data-job="it sales">
+<div class="co-head"><span class="idx">CO-08</span><h3>ワークポート</h3><div class="tags"><span class="tag navy">総合型</span><span class="tag green">無料</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 約13万件</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>公開求人の件数表示。非公開分は別途ある前提で読む。</dd>
+<dt>時点</dt><dd class="mono">2026-11-27時点</dd>
+<dt>対応</dt><dd>IT・Web・ゲームに強み＋営業・管理部門等／20〜30代中心</dd>
+<dt>面談</dt><dd>対面（47都道府県拠点）・オンライン・電話、夜間／土日祝可</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>じっくり少数精鋭の提案を希望する人。提案ペースが速いタイプとされ、大量の提案を捌く前提で使う設計です。40代以上は対象の中心から外れます。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>IT出身の総合型。47都道府県に拠点があり「地方で対面相談したい」需要に応える数少ない構成。夜間・土日祝対応も明記。</p>
+<div class="src">出典：ワークポート公式サイト（2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="scout" data-age="30s 40s high" data-job="it sales gaishi">
+<div class="co-head"><span class="idx">CO-09</span><h3>ビズリーチ</h3><div class="tags"><span class="tag accent">スカウト型（エージェントではない）</span><span class="tag amber">基本無料／有料プランあり</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">求人数：非公表（審査制）</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>そもそも求人数を公表していない。登録には会員審査があり、通らなければ利用開始できない。</dd>
+<dt>時点</dt><dd class="mono">料金は2026-11時点</dd>
+<dt>対応</dt><dd>全業界、ハイクラス／年収600万円以上中心</dd>
+<dt>面談</dt><dd>面談なし（スカウトへの返信から開始）</dd>
+<dt>料金</dt><dd>基本無料／有料プラン：Web決済 <span class="mono">5,478円/30日</span>・App Store <span class="mono">5,500円/月</span></dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>担当者に伴走してほしい人（面談担当は付きません）、年収600万円未満で審査通過が不安な人。有料プランはスカウト数が増える仕組みではないため、「課金＝求人増」と期待するとミスマッチになります。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>本ページで唯一の「エージェントではない」サービス。比較表に入れているのは、転職検討時に同じ候補に挙がりやすいためで、形態の違いを明記したうえで併記しています。</p>
+<div class="src">出典：ビズリーチ公式コラム https://www.bizreach.jp/column/introduction-05/ （2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+<article class="co-card" data-type="tokka" data-age="20s 30s 40s" data-job="it">
+<div class="co-head"><span class="idx">CO-10</span><h3>レバテックキャリア</h3><div class="tags"><span class="tag accent">IT特化</span><span class="tag green">無料</span></div></div>
+<div class="co-body">
+<div class="co-main">
+<div class="big-jobs">公開 56,385件</div>
+<dl class="spec" style="margin-top:8px">
+<dt>計数の定義</dt><dd>公開求人を<b>実数（概数ではない端数まで）</b>で表示。10社中もっとも「数え直し可能」な出し方。</dd>
+<dt>時点</dt><dd class="mono">2026-12-01時点（10社中で最新）</dd>
+<dt>対応</dt><dd>IT・Webエンジニア、デザイナー、PM、データサイエンティスト等／IT経験者中心</dd>
+<dt>面談</dt><dd>カウンセリング（オンライン中心）</dd>
+</dl>
+<div class="notfit"><b>向かない人：</b>IT職種以外を希望する人、IT未経験者。特化型のため対象外では求人がほぼ出ません。フリーランス志向の場合は姉妹サービス（レバテックフリーランス）との併用も選択肢です。</div>
+</div>
+<div class="co-side">
+<p class="memo"><b>メモ：</b>IT特化で公開5.6万件超は、特化型としては大きな母数。実数表示＋時点明記という開示姿勢も含めて「数字の読みやすさ」が特徴。</p>
+<div class="src">出典：レバテックキャリア公式サイト（2026-12-06確認）</div>
+<div class="pr-slot"><span class="pr-tag">PR</span><span>提携リンク設置予定枠（リンク設置時に公式登録ページへ遷移します）</span><button type="button" disabled aria-disabled="true">準備中</button></div>
+</div>
+</div>
+</article>
+
+</div>
+<p class="tiny" id="noResult" hidden>該当するサービスがありません。条件を緩めてください（形態・年代・職種はAND条件で絞り込まれます）。</p>
+</section>
+
+<!-- ============ 6. 3軸 ============ -->
+<section id="jiku">
+<div class="sec-head">
+<span class="no">06</span><h2>年代・職種・年収の3軸で見る（順位ではなく適合）</h2>
+<p>各社の「対象の中心」に自分が入っているかが入口の判定基準</p>
+</div>
+<div class="grid3">
+<div class="axis">
+<h3>年代別</h3>
+<table>
+<tbody>
+<tr><th>20代</th><td>ほぼ全社が対象。第二新卒支援を明記するのはリクルート、マイナビ（20's等の若手向け別サービスあり）</td></tr>
+<tr><th>30代</th><td>全社が対象範囲。パソナは30〜45歳の実績が中心と明記</td></tr>
+<tr><th>40代〜</th><td>doda（〜40代中心）、パソナ（〜45歳実績）、JAC、ビズリーチが中心。20〜30代中心の社（マイナビ／ワークポート／type）は対象の外側になる</td></tr>
+</tbody>
+</table>
+</div>
+<div class="axis">
+<h3>職種・業界別</h3>
+<table>
+<tbody>
+<tr><th>IT・Web</th><td>特化型はレバテック。総合型ではdoda（IT 5万件以上の内訳公表）、ワークポート（IT・ゲームに強み）、type（IT・Web中心）</td></tr>
+<tr><th>営業</th><td>総合型各社が対応。type・マイナビ・dodaが営業を前面に出す</td></tr>
+<tr><th>管理職・外資</th><td>JAC（外資 約1万件）、ビズリーチ。パソナもハイクラス寄り</td></tr>
+</tbody>
+</table>
+</div>
+<div class="axis">
+<h3>年収帯別</h3>
+<table>
+<tbody>
+<tr><th>〜600万</th><td>総合型各社（リクルート／doda／マイナビ／ワークポート／type／エン）が主戦場</td></tr>
+<tr><th>600万〜</th><td>JAC・ビズリーチは「年収600万円以上中心」を公式に掲げる。パソナは公開求人の約6割が800万円以上条件（二次確認）</td></tr>
+<tr><th>注意</th><td>年収帯の「中心」は入口条件に近い。中心から外れる登録は、紹介件数が伸びにくい構造的理由になる</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ============ 7. 注意 ============ -->
+<section id="chui">
+<div class="sec-head">
+<span class="no">07</span><h2>登録しても、紹介を受けられない場合があります</h2>
+<p>全社共通の仕様。知らずに登録すると「放置された」と感じやすい</p>
+</div>
+<div class="box warn">
+<div class="box-title">⚠ 紹介件数ゼロは「あり得る結果」です</div>
+<p style="font-size:13px">エージェントは採用企業から成功報酬を得る仕組み（04節）のため、<b>経歴・スキル・希望条件（年収・勤務地・職種）と、保有求人の条件が合わない場合、求人を1件も紹介されないことがあります</b>。これは特定の社の問題ではなく業界共通の構造です。特に紹介基準が厳しめのハイクラス特化型（JAC等）では公式データ上も登録者の属性が偏っており、対象から外れる場合は紹介ゼロが現実に起こります。</p>
+<ul class="tight" style="font-size:13px">
+<li><b>対策1：</b>対象の中心（年代・職種・年収帯）が自分と合う社を選ぶ（06節の3軸）。合わない社への登録は双方にとって非効率です。</li>
+<li><b>対策2：</b>総合型＋特化型のように形態の違う2〜3社の併用が一般的。1社の返答だけで市場価値を判断しない。</li>
+<li><b>対策3：</b>希望条件を広げられる部分（勤務地・業界）と譲れない部分を分けて伝える。条件が市場とずれている場合、その指摘自体が面談の収穫になります。</li>
+<li><b>対策4：</b>一定期間（目安2〜3週間）紹介がなければ、条件の見直しか他社追加を検討する。</li>
+</ul>
+<p class="small" style="margin:0">※ 本サイトは転職の成功や年収アップを保証するものではありません。年収アップ率などの実績数字は、各社公式の注記（対象期間・母数）とセットでない限り引用していません。</p>
+</div>
+</section>
+
+<!-- ============ 8. FAQ ============ -->
+<section id="faq">
+<div class="sec-head">
+<span class="no">08</span><h2>FAQ（数字の読み方まわり）</h2>
+<p>比較サイトによくある誤読への回答</p>
+</div>
+<details class="faq">
+<summary>求人数が一番多い社に登録すれば正解ですか？</summary>
+<div class="a">一概に言えません。各社の求人数は計数の単位（採用予定人数／求人票）、公開／非公開の含め方、時点がすべて違うため、「一番多い」を数字だけで判定できません（01節）。あなた個人にとって意味があるのは総数ではなく、あなたの年代・職種・希望条件に合う求人がどれだけあるかです。</div>
+</details>
+<details class="faq">
+<summary>非公開求人が多い社は「お得」なのですか？</summary>
+<div class="a">非公開求人は登録者限定という性質上、表からは中身を検証できません。比率を開示している社（パソナ：約7割）もあれば、内訳が非公表の社もあります。「非公開が多い＝良い求人が多い」とは限らず、実際に紹介される求人で判断するしかありません。</div>
+</details>
+<details class="faq">
+<summary>なぜこのサイトにはランキングがないのですか？</summary>
+<div class="a">順位を付けるには共通の物差しが必要ですが、求人数には共通の定義が存在しないためです。定義の違う数字で順位表を作ると、見た目が整う代わりに誤解を生みます。本サイトは「定義つきで並べる」ところまでを役割とし、最終判断は対象（年代・職種・年収帯）との適合でしてもらう設計です。</div>
+</details>
+<details class="faq">
+<summary>本当に無料ですか？あとから請求されませんか？</summary>
+<div class="a">エージェント9社は求職者無料です。費用は採用企業側の成功報酬で賄われます（04節）。唯一の例外はビズリーチの任意有料プランで、加入しなければ課金は発生しません。各社の最新の料金表示は登録前に公式サイトで確認してください。</div>
+</details>
+<details class="faq">
+<summary>数字が「要公式再確認」になっているのはなぜですか？</summary>
+<div class="a">収集時点で出典により値が割れた項目（JACの非公開内訳、typeの公開／非公開数、エンエージェントの件数）です。不確かな数字を確定的に書くより、割れている事実ごと出す方が正確だと判断しました。登録前に対象社の公式表示で最新値を確認してください。</div>
+</details>
+<details class="faq">
+<summary>在職中でも面談できますか？</summary>
+<div class="a">各社ともオンライン・電話対応や夜間・土曜枠を設けています（マイナビ：夜間／土曜相談可、パソナ：平日〜20:30・土曜〜18:30、ワークポート：夜間／土日祝可など、一覧表の面談形式欄参照）。枠の有無は時期により変わるため、登録時に希望を伝えるのが確実です。</div>
+</details>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<h3>データについて</h3>
+<p>掲載数値はすべて各社公式サイト等の公式表示に基づき、2026-12-06に確認したものです。求人数は日々変動し、公式表示の定義・時点も社ごとに異なります。最新かつ正確な情報は各社公式サイトでご確認ください。本ページの内容は情報提供を目的とし、特定サービスの利用を推奨するものではありません。</p>
+<p>出典（一次リンクがあるもの）：リクルートエージェント https://r-agent.com/ ／ doda https://doda.jp/engineer/consultant/ ／ パソナキャリア https://www.pasonacareer.jp/ ／ ビズリーチ https://www.bizreach.jp/column/introduction-05/ ／ その他各社公式サイト。</p>
+</div>
+<div>
+<h3>表記ポリシー</h3>
+<ul class="tight">
+<li>順位付け（ランキング）・「No.1」等の最上級表現は使用していません。</li>
+<li>実績数字は公式の注記（対象期間・母数）と切り離して引用していません。</li>
+<li>アフィリエイト提携リンクを設置する箇所には「PR」枠を表示します（現在は設置予定枠）。報酬額は掲載しません。</li>
+<li>登録しても経歴・希望条件により求人紹介を受けられない場合があることを明記しています（07節）。</li>
+</ul>
+</div>
+</div>
+<p class="tiny" style="margin-top:14px">転職エージェント数字比較 — データ確認日：2026-12-06 ／ 本ページは求人広告ではありません。各サービスへの登録・応募はご自身の判断で公式サイトから行ってください。</p>
+</div>
+</footer>
+
+<script>
+(function(){
+// ---- filters (table rows + cards share data attributes) ----
+var state = { type:'all', age:'all', job:'all'};
+var rows = Array.prototype.slice.call(document.querySelectorAll('#cmpTable tbody tr'));
+var cards = Array.prototype.slice.call(document.querySelectorAll('#coList .co-card'));
+var countEl = document.getElementById('fCount');
+var noRes = document.getElementById('noResult');
+
+function match(el){
+if(state.type!=='all' && el.getAttribute('data-type')!==state.type) return false;
+if(state.age!=='all' && (' '+el.getAttribute('data-age')+' ').indexOf(' '+state.age+' ')===-1) return false;
+if(state.job!=='all' && (' '+el.getAttribute('data-job')+' ').indexOf(' '+state.job+' ')===-1) return false;
+return true;
+}
+function apply(){
+var n=0;
+rows.forEach(function(r){ var ok=match(r); r.setAttribute('data-hidden', ok?'false':'true'); if(ok)n++;});
+cards.forEach(function(c){ var ok=match(c); c.setAttribute('data-hidden', ok?'false':'true');});
+countEl.textContent = n + '社を表示中';
+noRes.hidden = n!==0;
+}
+document.querySelectorAll('.fbtn').forEach(function(btn){
+btn.addEventListener('click', function(){
+var g = btn.getAttribute('data-filter-group');
+state[g] = btn.getAttribute('data-filter-value');
+document.querySelectorAll('.fbtn[data-filter-group="'+g+'"]').forEach(function(b){
+b.setAttribute('aria-pressed', b===btn? 'true': 'false');
+});
+apply();
+});
+});
+
+// ---- checker ----
+var DATA = {
+recruit:{ jobs:'公開 約72万件 ＋ 非公開 約24万件', unit:'採用予定人数で計数（求人票の件数ではない）', scope:'公開＋非公開を分けて表示', when:'2026-11-30時点 ／ 公式注記あり', note:'桁が最大ですが、単位が「人数」のため求人票ベースの他社とは直接比べられません。数字の大きさではなく、対象が全業界・全年代である点が特徴です。'},
+doda:{ jobs:'非公開含む 29万件以上（ITエンジニア 5万件以上）', unit:'求人の総数表示（非公開含む）。計数方式の詳細注記は限定的', scope:'非公開を含む総数', when:'総数 2026-01時点 ／ IT内訳 2025-10時点', note:'職種別の内訳（IT 5万件以上）を別時点つきで出している点は読みやすい。転職サイト一体型のため、自分で検索できる公開分も併用する設計です。'},
+mynavi:{ jobs:'公開 約7.7万件・公開企業 約8,000件', unit:'公開求人票の件数', scope:'公開のみ（非公開は別途・総数非表示）', when:'2025-04-21時点 ／ 10社中で最も古い', note:'「企業数」を併記しているのはここだけ。時点が古いため、現在値との差は公式サイトで確認を。非公開込み総数はそもそも公表されていません。'},
+pasona:{ jobs:'公開 約5.3万件（非公開が約7割）', unit:'公開求人票の件数＋非公開比率を開示', scope:'公開のみ表示。ただし比率から総数の概算が可能', when:'2026-10時点 ／ 比率は公式FAQ', note:'公開5.3万件だけ見ると少なく見えますが、約7割が非公開なら総数はその約3.3倍規模と読めます。比率開示は数字の誠実さとして評価できる形式です。'},
+jac:{ jobs:'約8.7万件（非公開含む）', unit:'非公開を含む総数', scope:'非公開含む。内訳は出典により約2.5万〜4.7万件と差あり', when:'2026-09-17時点 ／ 内訳は要公式再確認', note:'総数は確定表示ですが、非公開の内訳に最大で約2倍の出典差があります。登録者属性（年収600万円以上が約8割）も併せて読むべき数字です。'},
+type:{ jobs:'公開 約1.4万〜3.8万件 ／ 非公開 約2.3万〜2.5万件', unit:'公開／非公開を分けた件数（出典差あり）', scope:'公開・非公開を分けて表示', when:'出典により異なる ／ 要公式再確認', note:'公開数に約2.7倍の幅があるため、本サイトでは幅表示にしています。最新値は公式の求人検索結果で数えるのが確実です。'},
+en:{ jobs:'公開 約1.4万件 ／ 非公開 1.5万件以上', unit:'公開／非公開を分けた件数', scope:'公開・非公開を分けて表示', when:'要公式再確認', note:'件数は10社中では少なめ。評価軸は件数ではなく適性診断3E-pの有無に置くべきサービスです。'},
+workport:{ jobs:'公開 約13万件', unit:'公開求人票の件数', scope:'公開のみ表示', when:'2026-11-27時点', note:'公開のみで13万件は総合型として大きな母数。非公開分は別途ある前提で読んでください。時点も比較的新しい部類です。'},
+bizreach:{ jobs:'非公表', unit:'—（求人数を公表していない）', scope:'審査制。登録審査を通過した会員のみ閲覧可能', when:'料金表示は2026-11時点', note:'数字で比べる対象外であることを明示するための「非公表」です。エージェントではなくスカウト型で、面談担当も付きません。'},
+levtech:{ jobs:'公開 56,385件', unit:'公開求人票の件数を実数表示', scope:'公開のみ表示', when:'2026-12-01時点 ／ 10社中で最新', note:'「約◯万件」ではなく端数まで実数で出す形式＋最新時点。IT特化という対象の狭さを差し引いても、開示の粒度は10社中で最も細かい部類です。'}
+};
+var sel = document.getElementById('coSelect');
+function renderChecker(){
+var d = DATA[sel.value];
+document.getElementById('ckJobs').textContent = d.jobs;
+document.getElementById('ckUnit').textContent = d.unit;
+document.getElementById('ckScope').textContent = d.scope;
+document.getElementById('ckWhen').textContent = d.when;
+document.getElementById('checkerNote').textContent = d.note;
+}
+sel.addEventListener('change', renderChecker);
+renderChecker();
+})();
+</script>
+</body>
+</html>
