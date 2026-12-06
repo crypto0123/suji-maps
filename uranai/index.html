@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="電話占い主要サービスの1分単価・通話料・初回無料の条件を公式料金で比較。10分/30分/60分の総額計算機付き。2026年12月6日確認。">
+<link rel="icon" href="data:,">
+<title>電話占い料金ウォッチ｜1分単価と初回無料の条件を数字で比べる</title>
+<style>
+:root{
+--bg:#0a0d1a; --bg2:#10142a; --panel:#141a33; --panel2:#1a2142;
+--line:#2b3560; --line2:#3a4678;
+--ink:#e8eaf6; --sub:#aab3d6; --dim:#7c86b0;
+--gold:#f5c451; --gold2:#ffdf8a; --teal:#3ddad7; --pink:#ff7aa8;
+--red:#ff6b6b; --green:#5ee08a; --amber:#ffb454;
+--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--teal)}
+button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 40px}
+
+/* ── top strip ── */
+.strip{background:#060812;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim)}
+.strip.in{max-width:1080px;margin:0 auto;padding:5px 14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.strip b{color:var(--sub);font-weight:600}
+
+/* ── header ── */
+header{border-bottom:2px solid var(--gold);background:linear-gradient(180deg,#131a38,#0a0d1a)}
+.hd{max-width:1080px;margin:0 auto;padding:18px 14px 14px}
+.hd.moon{font-size:13px;color:var(--gold);letter-spacing:.14em}
+h1{margin:4px 0 6px;font-size:clamp(26px,5.4vw,40px);line-height:1.2;font-weight:900;letter-spacing:.01em}
+h1.accent{color:var(--gold)}
+.lede{margin:0;color:var(--sub);font-size:14px;max-width:46em}
+.hdmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid var(--line2);background:var(--panel);border-radius:4px;padding:3px 9px;font-size:12px;color:var(--sub)}
+.chip b{color:var(--ink)}
+.chip.gold{border-color:#6b5a1e;color:var(--gold2)}
+
+/* ── PR box ── */
+.pr{margin:14px 0 0;border:1px dashed var(--amber);background:#241c0d;border-radius:6px;padding:10px 12px;font-size:13px;color:#f3d9a4}
+.pr b{color:var(--amber)}
+
+/* ── nav ── */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(10,13,26,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc.in{max-width:1080px;margin:0 auto;padding:0 8px;display:flex;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;color:var(--sub);text-decoration:none;font-size:13px;font-weight:700;padding:11px 10px;min-height:44px;display:flex;align-items:center}
+nav.toc a:hover{color:var(--gold2)}
+
+/* ── sections ── */
+section{margin-top:30px;scroll-margin-top:58px}
+h2{font-size:20px;font-weight:900;margin:0 0 4px;padding-left:10px;border-left:5px solid var(--gold);line-height:1.35}
+h2.en{font-size:11px;color:var(--dim);letter-spacing:.12em;font-weight:700;margin-left:8px}
+.secnote{color:var(--sub);font-size:13.5px;margin:4px 0 12px}
+h3{font-size:16px;font-weight:800;margin:20px 0 6px;color:var(--gold2)}
+
+/* ── formula bar ── */
+.formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.fcell{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.fcell.k{font-size:11px;color:var(--dim);letter-spacing:.08em;font-weight:700}
+.fcell.v{font-size:17px;font-weight:800;margin-top:2px}
+.fcell.v small{font-size:12px;color:var(--sub);font-weight:600}
+
+/* ── table ── */
+.tblwrap{border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:#1d2650;color:#cdd6ff;text-align:left;font-size:12px;letter-spacing:.04em;padding:9px 10px;border-bottom:2px solid var(--gold);white-space:nowrap}
+tbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--panel2)}
+td.svc{font-weight:800;font-size:14.5px;white-space:nowrap}
+td.svc.tag{display:block;font-weight:600;font-size:11px;color:var(--dim);margin-top:2px;white-space:normal}
+.rate{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--gold2);white-space:nowrap}
+.rate small{color:var(--sub);font-size:11px}
+.free{font-weight:700;color:var(--green)}
+.warn{color:var(--amber);font-size:12.5px}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:3px;padding:1px 6px;vertical-align:2px;margin-left:6px;letter-spacing:.03em}
+.b-official{background:#123f2a;color:#7ce8a8;border:1px solid #1f6b45}
+.b-second{background:#3a2c10;color:#ffd98a;border:1px solid #7a5c1a}
+.tot{font-family:var(--mono);white-space:nowrap}
+.src{font-size:11px;color:var(--dim)}
+
+/* ── calculator ── */
+.calc{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:16px}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.calcgrid{grid-template-columns:1fr}}
+label.fl{display:block;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.06em;margin-bottom:5px}
+select,input[type="number"]{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:9px 10px;font-size:16px;font-family:inherit}
+input[type="range"]{width:100%;accent-color:var(--gold);min-height:2.25rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+.presets button.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.result{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.rcell{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.rcell.k{font-size:11px;color:var(--dim);font-weight:700}
+.rcell.v{font-family:var(--mono);font-size:21px;font-weight:800;color:var(--gold2)}
+.rcell.v small{font-size:12px;color:var(--sub)}
+.rcell.main{border-color:var(--gold);background:#221d0d}
+.rcell.main.v{font-size:26px;color:var(--gold)}
+.rnote{font-size:13px;color:var(--sub);margin-top:10px}
+.rnote b{color:var(--ink)}
+.freebar{height:10px;border-radius:5px;background:#232a4d;overflow:hidden;margin-top:10px;display:flex}
+.freebar.f{background:var(--green)}
+.freebar.p{background:var(--gold)}
+.barlab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:4px;flex-wrap:wrap;gap:2px 10px}
+
+/* ── service cards ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.card h3{margin:0 0 2px;color:var(--ink);font-size:16.5px}
+.card.sub{font-size:12px;color:var(--dim);margin-bottom:10px}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:13.5px}
+.kv dt{color:var(--dim);font-weight:700;font-size:12px;padding-top:2px}
+.kv dd{margin:0}
+.card ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
+.card ul li{margin:3px 0}
+.card ul li b{color:var(--amber)}
+.linkslot{margin-top:12px;border:1px dashed var(--line2);border-radius:6px;padding:9px 10px;font-size:12px;color:var(--dim);text-align:center;background:var(--bg2)}
+.linkbtn{margin-top:12px;display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--gold);color:#14100a;border-radius:6px;padding:10px 12px;font-size:14.5px;font-weight:800;text-decoration:none;text-align:center}
+.linkbtn:hover{background:var(--gold2)}
+
+/* ── steps / lists ── */
+.steps{counter-reset:st;display:grid;gap:8px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 52px;position:relative;font-size:14px}
+.step::before{counter-increment:st;content:counter(st);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#14100a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step b{color:var(--gold2)}
+.callout{border:1px solid #6e2b3a;background:#2a121c;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#f3c3d2;margin-top:12px}
+.callout b{color:var(--pink)}
+.note2{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--sub)}
+.note2 b{color:var(--ink)}
+
+/* ── sources / footer ── */
+.sources{font-size:12.5px;color:var(--sub)}
+.sources li{margin:6px 0;word-break:break-all}
+footer{margin-top:36px;border-top:2px solid var(--gold);padding-top:16px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.flinks a{border:1px solid var(--line2);background:var(--panel);border-radius:6px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.disc{font-size:12px;color:var(--dim);margin-top:14px}
+
+/* ── mobile table → cards ── */
+@media(max-width:760px){
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+tbody tr{border-bottom:2px solid var(--line2);padding:8px 4px}
+tbody td{border-bottom:none;padding:4px 10px}
+tbody td::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--dim);font-weight:800;letter-spacing:.06em}
+td.svc{font-size:16px;white-space:normal}
+td.svc .tag{white-space:normal}
+td.svc::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="in">
+<span>最終確認：<b>2026年12月6日</b></span>
+<span>対象：<b>主要7サービス</b></span>
+<span>単価レンジ：<b>1分 100円〜600円</b></span>
+<span>出典：<b>公式料金ページ＋二次情報（明記）</b></span>
+</div></div>
+
+<header><div class="hd">
+<div class="moon">🌙 NIGHT PRICE WATCH — 深夜でも、料金は数字で読む</div>
+<h1>電話占い<span class="accent">料金</span>ウォッチ</h1>
+<p class="lede">「初回10分無料」「初回4,000円分無料」——その見出しの裏にある<b>1分単価・通話料・無料枠の条件</b>を並べて比べるページです。無料枠を超えたら何円かかるかまで、計算機でその場で出せます。占いの的中を保証するページではありません。料金表の読み方を整理するページです。</p>
+<div class="hdmeta">
+<span class="chip gold">PR表記あり（下記）</span>
+<span class="chip">計算式：<b>1分単価 × 分数</b></span>
+<span class="chip">30分総額目安：<b>3,000円〜18,000円</b></span>
+<span class="chip">更新：<b>2026-12-06</b></span>
+</div>
+<div class="pr"><b>PR：</b> 本ページはアフィリエイトプログラムに参加しています。ココナラ電話占いは提携済みのため公式リンクを設置しています。その他のサービスは提携申請中（審査中）のため、「提携リンク設置予定」と明記した枠のみで、リンクは未設置です。料金・条件は各社公式情報をもとに記載し、広告の有無で数値は変えていません。</div>
+</div></header>
+
+<nav class="toc"><div class="in">
+<a href="#hikaku">料金比較表</a>
+<a href="#calc">総額計算機</a>
+<a href="#muryo">初回無料の読み方</a>
+<a href="#kakusha">各社メモ</a>
+<a href="#yosan">予算の決め方</a>
+<a href="#shutten">出典</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ═══ 計算の前提 ═══ -->
+<section style="margin-top:20px">
+<h2>まず前提：料金は「分数」で決まる<span class="en">HOW IT WORKS</span></h2>
+<p class="secnote">電話占いは相談内容ではなく、<b>つながっていた分数</b>で課金される従量制です。沈黙している時間も課金対象。1分未満の端数は切り上げになる会社が一般的です。</p>
+<div class="formula">
+<div class="fcell"><div class="k">基本式</div><div class="v">単価 × 分数</div></div>
+<div class="fcell"><div class="k">1分単価の幅</div><div class="v">100〜600<small> 円／分</small></div></div>
+<div class="fcell"><div class="k">通話料</div><div class="v">0円〜自己負担</div></div>
+<div class="fcell"><div class="k">初回無料</div><div class="v">2タイプ<small>（下記）</small></div></div>
+</div>
+<div class="note2">同じ「1分240円」でも、<b>通話料が自己負担の会社</b>では総額が上乗せされます。単価だけでなく「単価＋通話料＋無料枠の条件」の3点セットで読むのがこのページのやり方です。</div>
+</section>
+
+<!-- ═══ 比較表 ═══ -->
+<section id="hikaku">
+<h2>料金比較表<span class="en">PRICE TABLE</span></h2>
+<p class="secnote">総額目安は<b>下限単価 × 分数</b>（通話料・無料枠の差し引きなし）。実際に選ぶ占い師の単価で変わります。凡例：<span class="badge b-official">公式確認</span>＝2026-12-06に公式ページで確認 ／ <span class="badge b-second">二次情報</span>＝公式情報をもとにした第三者整理（2026-11-17〜18確認）に基づくため、利用前に公式で再確認を。</p>
+<div class="tblwrap"><table>
+<thead><tr>
+<th>サービス</th><th>1分単価</th><th>通話料</th><th>初回無料枠と条件</th><th>10分</th><th>30分</th><th>60分</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class="svc" data-l="">電話占いヴェルニ<span class="badge b-official">公式確認</span><span class="tag">在籍 約1,700名／中心単価は240円（第三者集計）</span></td>
+<td data-l="1分単価"><span class="rate">180〜600<small>円</small></span></td>
+<td data-l="通話料"><span class="free">無料</span><br><span class="src">フリーダイヤル</span></td>
+<td data-l="初回無料"><span class="free">4,000円分ポイント</span><br><span class="warn">⚠ 後払い（自動精算）登録が受け取り条件。アプリ登録だと1,500円分に減額との二次情報あり。有効期限は登録日含め10日で失効（二次情報・公式未明記）</span></td>
+<td class="tot" data-l="10分">1,800円〜</td><td class="tot" data-l="30分">5,400円〜</td><td class="tot" data-l="60分">10,800円〜</td>
+</tr>
+<tr>
+<td class="svc" data-l="">電話占いデスティニー<span class="badge b-official">公式確認</span><span class="tag">チャット鑑定 1分159円〜もあり</span></td>
+<td data-l="1分単価"><span class="rate">189<small>円〜（電話）</small></span></td>
+<td data-l="通話料"><span class="free">0円</span><br><span class="src">会社負担</span></td>
+<td data-l="初回無料"><span class="free">初回10分無料</span>（最大2,450円分）<br><span class="warn">⚠ 無料10分が終わる時点の通知なし（公式明記）。単価の高い先生だと10分前に金額上限に達する場合あり</span></td>
+<td class="tot" data-l="10分">1,890円〜</td><td class="tot" data-l="30分">5,670円〜</td><td class="tot" data-l="60分">11,340円〜</td>
+</tr>
+<tr>
+<td class="svc" data-l="">電話占いリノア<span class="badge b-official">公式確認</span><span class="tag">公式料金ページの計算例つき</span></td>
+<td data-l="1分単価"><span class="rate">280<small>円（税込）〜</small></span></td>
+<td data-l="通話料">自己負担</td>
+<td data-l="初回無料"><span class="free">初回鑑定 最大10分無料</span><br><span class="warn">⚠ 後払いの支払期限は鑑定日から4日以内。公式例：1分280円で20分話すと有料分10分＝2,800円</span></td>
+<td class="tot" data-l="10分">2,800円〜</td><td class="tot" data-l="30分">8,400円〜</td><td class="tot" data-l="60分">16,800円〜</td>
+</tr>
+<tr>
+<td class="svc" data-l="">ココナラ電話占い<span class="badge b-second">二次情報</span><span class="tag">占い師が出品者として単価を設定するマーケット型</span></td>
+<td data-l="1分単価"><span class="rate">100〜500<small>円</small></span></td>
+<td data-l="通話料">アプリ通話は無料<br><span class="src">電話回線は +20円／分</span></td>
+<td data-l="初回無料">新規登録クーポン<br><span class="warn">⚠ 金額表記が公式内でも「3,000円分」「300円オフ」と揺れているとの第三者報告あり。申込時点の表示で確認を</span></td>
+<td class="tot" data-l="10分">1,000円〜</td><td class="tot" data-l="30分">3,000円〜</td><td class="tot" data-l="60分">6,000円〜</td>
+</tr>
+<tr>
+<td class="svc" data-l="">電話占いセラ<span class="badge b-second">二次情報</span><span class="tag">リノアと同系列の運営とされる</span></td>
+<td data-l="1分単価"><span class="rate">280<small>円〜</small></span></td>
+<td data-l="通話料">自己負担</td>
+<td data-l="初回無料"><span class="free">初回鑑定 最大10分無料</span><br><span class="warn">⚠ 後払い期限などの詳細条件は公式で要確認</span></td>
+<td class="tot" data-l="10分">2,800円〜</td><td class="tot" data-l="30分">8,400円〜</td><td class="tot" data-l="60分">16,800円〜</td>
+</tr>
+<tr>
+<td class="svc" data-l="">電話占いピュアリ<span class="badge b-second">二次情報</span><span class="tag">老舗系。在籍規模は大きめ</span></td>
+<td data-l="1分単価"><span class="rate">292〜473<small>円</small></span></td>
+<td data-l="通話料">公式で要確認</td>
+<td data-l="初回無料"><span class="free">初回10分無料</span>（最大4,730円分）</td>
+<td class="tot" data-l="10分">2,920円〜</td><td class="tot" data-l="30分">8,760円〜</td><td class="tot" data-l="60分">17,520円〜</td>
+</tr>
+<tr>
+<td class="svc" data-l="">電話占いフィール<span class="badge b-second">二次情報</span><span class="tag">初回特典の総額は大きいが内訳に注意</span></td>
+<td data-l="1分単価"><span class="rate">220〜520<small>円</small></span></td>
+<td data-l="通話料">公式で要確認</td>
+<td data-l="初回無料"><span class="free">最大9,000円分</span><br><span class="warn">⚠ 内訳は登録3,000円分＋鑑定ボーナス最大6,000円分。登録だけでもらえるのは3,000円分</span></td>
+<td class="tot" data-l="10分">2,200円〜</td><td class="tot" data-l="30分">6,600円〜</td><td class="tot" data-l="60分">13,200円〜</td>
+</tr>
+</tbody>
+</table></div>
+<p class="secnote" style="margin-top:8px">※「〜」は下限単価ベースの目安です。ヴェルニで中心帯の1分240円を選ぶと30分＝<span class="num">7,200円</span>。下限の先生がどれくらいいるかは会社ごとに違うため、<b>実際に選ぶ先生の単価</b>で計算してください（次の計算機でできます）。</p>
+</section>
+
+<!-- ═══ 計算機 ═══ -->
+<section id="calc">
+<h2>総額計算機<span class="en">CALCULATOR</span></h2>
+<p class="secnote">サービスと先生の単価、話す分数を選ぶと、<b>初回無料枠を差し引いた支払い目安</b>が出ます。通話料（自己負担の会社）は含みません。</p>
+<div class="calc">
+<div class="calcgrid">
+<div>
+<label class="fl" for="svcSel">サービス</label>
+<select id="svcSel"></select>
+</div>
+<div>
+<label class="fl" for="rateSel">先生の1分単価</label>
+<select id="rateSel"></select>
+</div>
+<div>
+<label class="fl" for="minRange">話す分数：<span class="num" id="minLabel">30</span>分</label>
+<input type="range" id="minRange" min="1" max="120" value="30" step="1">
+<div class="presets" id="presets">
+<button type="button" data-m="10">10分</button>
+<button type="button" data-m="20">20分</button>
+<button type="button" data-m="30" class="on">30分</button>
+<button type="button" data-m="45">45分</button>
+<button type="button" data-m="60">60分</button>
+</div>
+</div>
+<div>
+<label class="fl" for="firstChk">初回無料枠</label>
+<select id="firstSel">
+<option value="first">初回利用（無料枠を適用）</option>
+<option value="repeat">2回目以降（無料枠なし）</option>
+</select>
+<p class="rnote" id="freeDesc" style="margin-top:8px"></p>
+</div>
+</div>
+<div class="result">
+<div class="rgrid">
+<div class="rcell"><div class="k">鑑定料（単価×分数）</div><div class="v" id="rGross">—</div></div>
+<div class="rcell"><div class="k">無料枠で引かれる分</div><div class="v" id="rFree" style="color:var(--green)">—</div></div>
+<div class="rcell main"><div class="k">支払い目安</div><div class="v" id="rPay">—</div></div>
+<div class="rcell"><div class="k">無料で話せる時間</div><div class="v" id="rFreeMin">—</div></div>
+</div>
+<div class="freebar"><div class="f" id="barF"></div><div class="p" id="barP"></div></div>
+<div class="barlab"><span id="barFLab"></span><span id="barPLab"></span></div>
+<p class="rnote" id="rWarn"></p>
+</div>
+</div>
+</section>
+
+<!-- ═══ 初回無料の読み方 ═══ -->
+<section id="muryo">
+<h2>初回無料は2タイプある<span class="en">FREE TRIAL TYPES</span></h2>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card">
+<h3>タイプA：「10分無料」型</h3>
+<div class="sub">デスティニー／リノア／セラ／ピュアリ など</div>
+<ul>
+<li>最初の10分が無料、<b>超えた分は1分ごとに通常料金</b>。20分話せば有料分は10分</li>
+<li>デスティニーは<b>無料終了時点の通知なし</b>（公式明記）。自分でタイマーをかける前提で使う</li>
+<li>デスティニーは金額上限「最大2,450円分」も併記。高単価の先生だと10分前に上限到達の可能性</li>
+<li>リノア公式の計算例：1分280円×20分 → 無料10分を除き <b>2,800円</b></li>
+</ul>
+</div>
+<div class="card">
+<h3>タイプB：「金額分ポイント」型</h3>
+<div class="sub">ヴェルニ 4,000円分／フィール 最大9,000円分 など</div>
+<ul>
+<li>話せる時間は単価で変わる：ヴェルニ4,000円分なら <b>240円の先生で約16分</b>、400円なら10分、180円なら約22分</li>
+<li>ヴェルニは<b>後払い（自動精算）登録が受け取り条件</b>。登録だけではもらえない</li>
+<li>有効期限に注意：登録日含め10日で失効との二次情報（公式ページで期限明記は未確認）</li>
+<li>ヴェルニ公式FAQの例：180円×30分＝5,400円 − 4,000円分 ＝ <b>支払い1,400円</b></li>
+</ul>
+</div>
+</div>
+<div class="callout"><b>共通の注意：</b> どちらのタイプも「無料分だけ使って終わる」には自分で時間を切る必要があります。自動で通話が切れる仕組みではない会社がほとんどで、無料枠の終了通知がない会社もあります。かけ直し・延長はそのまま有料分です。</div>
+
+<h3>支払い方でも実質単価は変わる（ヴェルニの例・公式確認）</h3>
+<div class="note2">
+ヴェルニは先払いでポイントを買うと上乗せがあります：<b>5,000円購入で5,500pt、10,000円購入で11,500pt</b>。10,000円分買えば実質単価は約13%下がります。逆に後払いに上乗せはありません。リノア・セラは後払い基本で<b>鑑定日から4日以内</b>の支払いが必要（リノア公式確認）。後払いは話している最中に金額感覚が薄くなりやすいので、先に予算を決めるのが安全です。
+</div>
+</section>
+
+<!-- ═══ 各社メモ ═══ -->
+<section id="kakusha">
+<h2>各社メモ<span class="en">SERVICE NOTES</span></h2>
+<p class="secnote">公式確認できた事実と、二次情報は分けて書いています。ココナラ電話占いは提携済みのため公式リンク（PR）を設置しています。その他のリンク枠は提携承認後に公式リンクを入れる場所で、現在は未設置です。</p>
+<div class="cards">
+
+<div class="card">
+<h3>電話占いヴェルニ <span class="badge b-official">公式確認</span></h3>
+<div class="sub">老舗・大規模型 ／ 2026-12-06 公式確認</div>
+<dl class="kv">
+<dt>1分単価</dt><dd><span class="num">180〜600円</span>（20円刻み22段階）</dd>
+<dt>通話料</dt><dd>無料（フリーダイヤル）</dd>
+<dt>初回特典</dt><dd>4,000円分ポイント ※後払い登録が条件</dd>
+<dt>支払い</dt><dd>先払い（pt上乗せあり）／後払い</dd>
+</dl>
+<ul>
+<li>単価の幅が最大級。<b>先生選びで総額が3倍以上変わる</b></li>
+<li>先払い10,000円購入で11,500pt＝実質約13%引き</li>
+<li>無料ptの失効期限（10日）は二次情報。登録前に公式で確認を</li>
+</ul>
+<div class="linkslot">承認後に公式サイトへのリンクをここに設置します</div>
+</div>
+
+<div class="card">
+<h3>電話占いデスティニー <span class="badge b-official">公式確認</span></h3>
+<div class="sub">電話＋チャット対応 ／ 2026-12-06 公式確認</div>
+<dl class="kv">
+<dt>1分単価</dt><dd>電話 <span class="num">189円〜</span>／チャット <span class="num">159円〜</span></dd>
+<dt>通話料</dt><dd>0円（会社負担）</dd>
+<dt>初回特典</dt><dd>初回10分無料（最大2,450円分）</dd>
+<dt>注意</dt><dd>無料終了の通知なし</dd>
+</dl>
+<ul>
+<li>下限単価は主要社で最安クラス。チャットはさらに安い</li>
+<li><b>通知なし</b>のため、10分で切るならタイマー必須</li>
+<li>金額上限つき：高単価の先生では10分フルに無料にならない場合あり</li>
+</ul>
+<div class="linkslot">承認後に公式サイトへのリンクをここに設置します</div>
+</div>
+
+<div class="card">
+<h3>電話占いリノア <span class="badge b-official">公式確認</span></h3>
+<div class="sub">後払い中心 ／ 2026-12-06 公式料金ページ確認</div>
+<dl class="kv">
+<dt>1分単価</dt><dd><span class="num">280円（税込）〜</span></dd>
+<dt>通話料</dt><dd>自己負担</dd>
+<dt>初回特典</dt><dd>初回鑑定 最大10分無料</dd>
+<dt>後払い</dt><dd>鑑定日から4日以内に支払い</dd>
+</dl>
+<ul>
+<li>公式ページに計算例が明記されていて読みやすい</li>
+<li>通話料が別途かかる分、<b>総額は表の目安より少し上</b>になる</li>
+<li>自動精算を設定すると後払い上限が広がる案内あり。上限拡大＝使いすぎリスクとして扱う</li>
+</ul>
+<div class="linkslot">承認後に公式サイトへのリンクをここに設置します</div>
+</div>
+
+<div class="card">
+<h3>ココナラ電話占い <span class="badge b-second">二次情報</span></h3>
+<div class="sub">マーケット型 ／ 第三者整理 2026-11-17〜18確認分</div>
+<dl class="kv">
+<dt>1分単価</dt><dd><span class="num">100〜500円</span>（出品者設定）</dd>
+<dt>通話料</dt><dd>アプリ通話 無料／電話回線 +20円／分</dd>
+<dt>初回特典</dt><dd>新規登録クーポン（金額表記に揺れあり）</dd>
+<dt>中心帯</dt><dd>1分200〜350円が中心との案内</dd>
+</dl>
+<ul>
+<li>最安100円の出品は実在するが、<b>中心は200〜350円</b>。最安値で予算を組まない</li>
+<li>クーポン金額は申込時点の公式表示で確認を</li>
+</ul>
+<a class="linkbtn" href="https://px.a8.net/svt/ejp?a8mat=4BIK86+AS6N76+2PEO+BWVTE" target="_blank" rel="sponsored noopener">ココナラ電話占いの公式サイトを見る（PR）→</a>
+</div>
+
+<div class="card">
+<h3>電話占いセラ <span class="badge b-second">二次情報</span></h3>
+<div class="sub">後払い中心 ／ 第三者整理 2026-11-17〜18確認分</div>
+<dl class="kv">
+<dt>1分単価</dt><dd><span class="num">280円〜</span></dd>
+<dt>通話料</dt><dd>自己負担</dd>
+<dt>初回特典</dt><dd>初回鑑定 最大10分無料</dd>
+<dt>後払い</dt><dd>期限等の詳細は公式で要確認</dd>
+</dl>
+<ul>
+<li>料金帯はリノアとほぼ同水準</li>
+<li>条件の細部は二次情報ベースのため、利用前に公式料金ページで再確認を</li>
+</ul>
+<div class="linkslot">承認後に公式サイトへのリンクをここに設置します</div>
+</div>
+
+<div class="card">
+<h3>ピュアリ／フィール <span class="badge b-second">二次情報</span></h3>
+<div class="sub">第三者整理 2026-11-17〜18確認分</div>
+<dl class="kv">
+<dt>ピュアリ</dt><dd><span class="num">292〜473円</span>／初回10分無料（最大4,730円分）</dd>
+<dt>フィール</dt><dd><span class="num">220〜520円</span>／最大9,000円分（登録3,000円分＋鑑定ボーナス最大6,000円分）</dd>
+</dl>
+<ul>
+<li>フィールの「最大9,000円分」は合算表示。<b>登録だけでもらえるのは3,000円分</b></li>
+<li>両社とも通話料・細部条件は公式で要確認</li>
+</ul>
+<div class="linkslot">承認後に公式サイトへのリンクをここに設置します</div>
+</div>
+
+</div>
+</section>
+
+<!-- ═══ 予算の決め方 ═══ -->
+<section id="yosan">
+<h2>予算を決めてからかける<span class="en">BUDGET FIRST</span></h2>
+<p class="secnote">電話占いは娯楽・相談サービスです。料金は分数で積み上がるため、金額で失敗しない手順はシンプルです。</p>
+<div class="steps">
+<div class="step"><b>先生の単価を確認する。</b>「180円〜」の下限ではなく、実際に選ぶその人の1分単価を見る。</div>
+<div class="step"><b>予算 ÷ 単価で話せる分数を先に決める。</b>例：予算5,000円 ÷ 1分240円 ＝ 約20分。分数が先、相談内容はその枠の中。</div>
+<div class="step"><b>無料枠の境目をタイマーで管理する。</b>終了通知がない会社がある。10分無料なら9分でまとめに入るくらいが安全。</div>
+<div class="step"><b>通話料と後払い期限も予算に入れる。</b>自己負担の会社は通話料ぶん上乗せ。後払いは「払った気がしない」まま積み上がるので、使った額をその場でメモする。</div>
+</div>
+<div class="callout"><b>線引き：</b> 医療・法律・お金の重大な判断を占いに委ねないこと。眠れないほど悩んでいる状態での長時間利用や、借りてまで使う利用はおすすめしません。あらかじめ決めた予算と時間の範囲で使うのが、このページの立場です。</div>
+</section>
+
+<!-- ═══ 出典 ═══ -->
+<section id="shutten">
+<h2>出典と確認日<span class="en">SOURCES</span></h2>
+<ul class="sources">
+<li>電話占いヴェルニ「料金案内と支払い方法」：鑑定料金1分180円〜600円、通話料無料、先払いポイント上乗せ表 — <a href="https://vernis.co.jp/pay_guide.php" target="_blank" rel="noopener">vernis.co.jp/pay_guide.php</a>（2026年12月6日確認）</li>
+<li>電話占いヴェルニ公式FAQ：無料ポイント4,000円分は初めて後払い登録する方への特典、計算例（180円×30分＝5,400円、差し引き後1,400円）— <a href="https://vernis.co.jp/adlp47.php" target="_blank" rel="noopener">vernis.co.jp/adlp47.php</a>（2026年12月6日確認）</li>
+<li>電話占いデスティニー「初めてご利用の方・料金案内」：電話1分189円〜、チャット1分159円〜、通話料0円、初回10分無料（最大2,450円分）、無料10分経過時の通知なし — <a href="https://d-ny.jp/ssl/sp/Visitor.php" target="_blank" rel="noopener">d-ny.jp</a>（2026年12月6日確認）</li>
+<li>電話占いリノア「料金システム」：1分280円（税込）〜、初回鑑定最大10分無料、計算例、後払い期限は鑑定日から4日以内 — <a href="https://fortune-linoa.jp/ZG/PAGE/INDEX/CODE/G_STATIC_PRICE/" target="_blank" rel="noopener">fortune-linoa.jp</a>（2026年12月6日確認。ページ更新により現在の単価は公式で再確認が必要）</li>
+<li>ココナラ電話占い／セラ／ピュアリ／フィールの単価・特典、ヴェルニ無料ポイントの失効期限（10日）・アプリ登録時の減額は、2026年11月17〜18日に各社公式サイトで確認と明記された第三者整理に基づく<b>二次情報</b>です。公式ページでは確認できていない項目を含みます。</li>
+</ul>
+</section>
+
+<footer>
+<div style="font-weight:900;font-size:15px">関連サイト（同じ「数字で比べる」シリーズ）</div>
+<div class="flinks">
+<a href="https://suji-no-memo.blogspot.com" target="_blank" rel="noopener">📊 ブログ「配当と手数料の数字メモ」</a>
+<a href="https://note.com/sharp_aaa1234" target="_blank" rel="noopener">📝 note（S｜手数料・配当・競馬の数字メモ）</a>
+</div>
+<p class="disc">※ 本ページは料金・条件の情報整理であり、占いの的中や効果を保証するものではありません。料金・特典・条件は各社が変更する場合があります。利用前に各社公式ページで最新情報をご確認ください。利用は予算を決めたうえで、ご自身の判断で行ってください。数値の確認日：2026年12月6日（二次情報は各項目に明記）。</p>
+</footer>
+
+</div>
+
+<script>
+var SERVICES = [
+{ id:"vernis", name:"ヴェルニ（公式確認）", rates:[180,240,300,400,600], def:240,
+freeType:"points", freeYen:4000,
+freeText:"初回特典：4,000円分ポイント（後払い登録が条件）",
+warn:"注意：無料ポイントの有効期限は登録日含め10日で失効との二次情報があります。アプリ登録だと1,500円分に減る場合あり。"},
+{ id:"destiny", name:"デスティニー（公式確認）", rates:[189,245,300,400], def:189,
+freeType:"minutes", freeMin:10, freeCap:2450,
+freeText:"初回特典：最初の10分無料（最大2,450円分まで）",
+warn:"注意：無料10分が終わる時点の通知はありません（公式明記）。タイマー必須。単価が高いと金額上限2,450円に先に達します。"},
+{ id:"linoa", name:"リノア（公式確認）", rates:[280,330,400,500], def:280,
+freeType:"minutes", freeMin:10, freeCap:0,
+freeText:"初回特典：初回鑑定 最大10分無料",
+warn:"注意：通話料は自己負担（この計算には含みません）。後払いの支払期限は鑑定日から4日以内。"},
+{ id:"coconala", name:"ココナラ電話占い（二次情報）", rates:[100,200,250,350,500], def:250,
+freeType:"none", freeYen:0,
+freeText:"初回特典：新規登録クーポン（金額表記に揺れがあるため計算に含めません）",
+warn:"注意：二次情報ベース。中心帯は1分200〜350円。電話回線利用時は通話料+20円／分（アプリ通話は無料）。"},
+{ id:"sera", name:"セラ（二次情報）", rates:[280,330,400,500], def:280,
+freeType:"minutes", freeMin:10, freeCap:0,
+freeText:"初回特典：初回鑑定 最大10分無料（二次情報）",
+warn:"注意：二次情報ベース。通話料は自己負担（この計算には含みません）。詳細条件は公式で要確認。"},
+{ id:"puri", name:"ピュアリ（二次情報）", rates:[292,350,400,473], def:350,
+freeType:"minutes", freeMin:10, freeCap:4730,
+freeText:"初回特典：初回10分無料（最大4,730円分・二次情報）",
+warn:"注意：二次情報ベース。通話料・細部条件は公式で要確認。"},
+{ id:"feel", name:"フィール（二次情報）", rates:[220,300,400,520], def:300,
+freeType:"points", freeYen:3000,
+freeText:"初回特典：登録で3,000円分（最大9,000円分は鑑定ボーナス込みのため登録分のみで計算）",
+warn:"注意：二次情報ベース。「最大9,000円分」のうち登録だけでもらえるのは3,000円分として計算しています。"}
+];
+var svcSel=document.getElementById("svcSel"), rateSel=document.getElementById("rateSel"),
+minRange=document.getElementById("minRange"), minLabel=document.getElementById("minLabel"),
+firstSel=document.getElementById("firstSel");
+SERVICES.forEach(function(s,i){ var o=document.createElement("option"); o.value=i; o.textContent=s.name; svcSel.appendChild(o);});
+function yen(n){ return n.toLocaleString("ja-JP")+"円";}
+function fillRates(){
+var s=SERVICES[+svcSel.value]; rateSel.innerHTML="";
+s.rates.forEach(function(r){ var o=document.createElement("option"); o.value=r; o.textContent="1分 "+r+"円"; if(r===s.def)o.selected=true; rateSel.appendChild(o);});
+}
+function calc(){
+var s=SERVICES[+svcSel.value], rate=+rateSel.value, mins=+minRange.value;
+minLabel.textContent=mins;
+var gross=rate*mins, free=0, freeMin=0;
+if(firstSel.value==="first"){
+if(s.freeType==="minutes"){ free=Math.min(gross, rate*s.freeMin); if(s.freeCap) free=Math.min(free,s.freeCap); freeMin=rate>0?Math.floor(free/rate):0;}
+else if(s.freeType==="points"){ free=Math.min(gross, s.freeYen); freeMin=rate>0?Math.floor(free/rate):0;}
+}
+var pay=gross-free;
+document.getElementById("rGross").innerHTML=yen(gross);
+document.getElementById("rFree").innerHTML="−"+yen(free);
+document.getElementById("rPay").innerHTML=yen(pay);
+document.getElementById("rFreeMin").innerHTML=freeMin>0?("約"+freeMin+"<small>分</small>"):"0<small>分</small>";
+document.getElementById("freeDesc").innerHTML=(firstSel.value==="first"? s.freeText: "2回目以降は無料枠なし。全額が単価×分数です。");
+document.getElementById("rWarn").innerHTML="<b>"+s.name.split("（")[0]+"：</b> "+s.warn;
+var fp=gross>0? (free/gross*100):0;
+document.getElementById("barF").style.width=fp+"%";
+document.getElementById("barP").style.width=(100-fp)+"%";
+document.getElementById("barFLab").textContent=free>0?("無料枠 "+yen(free)):"";
+document.getElementById("barPLab").textContent="有料分 "+yen(pay)+"（"+mins+"分中 約"+(mins-freeMin)+"分）";
+var btns=document.querySelectorAll("#presets button");
+btns.forEach(function(b){ b.classList.toggle("on", +b.getAttribute("data-m")===mins);});
+}
+svcSel.addEventListener("change", function(){ fillRates(); calc();});
+rateSel.addEventListener("change", calc);
+firstSel.addEventListener("change", calc);
+minRange.addEventListener("input", calc);
+document.querySelectorAll("#presets button").forEach(function(b){
+b.addEventListener("click", function(){ minRange.value=b.getAttribute("data-m"); calc();});
+});
+fillRates(); calc();
+</script>
+</body>
+</html>
