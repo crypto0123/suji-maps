@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>数字ウォッチ｜高配当・FX・指標・手数料を数字で監視</title>
+<meta name="description" content="高配当株ランキング、FXキャンペーン、スワップ・スプレッド、経済指標、副業プラットフォーム手数料改定を数字と出典日つきで監視するデータサイト。">
+<style>
+:root{
+--bg:#eef0f3; --panel:#ffffff; --panel2:#f7f8fa; --ink:#14181f; --muted:#5b6472; --line:#c9ced8; --line2:#e2e5ea;
+--navy:#0e1e3d; --navy2:#162d5a; --accent:#c8102e; --accent2:#0b6e2f; --warn:#b00020; --warn-bg:#ffe9ec; --ok:#0b6e2f; --ok-bg:#e6f4ea;
+--gold:#8a6d00; --gold-bg:#fff6d6; --blue:#0b4f9c; --blue-bg:#e8f1fb; --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#0d1117; --panel:#161b22; --panel2:#1c232e; --ink:#e6edf3; --muted:#9aa4b2; --line:#30363d; --line2:#262c36; --navy:#0a1428; --navy2:#12244d; --warn-bg:#3d1218; --ok-bg:#12351f; --gold-bg:#3a3005; --blue-bg:#12283f;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:13px;line-height:1.55}
+a{color:var(--blue)}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:36px}
+.num,.mono,td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+header.top{background:var(--navy);color:#fff;padding:10px 12px 8px;border-bottom:3px solid var(--accent)}
+header.top.topline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;max-width:1180px;margin:0 auto}
+header.top h1{margin:0;font-size:22px;letter-spacing:.02em;font-weight:900}
+header.top h1 span{color:#ffb3bc}
+header.top.tag{font-size:11px;color:#cbd6ee}
+header.top.meta{margin-left:auto;font-size:11px;color:#cbd6ee;font-family:var(--mono)}
+.prbar{background:#fff3cd;color:#5c4a00;border-bottom:1px solid #e6d48a;padding:5px 12px;font-size:11px;text-align:center}
+@media (prefers-color-scheme: dark){.prbar{background:#3a3005;color:#f0d97a;border-color:#6b5a10}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 8px 32px}
+/* tabs */
+.tabbar{position:sticky;top:0;z-index:20;background:var(--navy);display:flex;gap:2px;overflow-x:auto;padding:4px 4px 0;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbtn{flex:1 0 auto;border:1px solid #2a3f6e;border-bottom:none;background:var(--navy2);color:#dbe4f5;font-weight:700;font-size:12px;padding:9px 10px;cursor:pointer;border-radius:6px 6px 0 0;min-height:44px}
+.tabbtn small{display:block;font-weight:400;font-size:10px;color:#93a7cf;font-family:var(--mono)}
+.tabbtn[aria-selected="true"]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.tabbtn[aria-selected="true"] small{color:var(--muted)}
+.tabpanel{display:none;background:var(--panel);border:1px solid var(--line);border-top:none;padding:10px 10px 16px}
+.tabpanel.active{display:block}
+h2.sec{font-size:16px;margin:14px 0 6px;padding:5px 8px;background:var(--navy);color:#fff;border-left:5px solid var(--accent)}
+h2.sec:first-child{margin-top:2px}
+h3.sub{font-size:13px;margin:12px 0 4px;padding:3px 6px;background:var(--panel2);border:1px solid var(--line2);border-left:4px solid var(--blue)}
+p.note,li{font-size:12px}
+.note{color:var(--muted)}
+.lead{font-size:12.5px;background:var(--blue-bg);border:1px solid var(--line);padding:7px 9px;margin:6px 0}
+.lead b{color:var(--accent)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:640px}
+table.wide{min-width:860px}
+th,td{border:1px solid var(--line2);padding:3px 5px;vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:11px;text-align:center;white-space:nowrap}
+td.r,th.r{text-align:right} td.c{text-align:center}
+tbody tr:nth-child(even){background:var(--panel2)}
+tr.warn td{background:var(--warn-bg)!important}
+td.warncell{background:var(--warn-bg)!important;color:var(--warn);font-weight:800}
+.up{color:var(--ok);font-weight:700}.down{color:var(--warn);font-weight:700}
+.badge{display:inline-block;font-size:10px;padding:0 4px;border:1px solid currentColor;border-radius:3px;font-weight:700;white-space:nowrap}
+.b-red{color:var(--warn);background:var(--warn-bg)}.b-gold{color:var(--gold);background:var(--gold-bg)}.b-blue{color:var(--blue);background:var(--blue-bg)}.b-green{color:var(--ok);background:var(--ok-bg)}.b-gray{color:var(--muted)}
+.flag{font-size:11px;color:var(--warn)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+.kpi div{border:1px solid var(--line);background:var(--panel2);padding:7px 8px}
+.kpi.k{font-size:10px;color:var(--muted)}.kpi.v{font-size:18px;font-weight:900;font-family:var(--mono)}.kpi.v small{font-size:11px}
+details{border:1px solid var(--line);margin:5px 0;background:var(--panel)}
+details summary{cursor:pointer;padding:7px 9px;font-weight:700;background:var(--panel2);min-height:36px}
+details.body{padding:6px 9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr} header.top h1{font-size:19px}}
+/* simulator */
+.sim{border:2px solid var(--navy);padding:10px;background:var(--panel2)}
+.sim label{font-size:11px;font-weight:700;display:block;margin-top:6px}
+.sim input[type=number]{width:100%;padding:7px;font-family:var(--mono);font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.sim.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:640px){.sim.row{grid-template-columns:1fr}}
+.toggle{display:flex;gap:6px;margin-top:8px}
+.toggle button{flex:1;padding:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+.toggle button.on{background:var(--navy);color:#fff}
+.simout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:10px}
+.simout div{background:var(--panel);border:1px solid var(--line);padding:7px}
+.simout.k{font-size:10px;color:var(--muted)}.simout.v{font-size:17px;font-weight:900;font-family:var(--mono)}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.matrix div{border:1px solid var(--line);padding:7px;font-size:12px}
+.matrix h4{margin:0 0 3px;font-size:12px}
+footer{max-width:1180px;margin:14px auto 0;padding:12px;font-size:11px;color:var(--muted);border-top:2px solid var(--navy)}
+footer a{padding:4px 2px;display:inline-block;min-height:32px}
+.affbtn{display:inline-block;background:var(--accent);color:#fff!important;font-weight:800;padding:9px 14px;text-decoration:none;border-radius:4px;min-height:40px}
+.slot{border:1px dashed var(--muted);color:var(--muted);padding:8px;text-align:center;font-size:11px;margin:6px 0}
+.src{font-size:10.5px;color:var(--muted);word-break:break-all}
+.tl{list-style:none;margin:6px 0;padding:0}
+.tl li{border-left:3px solid var(--line);padding:3px 0 3px 9px;margin-left:4px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.tl li.hot{border-left-color:var(--accent)}.tl li.hot::before{background:var(--accent)}
+.tl.d{font-family:var(--mono);font-weight:700;font-size:11px}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topline">
+<h1>数字<span>ウォッチ</span></h1>
+<div class="tag">利回り・スワップ・キャンペーン・指標・手数料改定を、出典と日付つきで監視する</div>
+<div class="meta">DATA: 2026-12-06 JST 時点 / 全タブ調査基準日 2026-12-06</div>
+</div>
+</header>
+<div class="prbar">本サイトはプロモーションを含みます。本サイトは投資助言ではありません。掲載数値は各出典の基準日時点のもので、将来の利益を保証しません。</div>
+
+<div class="wrap">
+<nav class="tabbar" role="tablist" aria-label="カテゴリ">
+<button class="tabbtn" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="true" data-tab="c">C 高配当株ウォッチ<small>DIVIDEND / DEFAULT</small></button>
+<button class="tabbtn" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="false" data-tab="a">A FXキャンペーン監視<small>CAMPAIGN</small></button>
+<button class="tabbtn" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" data-tab="b">B 毎日の数字日誌<small>SPREAD / SWAP</small></button>
+<button class="tabbtn" role="tab" id="tab-d" aria-controls="panel-d" aria-selected="false" data-tab="d">D 経済指標カレンダー×実績<small>INDICATORS</small></button>
+<button class="tabbtn" role="tab" id="tab-e" aria-controls="panel-e" aria-selected="false" data-tab="e">E 副業プラットフォーム改定<small>PLATFORM FEES</small></button>
+</nav>
+
+<!-- ============ TAB C ============ -->
+<section class="tabpanel active" id="panel-c" role="tabpanel" aria-labelledby="tab-c">
+<div class="lead"><b>看板の結論：</b>予想配当利回り上位30銘柄（2026-12-01終値ベース）のうち、<b>予想配当性向100%超が9銘柄</b>、予想EPS赤字で算出不可が2銘柄、特別・記念配当を含む銘柄が多数。1位ネクソン14.53%は<b>権利確定済みの特別配当415円込み</b>で、これから買って受け取れるのは期末30円のみ。ランキングは「買える高配当」の一覧ではない。</div>
+<div class="kpi">
+<div><div class="k">配当性向100%超</div><div class="v">9<small> / 30銘柄</small></div></div>
+<div><div class="k">EPS赤字で算出不可</div><div class="v">2<small> 銘柄</small></div></div>
+<div><div class="k">不動産業の占有</div><div class="v">8<small> / 30銘柄</small></div></div>
+<div><div class="k">連続増配 最長（上位30内）</div><div class="v">12<small> 期・東計電算</small></div></div>
+</div>
+
+<h2 class="sec">C-1 予想配当利回り 上位30（2026-12-01終値）— 配当性向つき</h2>
+<p class="note">出典：ダイヤモンド・ザイ「配当利回りランキング」2026-12-01公開。配当性向＝年間配当予想÷予想EPS（会社予想ベース）。<span class="badge b-red">赤行</span>＝配当性向100%超。行をタップすると下のシミュレーターに利回りが入ります。</p>
+<div class="tblwrap"><table class="wide" id="rankTable">
+<thead><tr><th>位</th><th>コード</th><th>銘柄</th><th>業種</th><th class="r">株価 12/1</th><th class="r">年間配当予想</th><th class="r">予想利回り</th><th class="r">予想配当性向</th><th>連続増配</th><th>注意フラグ</th></tr></thead>
+<tbody>
+<tr class="warn" data-yield="14.53"><td class="c num">1</td><td class="num">3659</td><td><b>ネクソン</b></td><td>情報・通信</td><td class="r num">3,268円</td><td class="r num">475円</td><td class="r num"><b>14.53%</b></td><td class="r num warncell">275.1〜287.7%</td><td class="c">2期</td><td class="flag">特別415円は権利確定済み。期末のみ30円</td></tr>
+<tr><td class="c num">2</td><td class="num">6191</td><td><b>エアトリ</b></td><td>サービス</td><td class="r num">1,588円</td><td class="r num">170円</td><td class="r num"><b>10.70%</b></td><td class="r num">未確認（EPS非開示）</td><td class="c">―</td><td class="flag">独自定義の配当性向100%方針。2029/9期以降10円に戻す計画</td></tr>
+<tr><td class="c num">3</td><td class="num">9888</td><td><b>UEX</b></td><td>卸売</td><td class="r num">1,492円</td><td class="r num">140円</td><td class="r num"><b>9.38%</b></td><td class="r num">39.6〜45.8%</td><td class="c">―</td><td>期末に特別配当55円含む</td></tr>
+<tr><td class="c num">4</td><td class="num">6262</td><td><b>PEGASUS</b></td><td>機械</td><td class="r num">870円</td><td class="r num">80円</td><td class="r num"><b>9.19%</b></td><td class="r num warncell">算出不可（EPS赤字）</td><td class="c">2期</td><td>DOE 6%以上方針の前倒し還元</td></tr>
+<tr><td class="c num">5</td><td class="num">3548</td><td><b>バロックジャパンリミテッド</b></td><td>小売</td><td class="r num">440円</td><td class="r num">38円</td><td class="r num"><b>8.63%</b></td><td class="r num warncell">算出不可（EPS赤字）</td><td class="c">―</td><td>下方修正でも配当据え置き</td></tr>
+<tr><td class="c num">6</td><td class="num">3245</td><td><b>ディア・ライフ</b></td><td>不動産</td><td class="r num">843円</td><td class="r num">64円</td><td class="r num"><b>7.59%</b></td><td class="r num">約47.4%</td><td class="c">3期</td><td></td></tr>
+<tr><td class="c num">7</td><td class="num">2410</td><td><b>キャリアデザインセンター</b></td><td>サービス</td><td class="r num">2,138円</td><td class="r num">160円</td><td class="r num"><b>7.48%</b></td><td class="r num">86.1%（会社開示）</td><td class="c">6期</td><td></td></tr>
+<tr class="warn" data-yield="7.44"><td class="c num">8</td><td class="num">9782</td><td><b>ディーエムエス</b></td><td>サービス</td><td class="r num">3,115円</td><td class="r num">232円</td><td class="r num"><b>7.44%</b></td><td class="r num warncell">約114.5%</td><td class="c">―</td><td>DOE 8%目安</td></tr>
+<tr class="warn" data-yield="7.41"><td class="c num">9</td><td class="num">2483</td><td><b>翻訳センター</b></td><td>サービス</td><td class="r num">1,887円</td><td class="r num">140円</td><td class="r num"><b>7.41%</b></td><td class="r num warncell">約147.0%</td><td class="c">5期</td><td>2026-11-10下方修正後</td></tr>
+<tr><td class="c num">10</td><td class="num">4918</td><td><b>アイビー化粧品</b></td><td>化学</td><td class="r num">540円</td><td class="r num">40円</td><td class="r num"><b>7.40%</b></td><td class="r num">約67.7〜67.9%</td><td class="c">―</td><td>創立50周年記念配当10円含む</td></tr>
+<tr class="warn" data-yield="7.38"><td class="c num">11</td><td class="num">3665</td><td><b>エニグモ</b></td><td>情報・通信</td><td class="r num">406円</td><td class="r num">30円</td><td class="r num"><b>7.38%</b></td><td class="r num warncell">241.2%</td><td class="c">―</td><td>BUYMA20周年記念配当20円含む</td></tr>
+<tr><td class="c num">12</td><td class="num">6675</td><td><b>サクサ</b></td><td>電気機器</td><td class="r num">1,707円</td><td class="r num">125円</td><td class="r num"><b>7.32%</b></td><td class="r num">13.2%</td><td class="c">4期</td><td>特別79円＋固定資産売却益でEPS膨張</td></tr>
+<tr><td class="c num">13</td><td class="num">3489</td><td><b>フェイスネットワーク</b></td><td>不動産</td><td class="r num">621円</td><td class="r num">45円</td><td class="r num"><b>7.24%</b></td><td class="r num">35.1%</td><td class="c">6期</td><td>配当性向35%目標・累進配当方針</td></tr>
+<tr><td class="c num">14</td><td class="num">3678</td><td><b>メディアドゥ</b></td><td>情報・通信</td><td class="r num">1,401円</td><td class="r num">100円</td><td class="r num"><b>7.13%</b></td><td class="r num">55.0%</td><td class="c">3期</td><td>特別45円＋子会社売却益</td></tr>
+<tr><td class="c num">15</td><td class="num">6927</td><td><b>ヘリオス テクノ HD</b></td><td>電気機器</td><td class="r num">832円</td><td class="r num">59円</td><td class="r num"><b>7.09%</b></td><td class="r num">89.2%</td><td class="c">3期</td><td></td></tr>
+<tr><td class="c num">16</td><td class="num">3300</td><td><b>アンビション DX HD</b></td><td>不動産</td><td class="r num">1,589円</td><td class="r num">112円</td><td class="r num"><b>7.04%</b></td><td class="r num">32.0%（会社明示）</td><td class="c">6期</td><td></td></tr>
+<tr><td class="c num">17</td><td class="num">3299</td><td><b>ムゲンエステート</b></td><td>不動産</td><td class="r num">1,488円</td><td class="r num">104円</td><td class="r num"><b>6.98%</b></td><td class="r num">51.3%（会社明示）</td><td class="c">5期</td><td></td></tr>
+<tr><td class="c num">18</td><td class="num">205A</td><td><b>ロゴスホールディングス</b></td><td>建設</td><td class="r num">1,271円</td><td class="r num">88.75円</td><td class="r num"><b>6.98%</b></td><td class="r num">30.0%（会社明示）</td><td class="c">―</td><td></td></tr>
+<tr><td class="c num">19</td><td class="num">3633</td><td><b>GMOペパボ</b></td><td>情報・通信</td><td class="r num">2,405円</td><td class="r num">167円</td><td class="r num"><b>6.94%</b></td><td class="r num">65.2%（会社明示）</td><td class="c">2期</td><td>特別74円＋税効果</td></tr>
+<tr class="warn" data-yield="6.92"><td class="c num">20</td><td class="num">6699</td><td><b>ダイヤモンドエレクトリックHD</b></td><td>電気機器</td><td class="r num">361円</td><td class="r num">25円</td><td class="r num"><b>6.92%</b></td><td class="r num warncell">2,976.2%</td><td class="c">―</td><td class="flag">予想EPS 0.84円、予想純利益1,000万円</td></tr>
+<tr class="warn" data-yield="6.87"><td class="c num">21</td><td class="num">3205</td><td><b>ダイドーリミテッド</b></td><td>繊維製品</td><td class="r num">727円</td><td class="r num">50円</td><td class="r num"><b>6.87%</b></td><td class="r num warncell">175.7%</td><td class="c">―</td><td></td></tr>
+<tr><td class="c num">22</td><td class="num">2986</td><td><b>LAホールディングス</b></td><td>不動産</td><td class="r num">2,537円</td><td class="r num">174円</td><td class="r num"><b>6.85%</b></td><td class="r num">34.3%</td><td class="c">5期</td><td>株式分割で一部媒体の利回り表示が不一致</td></tr>
+<tr class="warn" data-yield="6.80"><td class="c num">23</td><td class="num">9376</td><td><b>ユーラシア旅行社</b></td><td>サービス</td><td class="r num">735円</td><td class="r num">50円</td><td class="r num"><b>6.80%</b></td><td class="r num warncell">123.0%</td><td class="c">3期</td><td></td></tr>
+<tr><td class="c num">24</td><td class="num">2982</td><td><b>ADワークスグループ</b></td><td>不動産</td><td class="r num">384円</td><td class="r num">26円</td><td class="r num"><b>6.77%</b></td><td class="r num">40.3%</td><td class="c">5期</td><td>2026-11-20修正後</td></tr>
+<tr><td class="c num">25</td><td class="num">2737</td><td><b>トーメンデバイス</b></td><td>卸売</td><td class="r num">24,240円</td><td class="r num">1,640円</td><td class="r num"><b>6.76%</b></td><td class="r num">37.2%</td><td class="c">2期</td><td>最低投資額242.4万円</td></tr>
+<tr><td class="c num">26</td><td class="num">8871</td><td><b>ゴールドクレスト</b></td><td>不動産</td><td class="r num">2,367円</td><td class="r num">160円</td><td class="r num"><b>6.75%</b></td><td class="r num">56.0%（会社開示）</td><td class="c">―</td><td></td></tr>
+<tr class="warn" data-yield="6.74"><td class="c num">27</td><td class="num">9268</td><td><b>オプティマスグループ</b></td><td>卸売</td><td class="r num">267円</td><td class="r num">18円</td><td class="r num"><b>6.74%</b></td><td class="r num warncell">112.0%</td><td class="c">―</td><td>2026-11-13下方修正後</td></tr>
+<tr><td class="c num">28</td><td class="num">3284</td><td><b>フージャースHD</b></td><td>不動産</td><td class="r num">1,121円</td><td class="r num">75円</td><td class="r num"><b>6.69%</b></td><td class="r num">42.6%</td><td class="c">5期</td><td></td></tr>
+<tr><td class="c num">29</td><td class="num">3964</td><td><b>オークネット</b></td><td>情報・通信</td><td class="r num">1,229円</td><td class="r num">82円</td><td class="r num"><b>6.67%</b></td><td class="r num">95.5%</td><td class="c">5期</td><td>特別配当39円含む</td></tr>
+<tr class="warn" data-yield="6.66"><td class="c num">30</td><td class="num">4746</td><td><b>東計電算</b></td><td>情報・通信</td><td class="r num">1,786円</td><td class="r num">119.12円</td><td class="r num"><b>6.66%</b></td><td class="r num warncell">103.2%</td><td class="c">12期</td><td>1:4分割後換算の配当</td></tr>
+</tbody></table></div>
+<p class="src">※ 21〜30位の株価は最低投資額÷100＋近接日（12-02〜12-04）照合。市場平均利回りの確定値（定義つき）は未取得のため「平均の何倍」等の表現は使わない。出典： https://diamond.jp/zai/articles/-/242469</p>
+
+<h2 class="sec">C-2 配当金シミュレーター（税引後・NISA切替）</h2>
+<div class="sim">
+<div class="row">
+<div><label for="simAmt">投資額（円）</label><input type="number" id="simAmt" value="1000000" min="0" step="10000"></div>
+<div><label for="simYield">想定利回り（%・税引前）</label><input type="number" id="simYield" value="4.00" min="0" step="0.01"></div>
+<div><label>口座区分（税率 20.315%）</label>
+<div class="toggle"><button type="button" id="btnTax" class="on">特定口座（課税）</button><button type="button" id="btnNisa">NISA（非課税）</button></div>
+</div>
+</div>
+<div class="simout">
+<div><div class="k">年間配当（税引前）</div><div class="v" id="outGross">¥40,000</div></div>
+<div><div class="k">税金（20.315%）</div><div class="v" id="outTax">¥8,126</div></div>
+<div><div class="k">年間配当（税引後）</div><div class="v" id="outNet">¥31,874</div></div>
+<div><div class="k">月換算（税引後）</div><div class="v" id="outMonth">¥2,656</div></div>
+<div><div class="k">税引後利回り</div><div class="v" id="outNetYield">3.19%</div></div>
+</div>
+<p class="note" style="margin:6px 0 0">試算は「投資額×利回り」がそのまま続く前提の単純計算です。減配・株価変動は織り込んでいません。上位30の平均的な利回り（6〜7%台）は特別配当込みの銘柄が多く、そのまま当てはめると過大になります。NISAで非課税になるには「株式数比例配分方式」の選択が必要です（下記 C-5）。</p>
+</div>
+
+<h3 class="sub">利回り × 配当性向 マトリクス（上位30の内訳）</h3>
+<div class="matrix">
+<div><h4>利回り高 × 性向100%超 <span class="badge b-red">要審査 9銘柄</span></h4>ネクソン、ディーエムエス、翻訳センター、エニグモ、ダイヤモンドエレクトリックHD、ダイドーリミテッド、ユーラシア旅行社、オプティマスグループ、東計電算。稼ぎ以上の配当＝原資は剰余金・DOE方針・一過性要因のいずれか。</div>
+<div><h4>利回り高 × 性向 算出不可 <span class="badge b-gold">2銘柄</span></h4>PEGASUS、バロックジャパンリミテッド。予想EPSが赤字でも配当が残っている形。DOE方針や据え置きの持続性は別途確認が要る。</div>
+<div><h4>利回り高 × 性向 50〜100% <span class="badge b-blue">7銘柄</span></h4>キャリアデザインセンター86.1%、ヘリオス テクノ89.2%、オークネット95.5%など。余裕は薄めで、業績修正に連動しやすい水準。</div>
+<div><h4>利回り高 × 性向 50%未満 <span class="badge b-green">11銘柄＋未確認1</span></h4>サクサ13.2%（ただし特別配当＋売却益でEPS膨張）、ロゴスHD 30.0%、アンビションDX 32.0%など。性向が低く見えても一過性利益が混ざる銘柄がある。</div>
+</div>
+
+<h2 class="sec">C-3 増配・減配ウォッチ（2026-09-06〜12-06発表、主要15件）</h2>
+<p class="note">「変更前→変更後」は前回予想→今回予想（年間1株配当）。網羅リストではなく規模・注目度で選定。分割銘柄は分割調整後で比較。</p>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>発表日</th><th>会社</th><th class="r">変更前 → 変更後</th><th>増減</th><th>理由（会社・報道の説明）</th></tr></thead><tbody>
+<tr><td class="num">2026-09-24</td><td>生化学工業（4548）</td><td class="r num">30円 → 20円</td><td class="down">減額 -10円</td><td>ロイヤリティー収入の大幅減少で最終損益が黒字予想から赤字予想に転落</td></tr>
+<tr><td class="num">2026-10-08</td><td>ファーストリテイリング（9983）</td><td class="r num">640円 → 850円</td><td class="up">増額 +210円</td><td>収益力・キャッシュ創出力の向上。高成長と高還元の両立方針。2027/8期予想は年間900円</td></tr>
+<tr><td class="num">2026-10-14</td><td>IDOM（7599）</td><td class="r num">42.43円 → 31.38円</td><td class="down">減額 -11.05円</td><td>配当性向30%目安の業績連動型。通期予想の下方修正（中古車オークション相場急落等）を反映</td></tr>
+<tr><td class="num">2026-10-29</td><td>コナミグループ（9766）</td><td class="r num">224円 → 299円</td><td class="up">増額 +75円</td><td>主力タイトル好調で通期利益予想を上方修正。配当性向30%以上方針に基づく</td></tr>
+<tr><td class="num">2026-10-29</td><td>愛知製鋼（5482）</td><td class="r num">150円 → 142円</td><td class="down">減額 -8円</td><td>売上は上方修正も購入品価格上昇で純利益予想を113億円→100億円に下方修正</td></tr>
+<tr><td class="num">2026-10-30</td><td>JR東日本（9020）</td><td class="r num">84円 → 88円</td><td class="up">増額 +4円</td><td>鉄道運輸収入増で上方修正。2027年度に向け配当性向を段階的に40%へ</td></tr>
+<tr><td class="num">2026-11-02</td><td>住友商事（8053）</td><td class="r num">40円 → 44円</td><td class="up">増額 +4円</td><td>※1→4分割後の基準。純利益予想6,300億→6,700億円。総還元性向40%以上・累進配当</td></tr>
+<tr><td class="num">2026-11-04</td><td>丸紅（8002）</td><td class="r num">115円 → 125円</td><td class="up">増額 +10円</td><td>銅など資源価格上昇・化学品改善で純利益予想5,800億→6,300億円に上方修正</td></tr>
+<tr><td class="num">2026-11-11</td><td>ENEOS HD（5020）</td><td class="r num">34円 → 38円</td><td class="up">増額 +4円</td><td>中計の進展と通期業績予想の上方修正を踏まえた還元</td></tr>
+<tr><td class="num">2026-11-11</td><td>出光興産（5019）</td><td class="r num">36円 → 40円</td><td class="up">増額 +4円</td><td>海外事業好調・原油前提見直しで純利益予想750億→2,950億円に大幅上方修正</td></tr>
+<tr><td class="num">2026-11-12</td><td>住友ゴム工業（5110）</td><td class="r num">84円 → 81円</td><td class="down">減額 -3円</td><td>原材料高・関税・為替で純利益予想550億→480億円。ただし前期実績77円は上回る</td></tr>
+<tr><td class="num">2026-11-13</td><td>三菱UFJ FG（8306）</td><td class="r num">96円 → 100円</td><td class="up">増額 +4円</td><td>純利益目標2.7兆→2.8兆円に上方修正。配当性向40%程度の方針</td></tr>
+<tr><td class="num">2026-11-13</td><td>三井住友FG（8316）</td><td class="r num">90円 → 100円</td><td class="up">増額 +10円</td><td>※分割調整後（2026-10-01に1→2分割）。純利益予想1.7兆→1.9兆円</td></tr>
+<tr><td class="num">2026-11-13</td><td>みずほFG（8411）</td><td class="r num">150円 → 200円</td><td class="up">増額 +50円</td><td>純利益予想1.4兆→1.6兆円に上方修正。前期実績145円からも55円増</td></tr>
+<tr><td class="num">2026-11-19</td><td><b>JT（2914）</b></td><td class="r num">272円 → 204円</td><td class="down"><b>減額 -68円（-25%）</b></td><td>ロシア子会社7社が一時管理対象となり連結除外、支配喪失損失 約1兆3,770億円を計上見込み。最終損益は6,620億円黒字予想→7,240億円赤字予想へ（JT公式開示で確認）</td></tr>
+</tbody></table></div>
+<p class="note">傾向：増額は中間決算での上方修正連動が大半で、2026-11-13はメガバンク3社がそろって上方修正＋増配。減額は業績連動型（生化学工業・IDOM・愛知製鋼・住友ゴム）と、地政学の一過性巨額損失（JT）で性格が違う。武田薬品（4502）は増減発表ではなく、年間配当予想204円を据え置き（2026-10-29）。予想EPS 131.28円で配当性向155.4%になるが、無形資産償却等の非現金費用で利益が圧縮されており、100%超＝即危険とは言い切れない。</p>
+
+<h2 class="sec">C-4 高配当ETF 4本比較（2026-10-30基準）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>コード</th><th>名称（運用会社）</th><th>連動指数</th><th class="r">信託報酬（税込）</th><th>決算（分配頻度）</th><th class="r">純資産総額</th><th class="r">直近12か月分配金</th><th class="r">分配金利回り</th></tr></thead><tbody>
+<tr><td class="num">1489</td><td>NEXT FUNDS 日経平均高配当株50指数連動型上場投信（野村AM）</td><td>日経平均高配当株50指数</td><td class="r num">0.308%</td><td>1・4・7・10月 各7日（年4回）</td><td class="r num">5,315億円 ※二次情報</td><td class="r num">104円</td><td class="r num">3.06% ※二次情報</td></tr>
+<tr><td class="num">399A</td><td>上場インデックスファンド日経平均高配当株50（アモーヴァAM）</td><td>日経平均高配当株50指数</td><td class="r num"><b>0.165%</b></td><td>4・10月 各4日（年2回）</td><td class="r num">675億円</td><td class="r num">70円</td><td class="r num">3.00% ※二次情報</td></tr>
+<tr><td class="num">1494</td><td>One ETF 高配当日本株（AM One）</td><td>S&amp;P/JPX 配当貴族指数</td><td class="r num">0.308%</td><td>4・10月 各8日（年2回）</td><td class="r num">886.35億円</td><td class="r num">1,431円</td><td class="r num">3.38% ※二次情報</td></tr>
+<tr><td class="num">2564</td><td>グローバルX MSCIスーパーディビィデンド-日本株式 ETF（Global X）</td><td>MSCIジャパン・高配当セレクト25指数</td><td class="r num">0.429%</td><td>1・4・7・10月 各24日（年4回）</td><td class="r num">707.53億円</td><td class="r num">161円</td><td class="r num"><b>4.53%</b> ※二次情報</td></tr>
+</tbody></table></div>
+<p class="note">分配金利回りは「直近12か月の実績分配金÷価格」で将来を保証しない。4本ともみんかぶ集計（2026年11月下旬時点）の二次情報。純資産・信託報酬・決算日は運用会社月次レポート／ファクトシート／JPX資料で確認。4本ともJPX資料で「NISA成長投資枠 対象」と記載（つみたて投資枠の対象可否は未確認）。1494は信託報酬のほかに指数商標使用料 年率0.06%等が別途かかる。</p>
+
+<h2 class="sec">C-5 配当課税とNISAの基礎（数字だけ）</h2>
+<div class="grid2">
+<div>
+<h3 class="sub">課税口座：20.315%</h3>
+<p>上場株式等の配当等は <b class="num">20.315%</b>（所得税・復興特別所得税15.315%＋住民税5%）で源泉徴収。ETF・REITの分配金も同じ扱い。申告する場合は総合課税（配当控除あり）か申告分離課税（20.315%、譲渡損失と損益通算可）を全額について選択。申告しなければ源泉徴収のみで完結。</p>
+<p class="src">出典：国税庁「上場株式等の配当所得等に係る申告分離課税制度」、日本証券業協会「2024年以降のNISAに関するQ&A」（2025年9月）。税制の将来改正の可能性は注記対象。</p>
+</div>
+<div>
+<h3 class="sub">NISA：非課税の条件</h3>
+<p>つみたて投資枠 年120万円＋成長投資枠 年240万円、非課税保有限度額1,800万円（うち成長枠のみ上限1,200万円）、期間無期限。<b>配当を非課税で受け取るには「株式数比例配分方式」の選択が必須。</b>配当金領収証方式や銀行口座受取ではNISA保有分でも20.315%が源泉徴収され、確定申告で非課税には戻せない。NISAの譲渡損失は損益通算・繰越控除の対象外。</p>
+<p class="src">出典：国税庁タックスアンサー No.1535「NISA制度」、日本証券業協会Q&A Q18〜Q20・Q29。</p>
+</div>
+</div>
+</section>
+
+<!-- ============ TAB A ============ -->
+<section class="tabpanel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" hidden>
+<div class="lead"><b>正直な前提：</b>キャッシュバックの「最大額」は億通貨単位の取引が必要な到達点。現実的な到達額は最下段の数百〜数千円です。このタブは最大額ではなく<b>「最初の1段に何通貨・いくら入金でいくら戻るか」</b>で並べます。調査日 2026-12-06。公式ページ本文の直接確認が未完了の社には「公式直接確認：未」と明記しています。</div>
+<h2 class="sec">A-1 比較サマリー（2026-12-06時点）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>会社</th><th class="r">最大額</th><th>最初の段階</th><th>入金条件</th><th>取引対象期間</th><th>エントリー</th><th>公式直接確認</th></tr></thead><tbody>
+<tr><td><b>DMM FX</b></td><td class="r num"><b>1,000万円</b></td><td>1,000Lot（=1,000万通貨換算）で5,000円</td><td>未確認</td><td>審査完了日から3か月</td><td>未確認</td><td><span class="badge b-gold">未（PRで代替）</span></td></tr>
+<tr><td><b>GMOクリック FXネオ</b></td><td class="r num">100万円</td><td>10万通貨で100円</td><td>規定なし</td><td>開設月翌々月末</td><td>不要</td><td><span class="badge b-gold">未</span></td></tr>
+<tr><td><b>みんなのFX</b></td><td class="r num">100万円</td><td>初回入金30万円＋0.1Lotで1,000円</td><td><b>30万円</b>（特典1）</td><td>開設月翌々月末</td><td>必要</td><td><span class="badge b-gold">未</span></td></tr>
+<tr><td><b>松井証券 MATSUI FX</b></td><td class="r num">100万円＋400pt</td><td>50万通貨で500円（米ドル/円対象外）</td><td>未確認</td><td>開設月翌月末</td><td>必要</td><td><span class="badge b-gold">未</span></td></tr>
+<tr><td><b>外為どっとコム</b></td><td class="r num">100万円</td><td>10万通貨で1,000円</td><td>未確認</td><td>開設月翌月末</td><td>必要</td><td><span class="badge b-gold">未</span></td></tr>
+<tr><td><b>ヒロセ通商 LION FX</b></td><td class="r num">100万円</td><td>ポンド/円15万通貨で3,000円</td><td>1万円以上</td><td>〜2027-02-01</td><td>必要</td><td><span class="badge b-green">PRで確認済</span></td></tr>
+<tr><td><b>SBI FXトレード</b></td><td class="r num">150万1,000円</td><td>開設＋エントリーで1,000円（取引不要）</td><td>未確認</td><td>〜2027-01-30</td><td>必要</td><td><span class="badge b-gold">未</span></td></tr>
+<tr><td><b>外貨ex（GMO外貨）</b></td><td class="r num">100万円</td><td>50万通貨で500円</td><td>規定なし</td><td>開設月翌々月末</td><td>不要</td><td><span class="badge b-gold">未</span></td></tr>
+</tbody></table></div>
+
+<h2 class="sec">A-2 各社の段階表（確認できた分のみ）</h2>
+<details open><summary>DMM FX — 『もれなく最大3,000万円キャッシュバック』②新規登録+取引で最大1,000万円（2026-12-01〜、終了日未確認）</summary><div class="body">
+<p>対象：2026-12-01以降にアカウント登録の審査完了をした人。条件：審査完了日から3か月以内のFX新規取引数量。プレスリリース明記分のみ掲載（中間段階は未確認）：</p>
+<div class="tblwrap"><table><thead><tr><th>新規取引数量</th><th class="r">キャッシュバック</th></tr></thead><tbody>
+<tr><td class="num">1,000Lot以上</td><td class="r num">5,000円</td></tr>
+<tr><td class="num">30,000Lot以上</td><td class="r num">100,000円</td></tr>
+<tr><td class="num">600,000Lot以上</td><td class="r num">1,000,000円</td></tr>
+<tr><td class="num">7,000,000Lot以上</td><td class="r num">10,000,000円（最大）</td></tr></tbody></table></div>
+<p class="src">出典：共同通信PRワイヤー（DMM.com証券プレスリリース、2026-12-02頃掲載）https://kyodonewsprwire.jp/release/202612021477 ／ 公式キャンペーンページ https://fx.dmm.com/campaign/account/（直接取得はブロックされ未確認）</p>
+<p><a class="affbtn" href="https://px.a8.net/svt/ejp?a8mat=4BIK81+FUYPWY+1WP2+6A4FM" rel="nofollow noopener" target="_blank">DMM FX 公式サイトで条件を確認する</a><img src="https://www19.a8.net/0.gif?a8mat=4BIK81+FUYPWY+1WP2+6A4FM" width="1" height="1" alt="" style="border:0"></p>
+</div></details>
+<details><summary>GMOクリック証券 FXネオ — 口座開設+取引で最大100万円（常時開催・終了日未定 ※第三者記事）</summary><div class="body">
+<p>エントリー不要。取引対象期間は口座開設完了月の翌々月最終営業日NYクローズまで。付与は開設完了月の3か月後中旬。入金条件なしとされる。</p>
+<div class="tblwrap"><table><thead><tr><th>新規建て取引数量</th><th class="r">金額</th></tr></thead><tbody>
+<tr><td class="num">10万〜30万通貨未満</td><td class="r num">100円</td></tr><tr><td class="num">30万〜50万通貨未満</td><td class="r num">300円</td></tr><tr><td class="num">50万〜100万通貨未満</td><td class="r num">500円</td></tr><tr><td class="num">100万〜500万通貨未満</td><td class="r num">1,000円</td></tr><tr><td class="num">500万〜1,000万通貨未満</td><td class="r num">5,000円</td></tr><tr><td class="num">1,000万〜5,000万通貨未満</td><td class="r num">10,000円</td></tr><tr><td class="num">5,000万〜5億通貨未満</td><td class="r num">50,000円</td></tr><tr><td class="num">5億〜10億通貨未満</td><td class="r num">250,000円</td></tr><tr><td class="num">10億〜40億通貨未満</td><td class="r num">500,000円</td></tr><tr><td class="num">40億通貨以上</td><td class="r num">1,000,000円</td></tr></tbody></table></div>
+<p class="src">出典：FXキーストン 2026年12月版、ダイヤモンドZAi（2026-11-06時点）。公式ページでの再確認が必要。</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<details><summary>みんなのFX — 新規口座開設プログラム 特典1＋特典2 合計最大100万円（常時開催 ※第三者記事）</summary><div class="body">
+<p>特典1：開設日から14日後の営業日クローズまでに「初回入金30万円以上」＋「0.1Lot以上の新規取引」で1,000円。特典2：開設月の翌々月末までに取引数量（15Lot〜200,000Lot）と初回入金額に応じて最大999,000円（シストレ口座の取引量は2倍換算）。専用フォームからの申込が必要。特典2の金額段階表は未確認（第三者記事では画像参照で数値取得できず）。付与は申込月の3か月後。</p>
+<p class="src">出典：FXキーストン 2026年12月版、みんかぶFXキャンペーン比較（2026-12-06確認）。参考の期間限定：年末年始プレゼントキャンペーン（2026-12-01〜2027-01-29、最大10万円抽選系）、ポンド/豪ドル超還元プログラム（同期間、最大200万円）— 詳細未確認。</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<details><summary>松井証券 MATSUI FX — 最大100万円＋ポイント400pt（終了日未定 ※第三者記事）</summary><div class="body">
+<p>新規開設で200pt、1通貨以上の初回取引で200pt。キャッシュバックは開設月の翌月末までに、米ドル/円を除く31通貨ペアの新規建て合計50万通貨以上で段階制。一部ペアは取引数量×0.1換算。エントリー必要。</p>
+<div class="tblwrap"><table><thead><tr><th>新規建て合計</th><th class="r">金額</th></tr></thead><tbody>
+<tr><td class="num">50万〜100万通貨未満</td><td class="r num">500円</td></tr><tr><td class="num">100万〜500万通貨未満</td><td class="r num">1,000円</td></tr><tr><td class="num">500万〜1,000万通貨未満</td><td class="r num">5,000円</td></tr><tr><td class="num">1,000万〜5,000万通貨未満</td><td class="r num">10,000円</td></tr><tr><td class="num">5,000万〜1億通貨未満</td><td class="r num">50,000円</td></tr><tr><td class="num">1億〜3億通貨未満</td><td class="r num">100,000円</td></tr><tr><td class="num">3億〜5億通貨未満</td><td class="r num">300,000円</td></tr><tr><td class="num">5億〜10億通貨未満</td><td class="r num">500,000円</td></tr><tr><td class="num">10億通貨以上</td><td class="r num">1,000,000円</td></tr></tbody></table></div>
+<p class="src">出典：ダイヤモンドZAi（2026-11-06時点）、みんかぶFXキャンペーン比較。入金条件は明記なし（未確認）。</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<details><summary>外為どっとコム — 口座開設キャッシュバック最大100万円（終了日未定 ※第三者記事）</summary><div class="body">
+<p>新規開設＋専用フォームからエントリー。対象期間は開設月から翌月末まで。新規取引10万通貨以上で段階制。ロシアルーブル/円・ハンガリーフォリント/円は10倍の取引数量が必要（ルーブル/円は注文受付停止中）。</p>
+<div class="tblwrap"><table><thead><tr><th>新規取引数量</th><th class="r">金額</th></tr></thead><tbody>
+<tr><td class="num">10万〜100万通貨未満</td><td class="r num">1,000円</td></tr><tr><td class="num">100万〜500万通貨未満</td><td class="r num">3,000円</td></tr><tr><td class="num">500万〜1,000万通貨未満</td><td class="r num">10,000円</td></tr><tr><td class="num">1,000万〜10億通貨未満</td><td class="r num">100万通貨ごとに1,000円</td></tr><tr><td class="num">10億通貨以上</td><td class="r num">1,000,000円</td></tr></tbody></table></div>
+<p class="src">出典：ザイFX！2026年12月版（2026-12-06確認）。付随特典（らくらくFX積立1,000FXポイント、CFDネクスト1,000円）は期間限定の可能性あり・要確認。終了日は別特典の期限2027-04-01と混在しており公式で要確認。</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<details><summary>ヒロセ通商 LION FX — 12月クリスマス最大100万円（新規開設 2026-12-01〜2027-01-03／取引 〜2027-02-01）</summary><div class="body">
+<p>条件：期間中に新規口座開設＋1万円以上の入金＋英ポンド/円の片道（新規建て）15万通貨以上の取引＋専用フォーム申込。ポイントサイト経由の開設は対象外（第三者記事）。段階表はヒロセ通商プレスリリース明記分：</p>
+<div class="tblwrap"><table><thead><tr><th>ポンド/円 片道数量</th><th class="r">金額</th></tr></thead><tbody>
+<tr><td class="num">15万通貨以上</td><td class="r num">3,000円</td></tr><tr><td class="num">30万通貨以上</td><td class="r num">5,000円</td></tr><tr><td class="num">200万通貨以上</td><td class="r num">20,000円</td></tr><tr><td class="num">500万通貨以上</td><td class="r num">30,000円</td></tr><tr><td class="num">1,200万通貨以上</td><td class="r num">50,000円</td></tr><tr><td class="num">1,500万通貨以上</td><td class="r num">60,000円</td></tr><tr><td class="num">3,000万通貨以上</td><td class="r num">120,000円</td></tr><tr><td class="num">4,500万通貨以上</td><td class="r num">180,000円</td></tr><tr><td class="num">6,000万通貨以上</td><td class="r num">240,000円</td></tr><tr><td class="num">7,500万通貨以上</td><td class="r num">300,000円</td></tr><tr><td class="num">9,000万通貨以上</td><td class="r num">360,000円</td></tr><tr><td class="num">12,000万通貨以上</td><td class="r num">480,000円</td></tr><tr><td class="num">15,000万通貨以上</td><td class="r num">600,000円</td></tr><tr><td class="num">18,000万通貨以上</td><td class="r num">720,000円</td></tr><tr><td class="num">21,000万通貨以上</td><td class="r num">840,000円</td></tr><tr><td class="num">25,000万通貨以上</td><td class="r num">1,000,000円</td></tr></tbody></table></div>
+<p>付与はキャンペーン終了後2か月以内に取引口座へ入金（第三者記事）。参考：12月のりかえキャンペーン（他社経験者＋対象ペア10万通貨以上で2,000円、〜2027-01-03）。</p>
+<p class="src">出典：ヒロセ通商プレスリリース（PR TIMES、2026-12-05頃掲載）https://prtimes.jp/main/html/rd/p/000000214.000147343.html ／ 公式ページ https://hirose-fx.jp/landing/cash2612/（本文の直接取得は未実施）</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<details><summary>SBI FXトレード — 2026年12月 新規口座開設キャンペーン 合計最大150万1,000円</summary><div class="body">
+<p>開設期間 2026-12-01〜12-31、エントリー受付 〜2027-01-08 16:00、取引対象期間 2026-12-01 7:00〜2027-01-30 6:30。開設＋エントリーで1,000円（取引不要）。取引は新規約定累計50万通貨以上で段階制。対象はロシアルーブル/円を除く33通貨ペア、一部ペアは数量1/10換算。ポイントサイト・タイアップ経由は対象外とされる（第三者記事）。</p>
+<div class="tblwrap"><table><thead><tr><th>新規約定累計</th><th class="r">金額</th></tr></thead><tbody>
+<tr><td class="num">50万通貨以上</td><td class="r num">500円</td></tr><tr><td class="num">100万通貨以上</td><td class="r num">1,000円</td></tr><tr><td class="num">500万通貨以上</td><td class="r num">5,000円</td></tr><tr><td class="num">1,000万通貨以上</td><td class="r num">10,000円</td></tr><tr><td class="num">5,000万通貨以上</td><td class="r num">50,000円</td></tr><tr><td class="num">1億通貨以上</td><td class="r num">100,000円</td></tr><tr><td class="num">10億通貨以上</td><td class="r num">500,000円</td></tr><tr><td class="num">40億通貨以上</td><td class="r num">1,000,000円</td></tr><tr><td class="num">50億通貨以上</td><td class="r num">1,500,000円</td></tr></tbody></table></div>
+<p class="src">出典：ザイFX！2026年12月版（2026-12-01公開）、FXキーストン 2026年12月版。公式直接確認：未。</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<details><summary>外貨ex（GMO外貨） — 新規口座開設プログラム 最大100万円（終了日未定 ※第三者記事）</summary><div class="body">
+<p>エントリー不要。取引対象期間は開設完了月の翌々月最終営業日NYクローズまで。合計50万通貨以上の新規取引で段階制、最初の段階は50万〜100万通貨未満で500円、最大100万円。中間段階の詳細は未確認。付与は開設月の3か月後中旬頃。初回入金額は規定なしとされる。</p>
+<p class="note">注意：ザイFX！記事内のQ&amp;Aに「合計1万通貨以上で最大100万円」との記述があり本文の「50万通貨以上」と矛盾。50万通貨が正しい可能性が高いが公式で要確認。</p>
+<p class="src">出典：ザイFX！外貨ex解説、ダイヤモンドZAi（2026-11-06時点）。公式直接確認：未。</p>
+<div class="slot">提携申請予定（リンクは提携後に掲載）</div>
+</div></details>
+<p class="note">未確認リスト：全社の公式キャンペーンページ本文の直接確認／DMM FXの中間段階・終了日・入金条件・エントリー要否／みんなのFX特典2の段階表／外貨exの中間段階と開始数量の矛盾／各社の最低入金額（口座標準条件）。申込前に必ず各社公式ページで最新条件を確認してください。</p>
+</section>
+
+<!-- ============ TAB B ============ -->
+<section class="tabpanel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+<div class="lead"><b>このタブの種：</b>FX各社の公式ページで確認したスプレッド／スワップのスナップショット（確認日 <b>2026-12-06 JST</b>）。スワップは日々変動し、業者間で適用日がずれています（12/1〜12/7）。公式で確認できなかった値は「未検証」と明記し、第三者値は参考として分けています。日誌形式の毎日更新は次フェーズで、この版は基準スナップショットです。</div>
+<h2 class="sec">B-1 スプレッド（原則固定・対円ペア、単位：銭）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>業者</th><th class="r">USD/JPY</th><th class="r">EUR/JPY</th><th class="r">AUD/JPY</th><th>適用時間帯・条件</th></tr></thead><tbody>
+<tr><td><b>GMOクリック FXネオ</b></td><td class="r num">0.2</td><td class="r num">0.4</td><td class="r num">0.5</td><td>各営業日 9:00〜翌3:00。時間外は USD/JPY 3.8／EUR/JPY 9.8／AUD/JPY 8.8。ラージ銘柄は対象外</td></tr>
+<tr><td><b>DMM FX</b></td><td class="r num">⚠️0.2</td><td class="r num">⚠️0.4</td><td class="r num">⚠️0.5</td><td>⚠️未検証（公式取得不可）。第三者情報ではコアタイム 9:00〜翌5:00、5:00〜9:00は USD/JPY 0.2〜3.9 等</td></tr>
+<tr><td><b>外為どっとコム</b></td><td class="r num">0.2</td><td class="r num">0.4 ※</td><td class="r num">0.5 ※</td><td>9:00〜翌3:00、1,000Lot以下。時間外は USD/JPY 0.2〜8.0 等。※EUR/JPY・AUD/JPYは 2026/12/25までのキャンペーン値</td></tr>
+<tr><td><b>ヒロセ通商 LION FX</b></td><td class="r num">0.2 ※</td><td class="r num">0.4 ※</td><td class="r num">0.5 ※</td><td>9:00〜翌3:00。時間外（3:00〜9:00）は 3.9／9.9／9.9。※公式「提示スプレッド等に関する実績情報」（2026/11/30公表）の広告表示値</td></tr>
+<tr><td><b>みんなのFX（通常ペア）</b></td><td class="r num">0.2</td><td class="r num">0.4</td><td class="r num">0.5</td><td>8:00〜翌5:00。時間外表示は 3.9／9.9／5.9</td></tr>
+<tr><td><b>みんなのFX（LIGHTペア）</b></td><td class="r num"><b>0.15</b></td><td class="r num">⚠️未確認</td><td class="r num">⚠️未確認</td><td>8:00〜翌5:00。別銘柄で1取引の最大発注20Lot、建玉上限 各300Lot。EUR/AUD LIGHTの公式値は未確認（第三者参考 0.35／0.38）</td></tr>
+<tr><td><b>松井証券（通常）</b></td><td class="r num">0.2</td><td class="r num">0.4</td><td class="r num">0.5</td><td>コアタイム 9:00〜翌3:00で原則固定（例外あり）。時間外は USD/JPY 0.2〜6.0 等</td></tr>
+<tr><td><b>松井証券（縮小）</b></td><td class="r num"><b>0.1</b></td><td class="r num"><b>0.2</b></td><td class="r num"><b>0.3</b></td><td>数量上限以内の成行注文・成行決済のみ。上限は USD/JPY 1,000通貨、EUR/JPY・AUD/JPY 10,000通貨。指値等は通常スプレッド。適用時間帯は未確認</td></tr>
+<tr><td><b>SBI FXトレード（第1区分）</b></td><td class="r num">0.18（基準値）</td><td class="r num">0.38（基準値）</td><td class="r num">0.48（基準値）</td><td>注文数量区分制（1〜100万通貨）。基準値提示率 USD/JPY 94.45% 等（2026/10実績）。数量が増えると広がる</td></tr>
+<tr><td><b>外貨ex（1万通貨以下）</b></td><td class="r num"><b>0.1</b></td><td class="r num"><b>0.1</b></td><td class="r num"><b>0.2</b></td><td>8:00〜翌3:00、1回の注文数量1万通貨以下の区分。USD/JPYは時間外も0.1。1万通貨超は 0.2／0.4／0.5</td></tr>
+</tbody></table></div>
+<p class="note"><b>読み方：</b>横並びの「0.2銭」でも適用時間帯が違う（翌3:00まで：GMOクリック・外為どっとコム・ヒロセ・松井通常／翌5:00まで：みんなのFX）。早朝 3:00〜9:00 に取引すると実質コストが大きく変わる。1万通貨ちょうどで比べると最狭は外貨ex（0.1）とみんなのFX LIGHT（0.15）で、松井の縮小0.1は1,000通貨まで。「原則固定（例外あり）」は完全固定ではなく、指標発表前後・流動性の低い時間帯には拡大する場合がある（各社公式の注記）。</p>
+
+<h2 class="sec">B-2 USD/JPY スワップポイント（1万通貨あたり・1日分換算）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>業者</th><th class="r">買い</th><th class="r">売り</th><th>適用日・備考</th></tr></thead><tbody>
+<tr><td><b>GMOクリック FXネオ</b></td><td class="r num up">+136円</td><td class="r num down">−136円</td><td>2026/12/7（月）取引日分・1日。直近営業日 12/4 は +135／−135円</td></tr>
+<tr><td><b>DMM FX</b></td><td class="r num">⚠️+127円</td><td class="r num">⚠️−130円</td><td>⚠️未検証。第三者情報で 2026/12/1 受取分。12/2以降は未確認</td></tr>
+<tr><td><b>外為どっとコム</b></td><td class="r num up">+120円</td><td class="r num down">−145円</td><td>2026/12/1 取引日分・1日。12/2 は3日分で +417／−492円（1日換算 +139／−164円）。12/3・12/4分は未確認</td></tr>
+<tr><td><b>ヒロセ通商 LION FX</b></td><td class="r num up">+131円</td><td class="r num down">−161円</td><td>公式更新 2026/11/12分（1万通貨・1日換算）。第三者参考（12/1取得）：買+135／売−165円</td></tr>
+<tr><td><b>みんなのFX</b></td><td class="r num up">+139.0円</td><td class="r num down">−139.0円</td><td>2026/12/4 取引日分・1日。通常ペア・LIGHTペアとも同額。12/5・12/6 は付与なし表示</td></tr>
+<tr><td><b>松井証券 MATSUI FX</b></td><td class="r num up">+107円</td><td class="r num down">−147円</td><td>2026/12/1 取引日分・1日。12/2以降の最新値は要再確認</td></tr>
+<tr><td><b>SBI FXトレード</b></td><td class="r num">⚠️未確認</td><td class="r num">⚠️未確認</td><td>公式ページがJS描画で取得不可。第三者参考（12/1取得）：買+122／売−130円</td></tr>
+<tr><td><b>外貨ex（GMO外貨）</b></td><td class="r num up">+140.0円</td><td class="r num down">−140.0円</td><td>2026/12/4 取引日分・1日分。参考：12/2 は3日分 +417.0／−417.0円、12/1 は +132.0／−132.0円</td></tr>
+</tbody></table></div>
+<p class="note">付与日数は曜日・祝日で変わる（週末分をまとめて3日分など）。表は比較のため1日分に換算し、3日分が原表記のものは換算である旨を備考に明記。スワップは受け取りが支払いに転じる場合もある。出典は各社公式ページ（GMOクリック スワップ履歴、外為どっとコム スワップカレンダー、みんなのFX スワップ一覧、外貨ex スワップカレンダー等、2026-12-06確認）。</p>
+
+<h2 class="sec">B-3 最小取引単位・手数料（公式確認分）</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>業者</th><th>最小取引単位</th><th>取引・口座維持手数料</th></tr></thead><tbody>
+<tr><td>GMOクリック FXネオ</td><td class="num">1,000通貨（一部ペア10,000通貨）</td><td>0円。強制決済時のみ1万通貨単位あたり税込500円</td></tr>
+<tr><td>DMM FX</td><td class="num">⚠️通常10,000通貨、ミニ4種のみ1,000通貨（第三者情報）</td><td>⚠️無料（第三者情報）。ロスカット手数料の有無は未確認</td></tr>
+<tr><td>外為どっとコム</td><td class="num">1Lot=1,000通貨（一部10,000通貨）</td><td>0円・すべて無料</td></tr>
+<tr><td>ヒロセ通商 LION FX</td><td class="num">1,000通貨単位</td><td>無料（開設・維持・ロスカット・出金等）</td></tr>
+<tr><td>みんなのFX</td><td class="num">0.1Lot=1,000通貨</td><td>無料</td></tr>
+<tr><td>松井証券 MATSUI FX</td><td class="num"><b>1通貨単位</b></td><td>0円</td></tr>
+<tr><td>SBI FXトレード</td><td class="num"><b>1通貨単位</b></td><td>無料（ロスカット手数料も無料）</td></tr>
+<tr><td>外貨ex（GMO外貨）</td><td class="num">1,000通貨（一部ペア10,000通貨）</td><td>無料。外貨出金は1回1,500円</td></tr>
+</tbody></table></div>
+<p class="note">DMM FXは公式ドメインが取得できず全項目が公式未検証です。公開データとしての再確認が必須の項目として残しています。</p>
+<p><a class="affbtn" href="https://px.a8.net/svt/ejp?a8mat=4BIK81+FUYPWY+1WP2+6A4FM" rel="nofollow noopener" target="_blank">DMM FX 公式サイト</a></p>
+</section>
+
+<!-- ============ TAB D ============ -->
+<section class="tabpanel" id="panel-d" role="tabpanel" aria-labelledby="tab-d" hidden>
+<div class="lead">時刻はすべて <b>JST</b>。米東部時間は冬時間（EST, UTC-5）のため JST = ET + 14時間。調査日 2026-12-06。FOMC・日銀・短観の日付は公式日程を引く複数媒体の一致で確認（公式ページ自体の直接取得は未実施＝未確認扱い）。</div>
+<h2 class="sec">D-1 スケジュール（2026年12月〜2027年1月）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>日時 (JST)</th><th>指標</th><th>対象期間</th><th>発表元</th></tr></thead><tbody>
+<tr><td class="num">2026-12-04 (金) 22:30 ※発表済み</td><td><b>米雇用統計</b></td><td>2026年11月</td><td>BLS</td></tr>
+<tr><td class="num">2026-12-10 (木) 04:00</td><td><b>FOMC 政策金利発表＋経済見通し（SEP/ドットプロット）</b> ※会合12/8-9、記者会見 04:30 JST</td><td>—</td><td>Federal Reserve</td></tr>
+<tr><td class="num">2026-12-10 (木) 22:30</td><td><b>米CPI</b></td><td>2026年11月</td><td>BLS</td></tr>
+<tr><td class="num">2026-12-14 (月) 08:50</td><td><b>日銀短観</b></td><td>2026年12月調査</td><td>日本銀行</td></tr>
+<tr><td class="num">2026-12-18 (金) 昼頃</td><td><b>日銀金融政策決定会合 結果公表</b> ※会合12/17-18、公表時刻は固定されず例年11:30〜12:00頃</td><td>—</td><td>日本銀行</td></tr>
+<tr><td class="num">2026-12-23 (水) 22:30</td><td><b>米PCE物価指数</b></td><td>2026年11月</td><td>BEA</td></tr>
+<tr><td class="num">2027-01-06 (水) 00:00</td><td>米ISM製造業景況指数 ※1/5 10:00 ET</td><td>2026年12月</td><td>ISM</td></tr>
+<tr><td class="num">2027-01-08 (金) 22:30</td><td><b>米雇用統計</b></td><td>2026年12月</td><td>BLS</td></tr>
+<tr><td class="num">2027-01-13 (水) 22:30</td><td><b>米CPI</b></td><td>2026年12月</td><td>BLS</td></tr>
+<tr><td class="num">2027-01-22 (金) 昼頃</td><td><b>日銀会合 結果公表＋展望レポート</b> ※会合1/21-22</td><td>—</td><td>日本銀行</td></tr>
+<tr><td class="num">2027-01-28 (木) 04:00</td><td><b>FOMC 政策金利発表</b>（SEPなし）※会合1/26-27</td><td>—</td><td>Federal Reserve</td></tr>
+<tr><td class="num">2027-01-28 (木) 22:30</td><td>米PCE物価指数 ※同日 Q4 GDP速報値も同時発表</td><td>2026年12月</td><td>BEA</td></tr>
+</tbody></table></div>
+<p class="note">参考：2026年12月のISM製造業（11月分）は 2026-12-02 00:00 JST 発表済み（55.4、予想55.0、前回55.5）。短観は四半期調査のため2027年1月の発表はなし（次回公表日は未確認）。日銀総裁記者会見は同日15:30開始が通例だが今回日程では未確認。</p>
+
+<h2 class="sec">D-2 米雇用統計 実績 vs 予想（直近6回）</h2>
+<p class="note">非農業部門雇用者数（前月比）。「結果」は発表当日の速報値、「前回」はその時点で示された前月値（改定後）。雇用者数は毎回、前2か月分が改定される（例：10月分は速報+165K→翌月+144Kに改定）。</p>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>発表日 (JST)</th><th>対象月</th><th class="r">結果</th><th class="r">予想</th><th class="r">前回（改定後）</th><th>失業率（結果/予想/前回）</th><th class="r">発表後1h ドル円 ※</th></tr></thead><tbody>
+<tr><td class="num">2026-07-02</td><td>2026年6月</td><td class="r num">+57K</td><td class="r num">+110K前後</td><td class="r num">+129K</td><td class="num">4.2% / 4.3% / 4.3%</td><td class="r num">-62.2 pips</td></tr>
+<tr><td class="num">2026-08-07</td><td>2026年7月</td><td class="r num down">-23K</td><td class="r num">+80K前後</td><td class="r num">-20K（6月改定値）</td><td class="num">4.1% / 4.2% / —</td><td class="r num">-59.2 pips</td></tr>
+<tr><td class="num">2026-09-04</td><td>2026年8月</td><td class="r num">+162K</td><td class="r num">+56K ※単一ソース</td><td class="r num">+21K（7月改定値）</td><td>未確認</td><td class="r num">-41.9 pips</td></tr>
+<tr><td class="num">2026-10-02</td><td>2026年9月</td><td class="r num">+29K</td><td class="r num">+90K ※単一ソース</td><td class="r num">+133K（8月改定値）</td><td class="num">4.2% / — / —</td><td class="r num">-19.8 pips</td></tr>
+<tr><td class="num">2026-11-06</td><td>2026年10月</td><td class="r num">+165K</td><td class="r num">+59〜65K</td><td class="r num">+60K（9月改定値）</td><td class="num">4.1% / 4.2% / 4.2%</td><td class="r num">-2.0 pips</td></tr>
+<tr><td class="num">2026-12-04</td><td>2026年11月</td><td class="r num down">-6K</td><td class="r num">+90K前後（86〜90K）</td><td class="r num">+144K（10月改定値）</td><td class="num">4.0% / 4.1% / 4.1%</td><td class="r num">-49.9 pips</td></tr>
+</tbody></table></div>
+<p class="src">※発表後1時間のドル円の動きは ForexR の実測（民間サイト、正確性は未検証）。出典：BLS速報値ベースの集計（algovex.ai / forexr.com）、各回報道（Reuters、Dow Jones予想等）。2026年8月・9月分の予想は forexr.com の単一ソースで要再確認。</p>
+
+<h2 class="sec">D-3 米CPI 実績 vs 予想（直近6回・前月比）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>発表日 (JST)</th><th>対象月</th><th>総合（結果/予想/前回）</th><th>コア（結果/予想/前回）</th><th>総合 前年比（結果/予想/前回）</th></tr></thead><tbody>
+<tr><td class="num">2026-06-10頃 ※日未確認</td><td>2026年5月</td><td class="num">+0.5% / 未確認 / +0.6%</td><td class="num">+0.2% / 未確認 / 未確認</td><td class="num">4.2% / 未確認 / 3.8%</td></tr>
+<tr><td class="num">2026-07-14</td><td>2026年6月</td><td class="num">-0.4% / -0.1% / +0.5%</td><td class="num">0.0% / +0.2% / +0.2%</td><td class="num">3.5% / 3.8% / 4.2%</td></tr>
+<tr><td class="num">2026-08-12</td><td>2026年7月</td><td class="num">+0.1% / +0.1% / -0.4%</td><td class="num">+0.2% / +0.2% / 0.0%</td><td class="num">3.4% / 3.4% / 3.5%</td></tr>
+<tr><td class="num">2026-09-11</td><td>2026年8月</td><td class="num">+0.4% / +0.4% / +0.1%</td><td class="num">+0.3% / +0.2% / +0.2%</td><td class="num">3.4% / 3.4% / 3.4%</td></tr>
+<tr><td class="num">2026-10-14</td><td>2026年9月</td><td class="num">+0.6% / +0.6% / +0.4%</td><td class="num">+0.3% / +0.2% / +0.3%</td><td class="num">3.7% / 3.6% / 3.4%</td></tr>
+<tr><td class="num">2026-11-10</td><td>2026年10月</td><td class="num">+0.4% / +0.3% / +0.6%</td><td class="num">+0.3% / +0.2% / +0.3%</td><td class="num">公表なし（2025年10月分が政府閉鎖で未調査のため前年比計算不可）</td></tr>
+</tbody></table></div>
+<p class="src">出典：BLS公式リリースおよび各回報道（Reuters予想等）。2026年5月分の予想値と正確な発表日は未確認。</p>
+
+<h2 class="sec">D-4 発表前後のドル円 値動き統計（過去の実測・予測ではない）</h2>
+<div class="grid2">
+<div><h3 class="sub">(a) 雇用統計 67回分（2021年3月〜2026年10月）</h3>
+<ul>
+<li>発表後1分間の最大の動き：中央値 <b class="num">0.31%</b>（直近12回では約36銭）。90パーセンタイル 0.64%、最大 1.01%</li>
+<li>発表後15分間の高値-安値レンジ：中央値 <b class="num">0.47%</b></li>
+<li>発表後60分時点のネットの動き：中央値 0.25%、90パーセンタイル 0.84%</li>
+<li>NYクローズ時点のネットの動き：中央値 0.36%</li>
+</ul><p class="src">出典：Impact（dostumamigo.com）実測 https://impact.dostumamigo.com/after-nonfarm-payrolls.html（2026-10-06更新）。民間サイトが1分足から実測したもので公的統計ではない。</p></div>
+<div><h3 class="sub">(b) 雇用統計 直近12回（ForexR実測）</h3>
+<ul>
+<li>発表後1時間の動きの大きさ：中央値 <b class="num">28.9 pips（約29銭）</b>、4時間後 中央値 30.9 pips</li>
+<li>最大は 2026-07-02 の 62.2 pips</li>
+<li>参考（個人の集計・note）：2025年1月以降21回で、雇用統計日の値幅は通常日の1.17倍（終値ベース）、発表直後4時間では2.22倍</li>
+</ul><p class="src">出典：https://forexr.com/economic-calendar/non-farm-payrolls（2026-12-05時点、値動きの正確性は未検証）。CPI発表前後の同種統計は今回の調査では確認できなかった（未確認）。雇用統計の数値をCPIに流用しないこと。</p></div>
+</div>
+</section>
+
+<!-- ============ TAB E ============ -->
+<section class="tabpanel" id="panel-e" role="tabpanel" aria-labelledby="tab-e" hidden>
+<div class="lead"><b>この12か月の最大の改定は Lancers の受注者手数料 16.5%→19.8%（2026-12-01施行）。</b>他の5社は料率改定なし（確認範囲内）。調査日 2026-12-06、対象期間 2025-12-06〜2026-12-06（発表日ベース）。BOOTHは公式本文を直接取得できず、公式URLを引用する二次情報＋報道の一致で照合しています。</div>
+<h2 class="sec">E-1 現行手数料 早見表（2026-12-06確認）</h2>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>プラットフォーム</th><th>受注者／販売者手数料</th><th>振込・出金</th><th>直近12か月の料率改定</th></tr></thead><tbody>
+<tr><td><b>CrowdWorks</b></td><td>報酬のうち10万円以下 20%／10〜20万円 10%／20万円超 5%（税別、税込実質 22%／11%／5.5%）。タスク一律20%税別</td><td>楽天銀行100円／他行500円。15日締め→月末、月末締め→翌15日。既定は1,000円以上で振込</td><td>なし（確認範囲内）</td></tr>
+<tr><td><b>Lancers</b></td><td><b>税込19.8%</b>（税別18%）。2026-12-01以降の仮払い分から（旧16.5%）。クライアント側は税込5.5%で不変</td><td>楽天・三井住友220円／他行550円（税込）。<b>2027-01-29振込分から楽天は550円に値上げ告知済み</b></td><td><span class="badge b-red">あり：16.5%→19.8%</span></td></tr>
+<tr><td><b>ココナラ</b></td><td>販売価格の22%（ビデオチャット27.5%、電話相談は別体系で受取 約41%）。購入者側 5.5%/決済（電話相談除く）</td><td>売上3,000円未満 160円／3,000円以上 無料。最低申請161円。スキルマーケットは月〜日申請→翌週木曜まで</td><td>なし（確認範囲内）</td></tr>
+<tr><td><b>メルカリ</b></td><td>販売価格の10%。出品無料。購入者の決済手数料はコンビニ/ATM/キャリア払いのみ100〜880円</td><td>銀行振込200円/回（お急ぎ+200円）。みんなの銀行（メルカリ銀行）口座へは無料・原則即時。残高200円超で申請可</td><td>なし（確認範囲内）</td></tr>
+<tr><td><b>note</b></td><td>事務手数料（決済手段別：カード5%／PayPal 6.5%／PayPay・Amazon Pay 7%／noteポイント10%／キャリア15%）＋プラットフォーム利用料10%（定期購読マガジン20%、いずれも事務手数料控除後に対して）。カード払いの手取り目安は約85.5%</td><td>振込270円/回、最低申請1,000円。売上確定 毎月2日、2〜20日申請で当月末振込</td><td>なし（確認範囲内。規約改定4回は差分未確認）</td></tr>
+<tr><td><b>BOOTH</b></td><td>対象金額×5.6%＋45円/注文（切り上げ）。倉庫発送は別途 商品価格×2.5%＋個数×25円</td><td>銀行 30,000円未満200円／以上300円、PayPal無料。月末締め翌月20日〜5営業日。5,000円以上で自動振込</td><td>料率改定なし（現行料率は発表2025-07-23・施行2025-10-28で期間外）。期間内は振込先制限・配送料金等の変更あり</td></tr>
+</tbody></table></div>
+<p class="note">手取りの実例（税込11,000円の仕事）：CrowdWorks 8,580円（公式計算例）、Lancers 新率 8,822円（公式例）／旧率 9,185円。Lancersの改定で1件あたり363円の差。</p>
+
+<h2 class="sec">E-2 改定タイムライン（直近12か月・発表日順）</h2>
+<ul class="tl">
+<li><span class="d">2025-12-19 / 2026-11-13</span> ココナラ規約改定（公式改定履歴。内容・発表日は未確認）。料率変更は確認されず</li>
+<li><span class="d">2026-01-15 / 05-27 / 10-08 / 11-25</span> note規約改定4回（差分未確認。11-25は note pro MCP特約追加とされる）</li>
+<li><span class="d">2026-01発表・02から順次</span> BOOTH、資金移動業者（Payoneer/WorldFirst等）への振込停止</li>
+<li><span class="d">2026-03-02</span> メルカリ匿名返品を順次開始（二次情報。返品送料無料）</li>
+<li><span class="d">2026-03-23</span> CrowdWorks、メール/パスワード変更に2段階認証必須化。BOOTH、ゆうゆうBOOTHパック開始</li>
+<li><span class="d">2026-03-25（更新04-30）</span> メルカリ、生成AI・加工画像の出品に関する告知（公式本文未確認）</li>
+<li><span class="d">2026-04-20</span> BOOTH、あんしんBOOTHパック全国一律化・ネコポス270円</li>
+<li><span class="d">2026-05-31振込分〜</span> Lancers 組戻手数料 660円→0円</li>
+<li><span class="d">2026-06-23発表・07-08施行</span> BOOTH「誘導・告知主目的商品」禁止</li>
+<li><span class="d">2026-07-14</span> Lancers利用規約全面改定（料率は不変。退会前出金・退会手数料 最大2,200円、出金期限180日等）。CrowdWorksも同日規約改定（差分未確認、料率不変）</li>
+<li><span class="d">2026-08-03</span> noteメンバーシップ請求が入会日基準に変更（料率不変）</li>
+<li><span class="d">2026-08-31振込分〜</span> Lancers振込手数料改定（楽天110→220円、三井住友550→220円、他行550円）</li>
+<li><span class="d">2026-09〜</span> CrowdWorks、Facebookログイン段階的廃止</li>
+<li><span class="d">2026-11-12</span> BOOTH個別規約改定（差分未確認）。2026-11振込分〜 Wise受取停止</li>
+<li class="hot"><span class="d">2026-11-17発表・2026-12-01施行</span> <b>Lancers 受注者手数料 16.5%→19.8%（税込）</b>。12-01以降の仮払い分に適用。所定基準を満たす一部のランサーは16.5%に据え置き（対象者へ個別連絡済み）</li>
+<li><span class="d">2026-11-30</span> ココナラ カテゴリ刷新（760超→1,000超。料率変更なし）</li>
+</ul>
+
+<h2 class="sec">E-3 将来の告知済み変更</h2>
+<div class="lead" style="background:var(--warn-bg)"><b>2027-01-29振込分〜：Lancers の楽天銀行への振込手数料 220円→550円。</b>口座・出金方式の変更期限は 2027-01-15。三井住友220円・他行550円は不変。楽天銀行で受け取っているランサーは要対応。</div>
+<p class="note">メルカリは期間限定措置の終了のみ（ちいかわ寿司皿の出品制限 〜2026-12-10、超メルカリ市 送料割引 〜2026-12-15）。CrowdWorks／ココナラ／note／BOOTH は将来施行の料率・規約変更の告知は確認されず（検索範囲内、お知らせ全件走査ではない）。</p>
+<h3 class="sub">各社の詳細メモ</h3>
+<details><summary>CrowdWorks — 段階制の効き方と出金ルール</summary><div class="body"><p>段階制は「部分ごと」に適用（全額に最低料率がかかるわけではない）。公式計算例：契約金額10,000円（税抜）→税込11,000円、システム利用料2,420円（税込）、受取額8,580円。出金方式は随時出金（初期設定、締日時点で1,000円以上なら半月後に振込）／50,000円以上出金／キャリーオーバーの3種。クイック出金は出金額の5%。出金期限は報酬確定日から180日で、過ぎると権利失効。AIポリシーは2024-07-31策定版が現行（AI利用は禁止せず受発注者間の取り決めに委ねる）。</p></div></details>
+<details><summary>Lancers — 新率の適用範囲（仮払い基準）</summary><div class="body"><p>2026-12-01 0:00以降に「仮払い」された仕事から新率18%（税込19.8%）。それ以前に仮払い済みの仕事は支払い確定が12月以降でも旧率15%（税込16.5%）。時間報酬は仮払いがないため 12-01以降に作成された請求時点が基準。進行中プロジェクトの既存計画の増額・減額は旧率のまま、新規計画は新率。公式の背景説明は不正アクセス・詐欺対策とAI時代の受注支援への投資。2026-07-14規約改定で出金期限（原則180日以内）と報酬管理手数料・退会手数料（各 最大税込2,200円）も新設済み。</p></div></details>
+<details><summary>ココナラ — 電話相談だけ別体系</summary><div class="body"><p>通常サービス22%（税込）、ビデオチャット27.5%。電話相談は1分単位課金で出品者の売上金は相談料の約41%（例：100円/分→売上金41円/分、課税事業者登録時は45円）。購入者サービス手数料5.5%は電話相談のみ対象外。コンテンツマーケットも販売22%。売上申請期限は反映から120日で、未申請なら自動振込、口座未登録なら失効。</p></div></details>
+<details><summary>メルカリ — Shopsも同率、銀行口座で差が出る</summary><div class="body"><p>販売手数料10%・振込200円はメルカリShopsも同じ（初期費用・月額無料）。みんなの銀行（メルカリ銀行）口座への振込は無料・原則即時が唯一の例外。売上金の振込申請期限は180日（本人確認で期限表示がなくなる）。らくらくメルカリ便：ネコポス210円、宅急便コンパクト450円（専用箱70円別）、宅急便60サイズ750円〜。※宅急便の最大サイズ・上限額は公式記事間で食い違いがあり未確認。</p></div></details>
+<details><summary>note / BOOTH — 二重構造と注文単位に注意</summary><div class="body"><p>noteは「事務手数料（決済手段別）→残額にプラットフォーム利用料10%」の二重構造。(1-0.05)×(1-0.10)=0.855 でカード払いの手取り目安 約85.5%。定期購読マガジンはプラットフォーム利用料20%。BOOTHは「金額×5.6%＋45円/注文」で注文ごとに45円がかかるため、少額・複数注文で実質率が上がる。現行料率は2025-10-28施行（旧：5.6%＋22円）。</p></div></details>
+</section>
+</div>
+
+<footer>
+<p><b>数字ウォッチ</b> — 本サイトは教育目的のデータ整理であり、投資助言・取引の推奨ではありません。FX取引・株式投資には元本割れ等のリスクがあります。掲載数値は各出典の基準日時点のもので、申込・取引の前に必ず公式ページで最新情報を確認してください。本サイトはプロモーションを含みます（DMM FXリンクはA8.net経由のアフィリエイトリンクです）。</p>
+<p>関連：<a href="https://suji-no-memo.blogspot.com/" target="_blank" rel="noopener">ブログ「配当と手数料の数字メモ」</a> ／ <a href="https://note.com/sharp_aaa1234" target="_blank" rel="noopener">note（S｜手数料・配当・競馬の数字メモ）</a></p>
+<p>姉妹サイト：<a href="https://muse.ai/s/minigemugong-yuan-xtxu6xaxpx0sxg73j/neT2mqmvitEICFkXEt7RGfBI50IeFaG5Vc4ioEtpZZA" target="_blank" rel="noopener">ミニゲーム公園（無料ミニゲーム集）</a> ／ <a href="https://muse.ai/s/dian-hua-zhan-iliao-jin-uotuti-xcxc6xaxixgibfxze/0M5RgAPz-owZfZOqVYhfgUo_X77PCFztfYD0n9i5_tc" target="_blank" rel="noopener">電話占い料金ウォッチ</a> ／ <a href="https://muse.ai/s/zhuan-zhi-ezientoshu-zi-bi-jiao-vo6xaxwxgvxif7xp/Nfz6ynlab3IXeCp5rVGvW5Cfc6AX0UY3fJrKAQn8MsQ" target="_blank" rel="noopener">転職エージェント数字比較</a> ／ <a href="https://note.com/sharp_aaa1234/membership" target="_blank" rel="noopener">noteメンバーシップ「朝の数字メモ」</a></p>
+<p>データ調査基準日：2026-12-06（JST）。未確認と明記した項目は、公式ページ本文の直接確認が取れていないものです。</p>
+</footer>
+
+<script>
+(function(){
+var btns=document.querySelectorAll('.tabbtn');
+function activate(key){
+btns.forEach(function(b){
+var on=b.getAttribute('data-tab')===key;
+b.setAttribute('aria-selected', on?'true':'false');
+var p=document.getElementById('panel-'+b.getAttribute('data-tab'));
+if(p){ p.classList.toggle('active', on); p.hidden=!on;}
+});
+}
+btns.forEach(function(b){ b.addEventListener('click', function(){ activate(b.getAttribute('data-tab')); window.scrollTo({top:0,behavior:'smooth'});});});
+
+// Dividend simulator
+var amt=document.getElementById('simAmt'), yld=document.getElementById('simYield');
+var nisa=false;
+var bT=document.getElementById('btnTax'), bN=document.getElementById('btnNisa');
+function fmt(n){ return '¥'+Math.round(n).toLocaleString('ja-JP');}
+function calc(){
+var a=parseFloat(amt.value)||0, y=(parseFloat(yld.value)||0)/100;
+var gross=a*y, tax=nisa?0:gross*0.20315, net=gross-tax;
+document.getElementById('outGross').textContent=fmt(gross);
+document.getElementById('outTax').textContent=fmt(tax);
+document.getElementById('outNet').textContent=fmt(net);
+document.getElementById('outMonth').textContent=fmt(net/12);
+document.getElementById('outNetYield').textContent=(a>0?(net/a*100):0).toFixed(2)+'%';
+}
+amt.addEventListener('input',calc); yld.addEventListener('input',calc);
+bT.addEventListener('click',function(){ nisa=false; bT.classList.add('on'); bN.classList.remove('on'); calc();});
+bN.addEventListener('click',function(){ nisa=true; bN.classList.add('on'); bT.classList.remove('on'); calc();});
+// Clicking a ranking row loads its yield into the simulator
+document.querySelectorAll('#rankTable tbody tr').forEach(function(tr){
+tr.style.cursor='pointer';
+tr.addEventListener('click',function(){
+var cells=tr.querySelectorAll('td');
+if(cells.length>=7){ var v=cells[6].textContent.replace(/[^0-9.]/g,''); if(v){ yld.value=v; calc(); document.querySelector('.sim').scrollIntoView({behavior:'smooth',block:'center'});}}
+});
+});
+calc();
+})();
+</script>
+</body>
+</html>
