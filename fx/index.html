@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>FX実質コスト計算機｜スプレッドの「見えない手数料」を円で出す</title>
+<style>
+:root{
+--bg:#f4f1e6; --panel:#fffdf3; --panel2:#efe9d3; --ink:#17150e; --muted:#5c5744;
+--line:#17150e; --line2:#b9b094; --accent:#c1121f; --good:#0a7a2e; --bad:#c1121f; --mid:#b77900;
+--cheap-bg:#d9f2dc; --exp-bg:#ffd9d9; --mid-bg:#fff0bf; --head-bg:#17150e; --head-ink:#ffe600;
+--link:#0033cc; --mono:"Courier New",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#0c0f0c; --panel:#121612; --panel2:#1a201a; --ink:#d8e6d0; --muted:#8a9a84;
+--line:#3a4a38; --line2:#2a352a; --accent:#ff4d4d; --good:#4dff7a; --bad:#ff5c5c; --mid:#ffd23f;
+--cheap-bg:#0f3318; --exp-bg:#3d1212; --mid-bg:#332b08; --head-bg:#000; --head-ink:#4dff7a; --link:#7ab8ff;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.55}
+a{color:var(--link)}
+.num,.mono,td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 8px 40px}
+.prbar{background:var(--accent);color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;text-align:center}
+.prbar a{color:#fff}
+header{border-bottom:3px double var(--line);padding:10px 2px 8px}
+h1{font-size:26px;line-height:1.2;margin:2px 0 2px;letter-spacing:-.02em}
+h1 small{font-size:13px;background:var(--head-ink);color:#000;padding:1px 6px;vertical-align:middle}
+.sub{color:var(--muted);font-size:12.5px}
+.nav{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
+.nav a{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:12.5px;padding:7px 10px;min-height:36px;display:inline-flex;align-items:center}
+.nav a:active{background:var(--head-ink);color:#000}
+h2{font-size:17px;margin:22px 0 6px;background:var(--head-bg);color:var(--head-ink);padding:5px 8px;border:1.5px solid var(--line)}
+h2.en{font-family:var(--mono);font-size:11px;opacity:.8;font-weight:400}
+h3{font-size:14.5px;margin:14px 0 4px;border-left:6px solid var(--accent);padding-left:7px}
+p{margin:5px 0}
+.note{font-size:12px;color:var(--muted)}
+.warn{border:1.5px dashed var(--accent);background:var(--panel);padding:7px 9px;font-size:12.5px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.kpi div{border:1.5px solid var(--line);background:var(--panel);padding:6px 8px}
+.kpi b{display:block;font-family:var(--mono);font-size:19px;line-height:1.1}
+.kpi span{font-size:11px;color:var(--muted)}
+@media(max-width:640px){.kpi{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+/* calculator */
+.calc{border:2.5px solid var(--line);background:var(--panel);padding:10px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+fieldset{border:1.5px solid var(--line2);margin:0;padding:7px 9px 9px;min-width:0}
+legend{font-weight:700;font-size:12px;padding:0 4px;background:var(--panel)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg label{cursor:pointer}
+.seg label{display:inline-flex;align-items:center}
+.seg input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:0 -14px 0 8px;position:relative;z-index:1}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-family:var(--mono);font-size:14px}
+.seg input:checked+span{background:var(--ink);color:var(--bg);outline:2px solid var(--accent);outline-offset:1px}
+.seg input:focus-visible+span{outline:3px solid var(--link)}
+input[type=number]{width:110px;font-family:var(--mono);font-size:17px;padding:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.formula{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px solid var(--line2);padding:6px 8px;margin-top:9px;white-space:normal;word-break:break-all}
+.result-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:12px 0 5px}
+.result-head b{font-size:15px}
+.diff{font-family:var(--mono);font-weight:700;color:var(--accent)}
+/* tables */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--line);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:640px}
+caption{text-align:left;font-weight:700;font-size:12px;padding:5px 7px;background:var(--panel2);border-bottom:1px solid var(--line2)}
+th,td{border:1px solid var(--line2);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:var(--panel2);font-size:12px;white-space:nowrap}
+td.n,th.n,td.r{text-align:right}
+tr.cheap td{background:var(--cheap-bg)}
+tr.exp td{background:var(--exp-bg)}
+tr.mid td{background:var(--mid-bg)}
+.rank{font-family:var(--mono);font-weight:700;font-size:15px;text-align:center}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;border:1px solid currentColor;padding:0 4px;line-height:1.5;white-space:nowrap}
+.b-best{color:var(--good)}.b-worst{color:var(--bad)}.b-cond{color:var(--mid)}
+.bar{height:9px;background:var(--line2);position:relative;min-width:90px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.bar.cheap i{background:var(--good)}
+td.cond{display:block;font-size:11px;color:var(--muted);white-space:normal}
+.aff{display:inline-flex;align-items:center;min-height:38px;padding:6px 10px;border:2px solid var(--accent);background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none;font-size:12.5px}
+.aff-pending{display:inline-flex;align-items:center;min-height:38px;padding:6px 10px;border:1.5px dashed var(--muted);color:var(--muted);font-size:12px;font-weight:700}
+ul.tight{margin:4px 0 4px 18px;padding:0} ul.tight li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.box{border:1.5px solid var(--line);background:var(--panel);padding:8px 10px}
+.box h3{margin-top:2px}
+.foot{font-size:11.5px;color:var(--muted)}
+.src{font-size:11px;word-break:break-all}
+.risk{border:2.5px solid var(--accent);padding:9px 11px;background:var(--panel);font-size:12.5px;margin-top:20px}
+footer{border-top:3px double var(--line);margin-top:18px;padding-top:8px;font-size:12px}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.hl{background:var(--head-ink);color:#000;padding:0 3px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="prbar">【PR】本サイトはプロモーションを含みます。アフィリエイトリンクから口座開設等があった場合、運営者に報酬が支払われることがあります。数値の出典は各表のリンク先（公式ページ）です。</div>
+<div class="wrap">
+<header>
+<div class="sub mono">FX COST LAB — 数字の正直な読み方 / 試作版 v0.1</div>
+<h1>FX実質コスト計算機 <small>試作</small></h1>
+<p style="margin:2px 0"><b>「0.2銭」は本当に安いのか？</b> スプレッドは手数料の表示がないだけで、払っているコストは同じ。数量と時間帯を変えると順位がひっくり返る——それを円で出す計算機です。全数値 <b>2026-12-06確認</b>・公式ページ出典付き。</p>
+<div class="kpi">
+<div><b>8社・10銘柄</b><span>比較対象（LIGHT・松井縮小を含む）</span></div>
+<div><b>0.10〜0.20銭</b><span>USD/JPY コアタイム最狭レンジ</span></div>
+<div><b>最大 ×40</b><span>早朝 vs コアの広がり（USD/JPY・外為どっとコム上限）</span></div>
+<div><b>¥0</b><span>取引手数料は全社無料（条件注記あり）</span></div>
+</div>
+<nav class="nav">
+<a href="#calc">🧮 計算機</a><a href="#spread">スプレッド表</a><a href="#matrix">時間帯マトリクス</a><a href="#swap">スワップ表</a><a href="#unit">最小単位・手数料</a><a href="#read">数字の読み方</a><a href="#src">出典</a>
+</nav>
+</header>
+
+<!-- ============ CALCULATOR ============ -->
+<h2 id="calc">🧮 実質コスト計算機 <span class="en">/ COST CALCULATOR</span></h2>
+<p class="note">条件を選ぶと即計算。取引手数料は全社0円のため、差はほぼスプレッドだけで決まります。松井の縮小スプレッド・外貨exの数量区分・LIGHT銘柄の条件は自動で反映します（前提は結果表の下に明記）。</p>
+<div class="calc">
+<div class="calc-grid">
+<fieldset><legend>通貨ペア</legend>
+<div class="seg" id="segPair">
+<label><input type="radio" name="pair" value="USDJPY" checked><span>USD/JPY</span></label>
+<label><input type="radio" name="pair" value="EURJPY"><span>EUR/JPY</span></label>
+<label><input type="radio" name="pair" value="AUDJPY"><span>AUD/JPY</span></label>
+</div>
+</fieldset>
+<fieldset><legend>1回あたりの取引数量</legend>
+<div class="seg" id="segQty">
+<label><input type="radio" name="qty" value="1000"><span>1,000通貨</span></label>
+<label><input type="radio" name="qty" value="10000" checked><span>10,000通貨</span></label>
+<label><input type="radio" name="qty" value="100000"><span>100,000通貨</span></label>
+</div>
+</fieldset>
+<fieldset><legend>取引時間帯</legend>
+<div class="seg" id="segBand">
+<label><input type="radio" name="band" value="core" checked><span>コアタイム（日中〜深夜）</span></label>
+<label><input type="radio" name="band" value="early"><span>早朝 3:00〜9:00</span></label>
+</div>
+<p class="note" style="margin:5px 0 0">コアの終了時刻は業者で違う：<b>翌3:00組</b>（GMOクリック／外為どっとコム／ヒロセ／松井／外貨ex）と<b>翌5:00組</b>（DMM／みんなのFX）。早朝はその差が直撃します。</p>
+</fieldset>
+<fieldset><legend>月間取引回数（往復）</legend>
+<label>月 <input type="number" id="inpTrades" value="20" min="1" max="1000" step="1"> 回（往復）</label>
+<div class="seg" style="margin-top:6px">
+<label><input type="radio" name="preset" value="5"><span>月5回</span></label>
+<label><input type="radio" name="preset" value="20" checked><span>月20回</span></label>
+<label><input type="radio" name="preset" value="100"><span>月100回</span></label>
+</div>
+</fieldset>
+</div>
+<div class="formula">計算式： 1往復コスト(円) ＝ スプレッド(銭) × 0.01 × 取引数量(通貨)　／　月間 ＝ 1往復 × 月間回数　／　年間 ＝ 月間 × 12　※スプレッドは「原則固定（例外あり）」の公表値。早朝で幅表示の業者は上限値で試算（保守的）。</div>
+</div>
+
+<div class="result-head"><b id="resTitle">結果：USD/JPY・10,000通貨・コアタイム・月20回</b><span class="diff" id="resDiff"></span></div>
+<div class="tscroll">
+<table id="resTable" style="min-width:760px">
+<thead><tr><th>順位</th><th>業者 / 銘柄</th><th class="n">適用スプレッド</th><th class="n">1往復</th><th class="n">月間</th><th class="n">年間</th><th>最安との差（年）</th><th>口座</th></tr></thead>
+<tbody id="resBody"></tbody>
+</table>
+</div>
+<div class="warn" id="resNotes" style="margin-top:7px"></div>
+<p class="note">前提・例外：①松井の縮小スプレッドは<b>成行（ストリーミング）注文・成行決済のみ</b>、数量上限は USD/JPY 1,000通貨／EUR・AUD 10,000通貨。上限超は通常スプレッドで計算。縮小の適用時間帯は公式未確認のため早朝は通常スプレッドで計算。②外貨exの0.1銭台は<b>1回の注文が1万通貨以下</b>の区分。10万通貨では通常区分（0.2／0.4／0.5銭）。③みんなのFX LIGHTは別銘柄・1取引最大20Lot（20万通貨）。EUR/JPY・AUD/JPY LIGHTは公式値未確認のため計算対象外（通常ペアのみ表示）。④SBI FXトレードは「基準値」（提示率約94〜95%）で、早朝のUSD/JPY・EUR/JPYは公式値未確認のため「—」表示で最下位扱い。⑤早朝の幅表示（DMM・外為どっとコム・松井）は上限で試算。実際の早朝帯は 3:00〜5:00 がコアの業者もあるため、幅がある場合は実コストはこの範囲内に入ります。</p>
+
+<!-- ============ SPREAD TABLE ============ -->
+<h2 id="spread">📊 スプレッド比較表（原則固定・コアタイム） <span class="en">/ SPREADS — CORE TIME</span></h2>
+<p class="note">単位：銭。2026-12-06確認。色＝<span class="badge b-best">緑：最狭</span> <span class="badge b-cond">黄：条件付き</span>。横並びの「0.2銭」でも適用時間と数量条件が違います。そこがこのサイトの本題です。</p>
+<div class="tscroll"><table>
+<caption>対円3ペア × 業者（コアタイム公表値）</caption>
+<thead><tr><th>業者</th><th class="n">USD/JPY</th><th class="n">EUR/JPY</th><th class="n">AUD/JPY</th><th>適用時間</th><th>数量・注文条件</th></tr></thead>
+<tbody>
+<tr><td><b>外貨ex（GMO外貨）</b></td><td class="n" style="background:var(--cheap-bg)"><b>0.1</b></td><td class="n" style="background:var(--cheap-bg)"><b>0.1</b></td><td class="n" style="background:var(--cheap-bg)"><b>0.2</b></td><td class="mono">8:00〜翌3:00</td><td>1回の注文 <b>1万通貨以下</b>の区分。超えると 0.2／0.4／0.5</td></tr>
+<tr><td><b>みんなのFX LIGHT</b>（別銘柄）</td><td class="n" style="background:var(--cheap-bg)"><b>0.15</b></td><td class="n">— ※1</td><td class="n">— ※1</td><td class="mono">8:00〜翌5:00</td><td>1取引最大20Lot（20万通貨）、建玉上限 各300Lot</td></tr>
+<tr><td><b>SBI FXトレード</b></td><td class="n"><b>0.18</b><span class="cond">基準値・提示率94.45%</span></td><td class="n"><b>0.38</b><span class="cond">基準値・提示率95.03%</span></td><td class="n"><b>0.48</b><span class="cond">基準値・提示率95.13%</span></td><td class="mono">AUDのみ 9:00〜翌3:00 確認 ※2</td><td>注文数量区分制（1〜100万通貨が第1区分）</td></tr>
+<tr><td><b>GMOクリック証券 FXネオ</b></td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.5</td><td class="mono">9:00〜翌3:00</td><td>ラージ銘柄は原則固定対象外</td></tr>
+<tr><td><b>DMM FX</b></td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.5</td><td class="mono">9:00〜翌5:00</td><td>数量条件の記載なし。ミニ・ラージは基準なし</td></tr>
+<tr><td><b>外為どっとコム</b></td><td class="n">0.2</td><td class="n" style="background:var(--mid-bg)">0.4 <span class="badge b-cond">〜12/25 キャンペーン</span></td><td class="n" style="background:var(--mid-bg)">0.5 <span class="badge b-cond">〜12/25 キャンペーン</span></td><td class="mono">9:00〜翌3:00</td><td>1,000Lot以下。ダイレクトカバー対象注文は対象外</td></tr>
+<tr><td><b>ヒロセ通商 LION FX</b></td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.5</td><td class="mono">9:00〜翌3:00</td><td>大口は原則固定対象外。値は公式実績情報の広告表示値</td></tr>
+<tr><td><b>みんなのFX</b>（通常）</td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.5</td><td class="mono">8:00〜翌5:00</td><td>—</td></tr>
+<tr><td><b>松井証券 MATSUI FX</b>（通常）</td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.5</td><td class="mono">9:00〜翌3:00</td><td>下記「縮小」行も参照</td></tr>
+<tr><td><b>松井証券</b>（縮小スプレッド）</td><td class="n" style="background:var(--mid-bg)"><b>0.1</b></td><td class="n" style="background:var(--mid-bg)"><b>0.2</b></td><td class="n" style="background:var(--mid-bg)"><b>0.3</b></td><td class="mono">時間帯は公式未確認</td><td><b>成行のみ</b>。上限 USD 1,000通貨／EUR・AUD 10,000通貨。指値等は通常値</td></tr>
+</tbody></table></div>
+<p class="foot">※1 EUR/JPY LIGHT・AUD/JPY LIGHTは公式ページで値を確認できず（第三者参考：2026/12/01確認として 0.35銭／0.38銭）。公式確認が取れるまで本サイトでは「—」。　※2 SBIのUSD/JPY・EUR/JPYは公式が「基準値」表記で原則固定の適用時間帯をテキスト確認できず。AUD/JPYのみ公式PDFで 9:00〜翌3:00 を確認。　外為どっとコムのEUR/JPY・AUD/JPYは「業界最狭水準スプレッドキャンペーン」（2026/11/30〜<b>2026/12/25翌3:00まで</b>）の期間限定値。終了後は要再確認。</p>
+
+<!-- ============ TIME MATRIX ============ -->
+<h2 id="matrix">🌙 時間帯マトリクス（早朝に何倍になるか） <span class="en">/ EARLY-MORNING MATRIX</span></h2>
+<p class="note">「原則固定」はコアタイムだけの話。早朝（コア終了〜9:00）の公表値と倍率です。幅表示は上限で倍率を計算。</p>
+<div class="tscroll"><table>
+<caption>USD/JPY：コア → 早朝（銭）</caption>
+<thead><tr><th>業者</th><th>コア終了</th><th class="n">コア</th><th class="n">早朝</th><th class="n">倍率</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>外貨ex（1万通貨以下）</td><td class="mono">翌3:00</td><td class="n">0.1</td><td class="n"><b>0.1</b></td><td class="n pos">×1.0</td><td>USD/JPYは「24時間ずっと0.1銭」が公式表示。例外あり</td></tr>
+<tr><td>みんなのFX LIGHT</td><td class="mono">翌5:00</td><td class="n">0.15</td><td class="n">3.88</td><td class="n neg">×25.9</td><td>5:00まではコア。3:00〜5:00に取引すれば0.15のまま</td></tr>
+<tr><td>DMM FX</td><td class="mono">翌5:00</td><td class="n">0.2</td><td class="n">0.2〜3.9</td><td class="n neg">最大 ×19.5</td><td>早朝は 5:00〜9:00 のみ幅表示</td></tr>
+<tr><td>みんなのFX（通常）</td><td class="mono">翌5:00</td><td class="n">0.2</td><td class="n">3.9</td><td class="n neg">×19.5</td><td>EUR/JPYは 9.9（×24.8）、AUD/JPYは 5.9（×11.8）</td></tr>
+<tr><td>GMOクリック FXネオ</td><td class="mono">翌3:00</td><td class="n">0.2</td><td class="n">3.8</td><td class="n neg">×19.0</td><td>EUR/JPY 9.8（×24.5）、AUD/JPY 8.8（×17.6）</td></tr>
+<tr><td>ヒロセ通商 LION FX</td><td class="mono">翌3:00</td><td class="n">0.2</td><td class="n">3.9</td><td class="n neg">×19.5</td><td>EUR/JPY・AUD/JPYとも 9.9</td></tr>
+<tr><td>外為どっとコム</td><td class="mono">翌3:00</td><td class="n">0.2</td><td class="n">0.2〜8.0</td><td class="n neg">最大 ×40.0</td><td>EUR/JPY 0.5〜10.0、AUD/JPY 0.7〜10.0（下限はコアと別体系）</td></tr>
+<tr><td>松井証券（通常）</td><td class="mono">翌3:00</td><td class="n">0.2</td><td class="n">0.2〜6.0</td><td class="n neg">最大 ×30.0</td><td>EUR/JPY 0.4〜15.0（最大×37.5）、AUD/JPY 0.5〜15.0（最大×30.0）</td></tr>
+<tr><td>SBI FXトレード</td><td class="mono">翌3:00 ※</td><td class="n">0.18</td><td class="n">—</td><td class="n">—</td><td>AUD/JPYのみ早朝 0.48〜12.80 を確認。USD/EURは公式未確認</td></tr>
+<tr><td>外貨ex（1万通貨超）</td><td class="mono">翌3:00</td><td class="n">0.2</td><td class="n">4.0</td><td class="n neg">×20.0</td><td>EUR/JPY・AUD/JPYの早朝は各 10.0／6.0（数量区分で異なる）</td></tr>
+</tbody></table></div>
+<p class="foot">読み方：早朝3:00〜5:00だけなら「翌5:00組」（DMM／みんなのFX）はまだコア料金。5:00を過ぎると全社ワイドになります。出勤前にサッと1回、の人ほどこの表が効きます。</p>
+
+<!-- ============ SWAP ============ -->
+<h2 id="swap">💤 スワップ比較表（USD/JPY・1万通貨・1日分） <span class="en">/ SWAP POINTS</span></h2>
+<p class="note">スワップは<b>毎日変わる</b>ので「いつの値か」が本体。各社の直近公表日がバラバラな点も含めて正直に並べています。買いと売りが同額とは限らない（非対称）点に注意。</p>
+<div class="tscroll"><table>
+<caption>USD/JPY スワップポイント（円／1万通貨・1日分換算）</caption>
+<thead><tr><th>業者</th><th class="n">買い（受取）</th><th class="n">売り</th><th class="n">買−売スプレッド</th><th>適用日</th><th>注記</th></tr></thead>
+<tbody>
+<tr><td>外貨ex（GMO外貨）</td><td class="n pos">+140.0</td><td class="n neg">−140.0</td><td class="n">0.0</td><td class="mono">2026/12/04分</td><td>買い売り同額</td></tr>
+<tr><td>みんなのFX</td><td class="n pos">+139.0</td><td class="n neg">−139.0</td><td class="n">0.0</td><td class="mono">2026/12/04分</td><td>通常・LIGHT同額</td></tr>
+<tr><td>GMOクリック FXネオ</td><td class="n pos">+136</td><td class="n neg">−136</td><td class="n">0</td><td class="mono">2026/12/07分（公表済み最新）</td><td>12/04分は +135／−135</td></tr>
+<tr><td>ヒロセ通商 LION FX</td><td class="n pos">+131</td><td class="n neg">−161</td><td class="n">30</td><td class="mono">2026/11/12更新分</td><td>原表記1,000通貨・3日分から換算。第三者参考（12/01）:+135／−165</td></tr>
+<tr><td>DMM FX</td><td class="n pos">+129</td><td class="n neg">−132</td><td class="n">3</td><td class="mono">2026/12/04付与分</td><td>公式スワップカレンダーで確認</td></tr>
+<tr><td>外為どっとコム</td><td class="n pos">+120</td><td class="n neg">−145</td><td class="n">25</td><td class="mono">2026/12/01分</td><td>12/02は3日分 +417／−492（1日換算 +139／−164）。12/03以降は公式取得できず</td></tr>
+<tr><td>松井証券 MATSUI FX</td><td class="n pos">+107</td><td class="n neg">−147</td><td class="n">40</td><td class="mono">2026/12/01分</td><td>公式の検索インデックスで確認した直近値。12/02以降は要再確認</td></tr>
+<tr><td>SBI FXトレード</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="mono">公式取得不可</td><td>公式ページがJS描画で数値取得できず。第三者参考（12/01）:+122／−130 は参考値として区別</td></tr>
+</tbody></table></div>
+<p class="foot">付与日数は曜日・祝日で変わります（週末分をまとめて3日分など）。受取が支払いに転じる場合もあります。「スワップが高い＝得」とは限らず、為替変動リスクの方が通常はるかに大きい点は後述の注意書き参照。</p>
+
+<!-- ============ UNIT / FEE ============ -->
+<h2 id="unit">🪙 最小取引単位・手数料 <span class="en">/ MIN UNIT &amp; FEES</span></h2>
+<div class="tscroll"><table>
+<caption>2026-12-06確認（公式）</caption>
+<thead><tr><th>業者</th><th>最小取引単位</th><th class="n">取引手数料</th><th class="n">口座維持費</th><th>見落としがちな有料項目</th><th>口座リンク</th></tr></thead>
+<tbody>
+<tr><td><b>松井証券 MATSUI FX</b></td><td><b>1通貨</b>から</td><td class="n">0円</td><td class="n">0円</td><td>特記なし</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+<tr><td><b>SBI FXトレード</b></td><td><b>1通貨</b>から</td><td class="n">無料</td><td class="n">無料</td><td>ロスカット手数料も無料と明記</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+<tr><td><b>GMOクリック証券 FXネオ</b></td><td>1,000通貨（HUF/ZAR/MXNは1万）</td><td class="n">0円</td><td class="n">0円</td><td><b>強制決済時のみ</b> 1万通貨あたり税込500円</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+<tr><td><b>DMM FX</b></td><td>通常 10,000通貨／ミニ4ペアのみ1,000通貨</td><td class="n">無料</td><td class="n">無料（アカウント管理手数料）</td><td>ロスカット手数料の記載なし（無料とは書かない）</td><td><a class="aff" href="https://px.a8.net/svt/ejp?a8mat=4BIK81+FUYPWY+1WP2+6A4FM" rel="nofollow sponsored noopener" target="_blank">【PR】DMM FX 公式サイト</a></td></tr>
+<tr><td><b>外為どっとコム</b></td><td>1Lot＝1,000通貨（RUB/HUFは1万）</td><td class="n">0円</td><td class="n">無料</td><td>特記なし</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+<tr><td><b>ヒロセ通商 LION FX</b></td><td>1,000通貨（ペアにより異なる場合あり）</td><td class="n">無料</td><td class="n">無料</td><td>ロスカット・出金等も完全無料と表示（クイック入金は一部銀行除く）</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+<tr><td><b>みんなのFX</b></td><td>0.1Lot＝1,000通貨</td><td class="n">無料</td><td class="n">無料</td><td>特記なし</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+<tr><td><b>外貨ex（GMO外貨）</b></td><td>1,000通貨（ZAR/TRY/MXN/CNH/HKDは1万）</td><td class="n">無料</td><td class="n">無料</td><td>外貨出金は1回1,500円（円貨出金は無料）</td><td><span class="aff-pending">提携申請予定</span></td></tr>
+</tbody></table></div>
+<img src="https://www19.a8.net/0.gif?a8mat=4BIK81+FUYPWY+1WP2+6A4FM" width="1" height="1" alt="" loading="lazy">
+<p class="foot">「手数料無料」は全社共通。だからこそ差はスプレッドとスワップにしか出ません。例外はGMOクリックの強制決済手数料のような「普段は0円、非常時だけ有料」の項目で、表の右列に寄せてあります。</p>
+
+<!-- ============ EXPLAINERS ============ -->
+<h2 id="read">🔍 数字の読み方（初心者向けメモ） <span class="en">/ HOW TO READ THE NUMBERS</span></h2>
+<div class="grid2">
+<div class="box"><h3>1. スプレッドは「見えない手数料」</h3>
+<p>買値と売値の差がスプレッド。取引画面に「手数料 ¥0」とあっても、往復のたびにこの差を払っています。計算は単純で、<span class="hl">スプレッド(銭)×0.01×数量</span>。例：0.2銭×1万通貨＝<b class="mono">20円/往復</b>。月100回なら2,000円、年24,000円。「塵」ですが取引回数が多い人ほど本物の固定費になります。逆に月数回なら、スプレッド差より約定のしやすさやツールの使い勝手の方が大事なことも多いです。</p></div>
+<div class="box"><h3>2. 「原則固定」の例外と早朝拡大</h3>
+<p>「原則固定（例外あり）」は完全固定ではありません。各社公式の注記でも、市場の急変時・重要指標の発表前後・流動性の低い時間帯（早朝、年末年始、クリスマス、主要国祝日）には拡大し得るとされています。上のマトリクス通り、早朝はコアの<span class="hl">約19〜40倍</span>が公表値の上限です。「0.2銭の業者で早朝に取引したら実質3.9銭だった」は仕様の範囲内、ということです。</p></div>
+<div class="box"><h3>3. 数量条件の罠——最狭表示には但し書きがある</h3>
+<ul class="tight">
+<li><b>外貨ex 0.1銭</b>：1回の注文が<b>1万通貨以下</b>だけ。10万通貨では0.2銭。</li>
+<li><b>松井 縮小0.1銭</b>：<b>成行のみ</b>＋USD/JPYは<b>1,000通貨まで</b>。指値・逆指値・OCO・一括決済・ロスカット・APIは通常スプレッド。</li>
+<li><b>みんなのFX LIGHT 0.15銭</b>：通常ペアとは<b>別銘柄</b>。1取引20Lot上限、建玉上限あり。</li>
+<li><b>SBI 0.18銭</b>：「基準値」で提示率は約94〜95%。常時その値とは限らない建付け。</li>
+</ul>
+<p>広告の大きな数字だけ見ると順位を誤ります。自分の「いつもの数量」で比べ直すのがこの計算機の役目です。</p></div>
+<div class="box"><h3>4. スワップの買い／売りは非対称</h3>
+<p>同じ業者でも「買い +140／売り −140」（外貨ex、みんなのFX）のような同額型と、「買い +131／売り −161」（ヒロセ）のような差がある型があります。この差は業者のマージンです。両建てや売り持ち越しが多い人は、買いスワップの大きさだけでなく<span class="hl">買−売の差</span>も見てください。また付与は「3日分まとめて」の日があり、1日換算かどうかも要確認。何よりスワップは日々変動し、受け取りが支払いに転じることもあります。</p></div>
+</div>
+<div class="box" style="margin-top:10px"><h3>5. キャッシュバック条件の読み方（一般論）</h3>
+<p>口座開設キャンペーンの金額は大きく見えますが、判定はだいたい次の3点で決まります。具体的なキャンペーン金額・条件は各社公式ページでその都度確認してください（本サイトでは特定キャンペーンの断定はしません）。</p>
+<ul class="tight">
+<li><b>対象取引量</b>：満額には「期間内に◯◯Lot以上の取引」が必要なことが多く、その取引で払うスプレッドコストが還元額を上回る場合があります。先にこの計算機で自分のコストを出してから逆算を。</li>
+<li><b>対象外の取引</b>：決済までの時間、通貨ペア、注文方法などで対象外になるケースがあります。</li>
+<li><b>申込手続き</b>：エントリー（申込）が必要なタイプは、申込忘れ＝0円です。口座開設とエントリーは別物として扱うのが安全です。</li>
+</ul></div>
+
+<!-- ============ SOURCES ============ -->
+<h2 id="src">🔗 出典・確認日 <span class="en">/ SOURCES — CHECKED 2026-12-06</span></h2>
+<p class="note">全て各社の公式ページ（DMM FXは公式ドメインで再確認済み）。スワップは日々変動するため適用日を表内に明記。外為どっとコム EUR/JPY・AUD/JPYは2026/12/25までのキャンペーン値。</p>
+<ul class="tight src">
+<li>GMOクリック証券 スプレッド： https://www.click-sec.com/corp/guide/fxneo/commission_list/ ／ スワップ： https://www.click-sec.com/corp/guide/fxneo/swplog/?year=2026&month=12&pare=USDJPY ／ 取引ルール： https://www.click-sec.com/corp/guide/fxneo/rule/</li>
+<li>DMM FX スプレッド（2026/12/04現在）： https://fx.dmm.com/fx/aboutfx/spread/ ／ サービス概要： https://fx.dmm.com/fx/service/outline/ ／ スワップカレンダー： https://fx.dmm.com/fx/service/swapcalendar/</li>
+<li>外為どっとコム スプレッド： https://www.gaitame.com/service/fx/spread.html ／ スワップ： https://www.gaitame.com/service/fx/swap-cal.html</li>
+<li>ヒロセ通商 実績情報PDF： https://hirose-fx.co.jp/pdf/spreadpresentation/spper.pdf ／ スワップ： https://hirose-fx.co.jp/contents/news/Swap?param=select&hrsCrpNo=4939</li>
+<li>みんなのFX LIGHT/スプレッド： https://min-fx.jp/lineup/fx/service/lightpair/ ／ スワップ： https://min-fx.jp/market/swap/ ／ 概要： https://min-fx.jp/lineup/fx/service/outline/</li>
+<li>松井証券 スプレッド： https://www.matsui.co.jp/fx/spread/ ／ ルール： https://www.matsui.co.jp/fx/rule/ ／ スワップ： https://www.matsui.co.jp/fx/market/swappoint/?mnu=sd</li>
+<li>SBI FXトレード スプレッド： https://www.sbifxt.co.jp/service/detailedspread.html ／ 提示率PDF： https://www.sbifxt.co.jp/service/pdf/spread_presentation_rate.pdf</li>
+<li>外貨ex スプレッド： https://www.gaikaex.com/gaikaex/spread/ ／ スワップ： https://www.gaikaex.com/gaikaex/mark/swap/calendar.php ／ 概要： https://www.gaikaex.com/gaikaex/information/outline/</li>
+</ul>
+<p>運営メモ・関連： <a href="https://note.com/sharp_aaa1234" target="_blank" rel="noopener">note「S｜手数料・配当・競馬の数字メモ」</a> ／ <a href="https://ai-fukugyo-memo.booth.pm/" target="_blank" rel="noopener">BOOTHショップ</a>（手数料・手取りの計算テンプレ等）</p>
+
+<div class="risk"><b>⚠️ リスクに関する注意（必ずお読みください）</b><br>
+FX（外国為替証拠金取引）は元本保証のない取引です。為替変動により損失が生じ、レバレッジの作用で預けた証拠金を超える損失が発生する場合があります。スプレッド・スワップは変動し、本ページの数値は2026-12-06時点の公表値で、将来の値を保証しません。本ページは情報提供・教育目的の試作であり、特定の業者・通貨ペア・売買手法を推奨する投資助言ではありません。口座開設や取引の最終判断は、各社の契約締結前交付書面等を確認のうえ、ご自身の責任で行ってください。利益を保証する表現・体験談・個人の取引実績は本サイトには掲載していません。</div>
+
+<footer>
+<span class="mono">FX COST LAB — 試作版 v0.1 / データ確認日 2026-12-06 / 次回更新時にスプレッド・スワップを再確認予定</span><br>
+本ページは試作です。数値に誤りを見つけた場合は出典（公式ページ）とあわせてご指摘いただけると助かります。
+</footer>
+</div>
+
+<script>
+// ---- data: spreads in sen. core / earlyMax (null = unknown) ----
+var PAIRS={USDJPY:'USD/JPY',EURJPY:'EUR/JPY',AUDJPY:'AUD/JPY'};
+var BROKERS=[
+{id:'gaikaex',name:'外貨ex（GMO外貨）',short:'外貨ex',
+core:function(p,q){ return q<=10000?{USDJPY:0.1,EURJPY:0.1,AUDJPY:0.2}[p]:{USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];},
+early:function(p,q){ return q<=10000?{USDJPY:0.1,EURJPY:6.0,AUDJPY:6.0}[p]:{USDJPY:4.0,EURJPY:10.0,AUDJPY:10.0}[p];},
+cond:function(p,q){return q<=10000?'1万通貨以下区分':'1万通貨超区分';}, aff:'pending'},
+{id:'minlight',name:'みんなのFX LIGHT（別銘柄）',short:'みんなLIGHT', light:true,
+core:function(p){ return p==='USDJPY'?0.15:null;},
+early:function(p){ return p==='USDJPY'?3.88:null;},
+cond:function(){return '別銘柄・最大20Lot/回';}, aff:'pending'},
+{id:'sbi',name:'SBI FXトレード（基準値）',short:'SBI FX',
+core:function(p){ return {USDJPY:0.18,EURJPY:0.38,AUDJPY:0.48}[p];},
+early:function(p){ return p==='AUDJPY'?12.8:null;},
+cond:function(){return '基準値・提示率約94-95%';}, aff:'pending'},
+{id:'gmo',name:'GMOクリック証券 FXネオ',short:'GMOクリック',
+core:function(p){ return {USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];},
+early:function(p){ return {USDJPY:3.8,EURJPY:9.8,AUDJPY:8.8}[p];},
+cond:function(){return '翌3:00までコア';}, aff:'pending'},
+{id:'dmm',name:'DMM FX',short:'DMM FX',
+core:function(p){ return {USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];},
+early:function(p){ return {USDJPY:3.9,EURJPY:9.9,AUDJPY:8.9}[p];},
+cond:function(){return '翌5:00までコア／早朝は上限で試算';}, aff:'dmm'},
+{id:'gaitame',name:'外為どっとコム',short:'外為どっとコム',
+core:function(p){ return {USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];},
+early:function(p){ return {USDJPY:8.0,EURJPY:10.0,AUDJPY:10.0}[p];},
+cond:function(p){return p==='USDJPY'?'翌3:00までコア':'〜12/25キャンペーン値／早朝は上限で試算';}, aff:'pending'},
+{id:'hirose',name:'ヒロセ通商 LION FX',short:'ヒロセ LION FX',
+core:function(p){ return {USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];},
+early:function(p){ return {USDJPY:3.9,EURJPY:9.9,AUDJPY:9.9}[p];},
+cond:function(){return '翌3:00までコア';}, aff:'pending'},
+{id:'minfx',name:'みんなのFX（通常）',short:'みんなのFX',
+core:function(p){ return {USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];},
+early:function(p){ return {USDJPY:3.9,EURJPY:9.9,AUDJPY:5.9}[p];},
+cond:function(){return '翌5:00までコア';}, aff:'pending'},
+{id:'matsui',name:'松井証券 MATSUI FX',short:'松井証券', matsui:true,
+core:function(p,q){
+var cap={USDJPY:1000,EURJPY:10000,AUDJPY:10000}[p];
+var red={USDJPY:0.1,EURJPY:0.2,AUDJPY:0.3}[p];
+var nor={USDJPY:0.2,EURJPY:0.4,AUDJPY:0.5}[p];
+return q<=cap?red:nor;},
+early:function(p){ return {USDJPY:6.0,EURJPY:15.0,AUDJPY:15.0}[p];},
+cond:function(p,q){ var cap={USDJPY:1000,EURJPY:10000,AUDJPY:10000}[p]; return q<=cap?'縮小スプレッド適用（成行のみ）':'通常スプレッド（縮小の数量上限超）';}, aff:'pending'}
+];
+function yen(v){return '¥'+Math.round(v).toLocaleString('ja-JP');}
+function calc(){
+var pair=document.querySelector('input[name=pair]:checked').value;
+var qty=parseInt(document.querySelector('input[name=qty]:checked').value,10);
+var band=document.querySelector('input[name=band]:checked').value;
+var trades=parseInt(document.getElementById('inpTrades').value,10);
+if(!trades||trades<1)trades=1; if(trades>1000)trades=1000;
+var rows=BROKERS.map(function(b){
+var sp=band==='core'?b.core(pair,qty):b.early(pair,qty);
+if(sp===null||sp===undefined) return {b:b,sp:null};
+var one=sp*0.01*qty; return {b:b,sp:sp,one:one,mon:one*trades,year:one*trades*12};
+});
+var valid=rows.filter(function(r){return r.sp!==null;}).sort(function(a,b){return a.year-b.year;});
+var invalid=rows.filter(function(r){return r.sp===null;});
+var ordered=valid.concat(invalid);
+var best=valid.length?valid[0].year:0, worst=valid.length?valid[valid.length-1].year:0;
+var maxYear=worst||1;
+var html='';
+ordered.forEach(function(r,i){
+var isValid=r.sp!==null;
+var rank=isValid?(i+1):'—';
+var cls='';
+if(isValid&&valid.length>1){ if(r.year===best)cls='cheap'; else if(r.year===worst)cls='exp'; else if(r.year<=best*1.3)cls='';}
+var pct=isValid?Math.max(4,Math.round(r.year/maxYear*100)):0;
+var affHtml=r.b.aff==='dmm'
+? '<a class="aff" href="https://px.a8.net/svt/ejp?a8mat=4BIK81+FUYPWY+1WP2+6A4FM" rel="nofollow sponsored noopener" target="_blank">【PR】DMM FX 公式サイト</a>'
+: '<span class="aff-pending">提携申請予定</span>';
+var condTxt=(band==='early'&&r.b.matsui)?'早朝は通常スプレッド（上限）で試算':r.b.cond(pair,qty);
+html+='<tr class="'+cls+'"><td class="rank">'+rank+'</td><td><b>'+r.b.name+'</b><span class="cond">'+condTxt+'</span></td>'
++'<td class="n">'+(isValid?r.sp.toFixed(2)+' 銭':'—')+'</td>'
++'<td class="n">'+(isValid?yen(r.one):'—')+'</td>'
++'<td class="n">'+(isValid?yen(r.mon):'—')+'</td>'
++'<td class="n"><b>'+(isValid?yen(r.year):'公式未確認')+'</b></td>'
++'<td>'+(isValid?'<div class="bar'+(r.year===best?' cheap':'')+'"><i style="width:'+pct+'%"></i></div><span class="mono" style="font-size:11px">'+(r.year===best?'最安':'+'+yen(r.year-best))+'</span>':'<span class="note">計算対象外</span>')+'</td>'
++'<td>'+affHtml+'</td></tr>';
+});
+document.getElementById('resBody').innerHTML=html;
+document.getElementById('resTitle').textContent='結果：'+PAIRS[pair]+'・'+qty.toLocaleString('ja-JP')+'通貨・'+(band==='core'?'コアタイム':'早朝 3:00〜9:00')+'・月'+trades+'回';
+document.getElementById('resDiff').textContent=valid.length>1?('最安と最高の差：年間 '+yen(worst-best)+'（月 '+yen((worst-best)/12)+')'):'';
+var notes=[];
+if(band==='early')notes.push('🌙 早朝モード：幅表示の業者は<b>上限値</b>で試算しています。3:00〜5:00は「翌5:00組」（DMM／みんなのFX）がまだコア料金のため、実際の早朝コストは時刻によってこの表より下がります。外貨exのUSD/JPYは数量1万以下なら早朝も0.1銭表示です。');
+if(pair!=='USDJPY')notes.push('みんなのFX LIGHTは '+PAIRS[pair]+' の公式スプレッドが未確認のため、このペアでは計算対象外にしています（通常ペアで比較してください）。');
+if(qty===100000)notes.push('10万通貨では外貨exは「1万通貨超」区分（0.2／0.4／0.5銭）、松井の縮小スプレッドは全ペア数量上限超で通常値になります。数量を1万通貨に戻すと順位が入れ替わります。');
+if(qty===1000&&pair==='USDJPY')notes.push('1,000通貨・USD/JPYでは松井の縮小スプレッド（0.1銭・成行のみ）が適用範囲に入ります。指値派の人は通常0.2銭で見てください。');
+document.getElementById('resNotes').innerHTML=notes.length?notes.join('<br>'):'この条件では条件付きスプレッドの適用範囲に注意点はありません。各社の「原則固定（例外あり）」の注記は共通です。';
+}
+document.querySelectorAll('input[name=pair],input[name=qty],input[name=band]').forEach(function(el){el.addEventListener('change',calc);});
+document.querySelectorAll('input[name=preset]').forEach(function(el){el.addEventListener('change',function(){document.getElementById('inpTrades').value=el.value;calc();});});
+document.getElementById('inpTrades').addEventListener('input',calc);
+calc();
+</script>
+</body>
+</html>
