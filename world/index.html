@@ -399,7 +399,7 @@
         </ul>
         <h3 id="footSrcH">主な出典</h3>
         <ul id="footSrcList">
-          <li>半導体: TrendForce（ファウンドリ売上・能力シェア）、SIA/BCG、WSTS、UN Comtrade（HS8542、2024年）、中国海関総署、CEPII BACI</li>
+          <li>半導体: TrendForce（ファウンドリ売上・能力シェア、メモリ売上シェア）、SIA/BCG、WSTS、UN Comtrade（HS8542、2024年）、中国海関総署、CEPII BACI</li>
           <li>金: World Gold Council（World Official Gold Holdings／Gold Demand Trends）、IMF IFS、USGS Mineral Commodity Summaries 2025、米財務省、NY連銀、Bundesbank、Bank of England／LBMA、スイス税関</li>
           <li>レアアース: USGS Mineral Commodity Summaries 2025／2026、IEA Global Critical Minerals Outlook</li>
           <li>原油: EIA（International Energy Statistics／World Oil Transit Chokepoints／Weekly Petroleum Status Report）、米DOE SPR Quick Facts、経済産業省・資源エネルギー庁、IEA</li>
@@ -1541,10 +1541,12 @@ var MapHelpers = (() => {
     semi: {
       label: "半導体", colorVar: "--c-semi", color: "#38bdf8",
       title: "半導体 ― 製造は台湾・韓国・中国に集中、中国が世界最大の「買い手」",
-      desc: "ピンは主要ファブ（工場）と後工程ハブ。ファウンドリ（受託製造）能力は台湾44%・中国28%・韓国12%（TrendForce、2024年）。ファウンドリ売上シェアは調査会社で口径が異なり、Counterpoint（2026年Q3）ではTSMC 75%・Samsung Foundry 6.4%・SMIC 5%・UMC 4%・GlobalFoundries 3%と集計されている。一方で中国は集積回路（IC）を年間$3,850億輸入する世界最大の買い手で、台湾・韓国から中国への矢印がこのレイヤーの主軸になる。",
+      desc: "ピンは主要ファブ（工場）と後工程ハブ。ファウンドリ（受託製造）能力は台湾44%・中国28%・韓国12%（TrendForce、2024年）。ファウンドリ売上シェアは調査会社で口径が異なり、Counterpoint（2026年Q3）ではTSMC 75%・Samsung Foundry 6.4%・SMIC 5%・UMC 4%・GlobalFoundries 3%と集計されている。メモリ売上シェア（TrendForce、2026年Q3）はDRAMでSamsung 37.8%・SK hynix 28.7%・Micron 20.6%（上位3社で87.1%）、NANDでSamsung 27.9%・キオクシア15%・Micron 14.5%・SanDisk 11.0%（SKグループは売上$177億超）。一方で中国は集積回路（IC）を年間$3,850億輸入する世界最大の買い手で、台湾・韓国から中国への矢印がこのレイヤーの主軸になる。",
       numHead: "メモリ／企業メモ",
       kinds: { fab: "ファブ", hub: "後工程・集積地" },
       stats: [
+        { v: "37.8%", k: "DRAM売上シェア1位Samsung（2026年Q3）。売上$728億（前四半期比+19.4%）、HBM4出荷本格化で1位に復帰。2位SK hynix 28.7%（約$553.4億、+43.4%）、3位Micron 20.6%（$397.5億、+10.4%）。世界売上は$1,926億超（+24.5%）、上位3社で87.1%", s: "TrendForce、2026-12-01公表" },
+        { v: "27.9%", k: "NAND売上シェア1位Samsung（2026年Q3）。売上$280億（前四半期比+21.4%）。SKグループ（SK hynix＋Solidigm）は売上$177億超（+24.1%）、3位キオクシア15%（$150億超、+40%）、4位Micron 14.5%（$145億）、5位SanDisk 11.0%（$110億超）。上位5社合計$862.5億超（+25.2%）", s: "TrendForce、2026-12-02公表" },
         { v: "44%", k: "台湾のファウンドリ能力シェア（全ノード、12インチ換算）。2位中国28%、3位韓国12%", s: "TrendForce、2024年" },
         { v: "70.2%", k: "TSMCのファウンドリ売上シェア（売上$302.4億）。2位Samsung 7.3%と大差", s: "TrendForce、2025年2Q" },
         { v: "75%", k: "TSMCのファウンドリ売上シェア（別口径）。Samsung Foundry 6.4%、SMIC 5%、UMC 4%、GlobalFoundries 3%", s: "Counterpoint Research、2026年Q3" },
@@ -1810,7 +1812,7 @@ var MapHelpers = (() => {
           "米国債の保有額は米財務省TIC統計の性質上、「最終保有者の国籍」ではなく「保管・仲介機関の所在地」で計上される。ベルギー（Euroclear）・英国・ケイマン諸島等の大きな数字には、世界中の投資家がその金融センター経由で保有する分が含まれるため、本ページでは「お金が集まる保管ハブ」として表示している。",
           "本ページは情報提供・教育を目的とし、特定の金融商品の購入・売却を推奨するものではない。"],
         footSrcH: "主な出典",
-        footSrc: ["半導体: TrendForce（ファウンドリ売上・能力シェア）、SIA/BCG、WSTS、UN Comtrade（HS8542、2024年）、中国海関総署、CEPII BACI",
+        footSrc: ["半導体: TrendForce（ファウンドリ売上・能力シェア、メモリ売上シェア）、SIA/BCG、WSTS、UN Comtrade（HS8542、2024年）、中国海関総署、CEPII BACI",
           "金: World Gold Council（World Official Gold Holdings／Gold Demand Trends）、IMF IFS、USGS Mineral Commodity Summaries 2025、米財務省、NY連銀、Bundesbank、Bank of England／LBMA、スイス税関",
           "レアアース: USGS Mineral Commodity Summaries 2025／2026、IEA Global Critical Minerals Outlook",
           "原油: EIA（International Energy Statistics／World Oil Transit Chokepoints／Weekly Petroleum Status Report）、米DOE SPR Quick Facts、経済産業省・資源エネルギー庁、IEA",
@@ -1842,7 +1844,7 @@ var MapHelpers = (() => {
           "US Treasury holdings are recorded in the US Treasury's TIC statistics by the location of the custodian/intermediary, not by the nationality of the ultimate holder. Large figures for Belgium (Euroclear), the UK and the Cayman Islands include holdings by investors worldwide routed through those financial centres, so this page shows them as custody hubs where money pools.",
           "This page is for information and education only and does not recommend buying or selling any financial product."],
         footSrcH: "Main sources",
-        footSrc: ["Semiconductors: TrendForce (foundry revenue & capacity share), SIA/BCG, WSTS, UN Comtrade (HS8542, 2024), China Customs, CEPII BACI",
+        footSrc: ["Semiconductors: TrendForce (foundry & memory revenue, capacity share), SIA/BCG, WSTS, UN Comtrade (HS8542, 2024), China Customs, CEPII BACI",
           "Gold: World Gold Council (World Official Gold Holdings / Gold Demand Trends), IMF IFS, USGS Mineral Commodity Summaries 2025, US Treasury, Federal Reserve Bank of New York, Bundesbank, Bank of England / LBMA, Swiss Customs",
           "Rare earths: USGS Mineral Commodity Summaries 2025/2026, IEA Global Critical Minerals Outlook",
           "Oil: EIA (International Energy Statistics / World Oil Transit Chokepoints / Weekly Petroleum Status Report), US DOE SPR Quick Facts, Japan METI / Agency for Natural Resources and Energy, IEA",
@@ -1874,7 +1876,7 @@ var MapHelpers = (() => {
           "Las tenencias de bonos del Tesoro de EE. UU. se registran en las estadísticas TIC por la ubicación del custodio/intermediario, no por la nacionalidad del tenedor final. Las cifras grandes de Bélgica (Euroclear), Reino Unido e Islas Caimán incluyen tenencias de inversores de todo el mundo canalizadas por esos centros financieros, por lo que esta página los muestra como centros de custodia donde se concentra el dinero.",
           "Esta página es solo informativa y educativa; no recomienda comprar ni vender ningún producto financiero."],
         footSrcH: "Fuentes principales",
-        footSrc: ["Semiconductores: TrendForce (ingresos y cuota de capacidad foundry), SIA/BCG, WSTS, UN Comtrade (HS8542, 2024), Aduanas de China, CEPII BACI",
+        footSrc: ["Semiconductores: TrendForce (ingresos foundry y de memoria, cuota de capacidad), SIA/BCG, WSTS, UN Comtrade (HS8542, 2024), Aduanas de China, CEPII BACI",
           "Oro: World Gold Council (World Official Gold Holdings / Gold Demand Trends), IMF IFS, USGS Mineral Commodity Summaries 2025, Tesoro de EE. UU., Fed de Nueva York, Bundesbank, Banco de Inglaterra / LBMA, Aduanas de Suiza",
           "Tierras raras: USGS Mineral Commodity Summaries 2025/2026, IEA Global Critical Minerals Outlook",
           "Petróleo: EIA (International Energy Statistics / World Oil Transit Chokepoints / Weekly Petroleum Status Report), US DOE SPR Quick Facts, METI de Japón, IEA",
@@ -1906,7 +1908,7 @@ var MapHelpers = (() => {
           "美国国债持有额在美国财政部TIC统计中按「保管・中介机构所在地」计入，而非「最终持有者的国籍」。比利时（Euroclear）、英国、开曼群岛等的巨大数字包含全球投资者经由这些金融中心持有的部分，因此本页将其显示为资金汇集的保管枢纽。",
           "本页以信息提供与教育为目的，不推荐买卖任何特定金融产品。"],
         footSrcH: "主要来源",
-        footSrc: ["半导体：TrendForce（晶圆代工营收・产能份额）、SIA/BCG、WSTS、UN Comtrade（HS8542，2024年）、中国海关总署、CEPII BACI",
+        footSrc: ["半导体：TrendForce（晶圆代工・存储器营收、产能份额）、SIA/BCG、WSTS、UN Comtrade（HS8542，2024年）、中国海关总署、CEPII BACI",
           "黄金：World Gold Council（World Official Gold Holdings／Gold Demand Trends）、IMF IFS、USGS Mineral Commodity Summaries 2025、美国财政部、纽约联储、Bundesbank、Bank of England／LBMA、瑞士海关",
           "稀土：USGS Mineral Commodity Summaries 2025／2026、IEA Global Critical Minerals Outlook",
           "原油：EIA（International Energy Statistics／World Oil Transit Chokepoints／Weekly Petroleum Status Report）、美国能源部SPR Quick Facts、日本经济产业省・资源能源厅、IEA",
@@ -1975,9 +1977,11 @@ var MapHelpers = (() => {
     en: {
       semi: { label: "Semiconductors", numHead: "Memory / company note",
         title: "Semiconductors — Manufacturing concentrated in Taiwan, South Korea and China; China is the world's largest buyer",
-        desc: "Pins are major fabs (wafer plants) and back-end hubs. Foundry capacity: Taiwan 44%, China 28%, South Korea 12% (TrendForce, 2024). Foundry revenue share differs by research firm: Counterpoint (Q3 2026) puts TSMC at 75%, Samsung Foundry 6.4%, SMIC 5%, UMC 4% and GlobalFoundries 3%. Meanwhile China imports $385B of integrated circuits a year — the world's largest buyer — so the arrows from Taiwan and South Korea into China are the main axis of this layer.",
+        desc: "Pins are major fabs (wafer plants) and back-end hubs. Foundry capacity: Taiwan 44%, China 28%, South Korea 12% (TrendForce, 2024). Foundry revenue share differs by research firm: Counterpoint (Q3 2026) puts TSMC at 75%, Samsung Foundry 6.4%, SMIC 5%, UMC 4% and GlobalFoundries 3%. Memory revenue share (TrendForce, Q3 2026): in DRAM, Samsung 37.8%, SK hynix 28.7% and Micron 20.6% (top 3 = 87.1%); in NAND, Samsung 27.9%, Kioxia 15%, Micron 14.5% and SanDisk 11.0% (the SK group posted revenue above $17.7B). Meanwhile China imports $385B of integrated circuits a year — the world's largest buyer — so the arrows from Taiwan and South Korea into China are the main axis of this layer.",
         kinds: { fab: "Fab", hub: "Back-end / assembly hub" },
         stats: [
+          { v: "37.8%", k: "Samsung's DRAM revenue share, #1 in Q3 2026: $72.8B revenue (+19.4% QoQ), back at #1 as HBM4 shipments ramped. SK hynix #2 at 28.7% (~$55.34B, +43.4%), Micron #3 at 20.6% ($39.75B, +10.4%). Global DRAM revenue topped $192.6B (+24.5%); the top 3 hold 87.1%", s: "TrendForce, published 2026-12-01" },
+          { v: "27.9%", k: "Samsung's NAND revenue share, #1 in Q3 2026: $28.0B revenue (+21.4% QoQ). SK group (SK hynix + Solidigm) revenue above $17.7B (+24.1%), Kioxia #3 at 15% (above $15.0B, +40%), Micron #4 at 14.5% ($14.5B), SanDisk #5 at 11.0% (above $11.0B). Top 5 combined above $86.25B (+25.2%)", s: "TrendForce, published 2026-12-02" },
           { v: "44%", k: "Taiwan's share of foundry capacity (all nodes, 12-inch equiv.). China 2nd at 28%, South Korea 3rd at 12%", s: "TrendForce, 2024" },
           { v: "70.2%", k: "TSMC's foundry revenue share ($30.24B). Samsung is 2nd at just 7.3%", s: "TrendForce, 2Q 2025" },
           { v: "75%", k: "TSMC's foundry revenue share on a different basis: Samsung Foundry 6.4%, SMIC 5%, UMC 4%, GlobalFoundries 3%", s: "Counterpoint Research, Q3 2026" },
@@ -2028,9 +2032,11 @@ var MapHelpers = (() => {
     es: {
       semi: { label: "Semiconductores", numHead: "Memoria / nota de empresa",
         title: "Semiconductores: la fabricación se concentra en Taiwán, Corea del Sur y China; China es el mayor comprador del mundo",
-        desc: "Los pines son las principales fábricas (fabs) y centros de ensamblaje final. Capacidad foundry: Taiwán 44%, China 28%, Corea del Sur 12% (TrendForce, 2024). La cuota de ingresos foundry varía según la consultora: Counterpoint (3T 2026) sitúa a TSMC en 75%, Samsung Foundry 6,4%, SMIC 5%, UMC 4% y GlobalFoundries 3%. A la vez, China importa 385.000 millones de dólares en circuitos integrados al año —es el mayor comprador mundial—, así que las flechas de Taiwán y Corea del Sur hacia China son el eje principal de esta capa.",
+        desc: "Los pines son las principales fábricas (fabs) y centros de ensamblaje final. Capacidad foundry: Taiwán 44%, China 28%, Corea del Sur 12% (TrendForce, 2024). La cuota de ingresos foundry varía según la consultora: Counterpoint (3T 2026) sitúa a TSMC en 75%, Samsung Foundry 6,4%, SMIC 5%, UMC 4% y GlobalFoundries 3%. Cuota de ingresos de memoria (TrendForce, 3T 2026): en DRAM, Samsung 37,8%, SK hynix 28,7% y Micron 20,6% (las tres primeras suman el 87,1%); en NAND, Samsung 27,9%, Kioxia 15%, Micron 14,5% y SanDisk 11,0% (el grupo SK registró ingresos superiores a 17.700 M$). A la vez, China importa 385.000 millones de dólares en circuitos integrados al año —es el mayor comprador mundial—, así que las flechas de Taiwán y Corea del Sur hacia China son el eje principal de esta capa.",
         kinds: { fab: "Fábrica (fab)", hub: "Centro de ensamblaje final" },
         stats: [
+          { v: "37,8%", k: "Cuota de ingresos DRAM de Samsung, nº1 en el 3T 2026: 72.800 M$ (+19,4% intertrimestral), de vuelta al nº1 con el despegue de los envíos de HBM4. SK hynix nº2 con 28,7% (~55.340 M$, +43,4%) y Micron nº3 con 20,6% (39.750 M$, +10,4%). Los ingresos mundiales de DRAM superaron los 192.600 M$ (+24,5%); las tres primeras suman el 87,1%", s: "TrendForce, publicado el 2026-12-01" },
+          { v: "27,9%", k: "Cuota de ingresos NAND de Samsung, nº1 en el 3T 2026: 28.000 M$ (+21,4% intertrimestral). El grupo SK (SK hynix + Solidigm) superó los 17.700 M$ (+24,1%); Kioxia nº3 con 15% (más de 15.000 M$, +40%), Micron nº4 con 14,5% (14.500 M$) y SanDisk nº5 con 11,0% (más de 11.000 M$). Las cinco primeras sumaron más de 86.250 M$ (+25,2%)", s: "TrendForce, publicado el 2026-12-02" },
           { v: "44%", k: "Cuota de Taiwán en la capacidad foundry (todos los nodos, equiv. 12\"). China 2ª con 28%, Corea del Sur 3ª con 12%", s: "TrendForce, 2024" },
           { v: "70,2%", k: "Cuota de TSMC en ingresos foundry (30.240 M$). Samsung es 2º con solo 7,3%", s: "TrendForce, 2T 2025" },
           { v: "75%", k: "Cuota de TSMC en ingresos foundry con otra metodología: Samsung Foundry 6,4%, SMIC 5%, UMC 4%, GlobalFoundries 3%", s: "Counterpoint Research, 3T 2026" },
@@ -2081,9 +2087,11 @@ var MapHelpers = (() => {
     zh: {
       semi: { label: "半导体", numHead: "存储器／企业备注",
         title: "半导体——制造集中于台湾、韩国与中国，中国是全球最大的买家",
-        desc: "图钉为主要晶圆厂（Fab）与封测枢纽。晶圆代工产能：台湾44%、中国28%、韩国12%（TrendForce，2024年）。代工营收份额因统计机构口径不同而异：Counterpoint（2026年3季度）为台积电75%、三星代工6.4%、中芯国际5%、联电4%、格芯3%。另一方面，中国每年进口集成电路（IC）达3850亿美元，是全球最大的买家，因此从台湾、韩国流向中国的箭头是本图层的主轴。",
+        desc: "图钉为主要晶圆厂（Fab）与封测枢纽。晶圆代工产能：台湾44%、中国28%、韩国12%（TrendForce，2024年）。代工营收份额因统计机构口径不同而异：Counterpoint（2026年3季度）为台积电75%、三星代工6.4%、中芯国际5%、联电4%、格芯3%。存储器营收份额（TrendForce，2026年第3季度）：DRAM方面三星37.8%、SK海力士28.7%、美光20.6%（前三家合计87.1%）；NAND方面三星27.9%、铠侠15%、美光14.5%、闪迪11.0%（SK集团营收超过177亿美元）。另一方面，中国每年进口集成电路（IC）达3850亿美元，是全球最大的买家，因此从台湾、韩国流向中国的箭头是本图层的主轴。",
         kinds: { fab: "晶圆厂", hub: "封测・集散地" },
         stats: [
+          { v: "37.8%", k: "DRAM营收份额第1位三星（2026年第3季度）：营收728亿美元（环比+19.4%），随HBM4出货全面展开重返第1。SK海力士第2位28.7%（约553.4亿美元，+43.4%），美光第3位20.6%（397.5亿美元，+10.4%）。全球DRAM营收超过1926亿美元（+24.5%），前三家合计87.1%", s: "TrendForce，2026-12-01发布" },
+          { v: "27.9%", k: "NAND营收份额第1位三星（2026年第3季度）：营收280亿美元（环比+21.4%）。SK集团（SK海力士＋Solidigm）营收超过177亿美元（+24.1%），铠侠第3位15%（超过150亿美元，+40%），美光第4位14.5%（145亿美元），闪迪第5位11.0%（超过110亿美元）。前五家合计超过862.5亿美元（+25.2%）", s: "TrendForce，2026-12-02发布" },
           { v: "44%", k: "台湾的晶圆代工产能份额（全制程，12英寸换算）。第2位中国28%，第3位韩国12%", s: "TrendForce，2024年" },
           { v: "70.2%", k: "台积电的晶圆代工营收份额（302.4亿美元）。第2位三星仅7.3%", s: "TrendForce，2025年2季度" },
           { v: "75%", k: "台积电的晶圆代工营收份额（另一统计口径）。三星代工6.4%、中芯国际5%、联电4%、格芯3%", s: "Counterpoint Research，2026年3季度" },
