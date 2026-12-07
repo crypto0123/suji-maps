@@ -230,7 +230,18 @@ details.faq .a{padding:0 14px 12px;font-size:12.5px;color:var(--ink2)}
 footer{border-top:3px double var(--line2);margin-top:8px;padding:16px 0 34px;font-size:12px;color:var(--ink2)}
 footer h3{font-size:13px}
 .foot-grid{display:grid;gap:14px}
-@media(min-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.foot-grid{grid-template-columns:1fr 1fr 1fr}}
+footer .foot-links{margin:6px 0 0;padding-left:18px}
+footer .foot-links li{margin:4px 0}
+
+/* cross-link block (before footer) */
+.xlink{border:2px solid var(--navy);background:var(--surface);padding:16px 18px;margin:4px 0 26px}
+.xlink .x-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.xlink h2{margin:5px 0 6px;font-size:19px;font-weight:900;line-height:1.35}
+.xlink p{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.xlink a.x-btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-radius:4px}
+@media (prefers-color-scheme: dark){.xlink a.x-btn{color:#0b1524}}
+.xlink a.x-btn:hover{background:var(--accent)}
 .kbd{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--line2);border-bottom-width:2px;padding:0 5px;border-radius:3px}
 </style>
 </head>
@@ -840,6 +851,16 @@ footer h3{font-size:13px}
 
 </main>
 
+<!-- ============ 関連サイト導線 ============ -->
+<div class="wrap">
+<div class="xlink">
+<div class="x-kicker">RELATED / 次に読む</div>
+<h2>転職後にフリーランス・副業も考える人へ</h2>
+<p>転職後の働き方の選択肢として、フリーランスや副業を検討する人向けに、クラウドソーシング等の<b>副業プラットフォームの手数料と手取りを数字で比較</b>したサイトを用意しています。同じ仕事でも、プラットフォームごとに手数料率と実際の手取りは変わります。</p>
+<a class="x-btn" href="https://muse.ai/s/aifu-ye-shou-shu-liao-bi-jiao-saito-xsxm6xaxhkqxspxyc/WYiyeoCJucNqAEE3lBgmCJAcDApNyBpa7Vr-DRkxlx4">副業プラットフォーム手数料比較を見る →</a>
+</div>
+</div>
+
 <footer>
 <div class="wrap">
 <div class="foot-grid">
@@ -855,6 +876,17 @@ footer h3{font-size:13px}
 <li>実績数字は公式の注記（対象期間・母数）と切り離して引用していません。</li>
 <li>アフィリエイト提携リンクを設置する箇所には「PR」枠を表示します（現在は設置予定枠）。報酬額は掲載しません。</li>
 <li>登録しても経歴・希望条件により求人紹介を受けられない場合があることを明記しています（07節）。</li>
+</ul>
+</div>
+<div>
+<h3>数字メモの他のサイト（※PRを含みます）</h3>
+<ul class="foot-links">
+<li><a href="https://muse.ai/s/shu-zi-uotuti-gxg6xaxax0acqxsu/xY5HxcQwLNvuhmVQMN-XcFCTgNY2LV_zULyHSEMDZo0">高配当株・FXキャンペーン・経済指標の数字ウォッチ</a></li>
+<li><a href="https://muse.ai/s/fxshi-zhi-kosutoji-suan-ji-xea6xaxanxd3uxw2/WujEq3PD5cR8ltN6qyf-GNhJ9hAnPwzY87RyTfrEU8I">FX実質コスト計算機（スプレッドの実質負担を計算）</a></li>
+<li><a href="https://muse.ai/s/aifu-ye-shou-shu-liao-bi-jiao-saito-xsxm6xaxhkqxspxyc/WYiyeoCJucNqAEE3lBgmCJAcDApNyBpa7Vr-DRkxlx4">副業プラットフォーム手数料比較</a></li>
+<li><a href="https://muse.ai/s/dian-hua-zhan-iliao-jin-uotuti-xcxc6xaxixgibfxze/0M5RgAPz-owZfZOqVYhfgUo_X77PCFztfYD0n9i5_tc">電話占い料金ウォッチ（30分総額で比較）</a></li>
+<li><a href="https://muse.ai/s/minigemugong-yuan-xtxu6xaxpx0sxg73j/neT2mqmvitEICFkXEt7RGfBI50IeFaG5Vc4ioEtpZZA">ミニゲーム公園（無料49種、登録不要）</a></li>
+<li><a href="https://note.com/sharp_aaa1234/membership/info">note「朝の数字メモ」AI株・高配当・ETF（平日朝連載、月額299円・初月無料）</a></li>
 </ul>
 </div>
 </div>
