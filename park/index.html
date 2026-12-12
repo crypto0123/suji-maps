@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="登録不要・完全無料のミニゲーム集。落ちものブロック、エンドレスランナー、ブロック崩し、2048、リバーシ、数独、Match-3、放置クリッカー、フルーツマージ、チェス、ソリティア、素材合成、ワードサーチなど49種類のゲームがその場で遊べます。対戦モード（CPU戦・強さ選択つき）と国別の自己ベストランキング機能つき。" />
+    <meta name="description" content="登録不要のミニゲーム集。無料49種類＋プレミアム限定5種類のゲームがその場で遊べます。落ちものブロック、エンドレスランナー、ブロック崩し、2048、リバーシ、数独、Match-3、放置クリッカー、フルーツマージ、チェス、ソリティア、素材合成、ワードサーチなど。対戦モード（CPU戦・強さ選択つき）と国別の自己ベストランキング機能つき。" />
     <link rel="icon" href="data:," />
     <title>ミニゲーム公園｜無料で遊べるミニゲーム集</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -293,6 +293,133 @@
       .note-card span { display: block; font-size: .85rem; color: var(--muted); margin-top: 4px; }
       .note-card:hover { border-color: var(--green); }
       .note-card:hover strong { text-decoration: underline; }
+
+      /* ---------- プレミアムパス ---------- */
+      .premium-row { margin-top: 12px; }
+      .premium-btn {
+        font: inherit; font-weight: 800; cursor: pointer; font-size: .98rem;
+        color: #5c3a00; background: linear-gradient(180deg, #ffe066, #f5b81d);
+        border: 2px solid #d9a406; border-radius: 999px; padding: 9px 22px;
+        min-height: 46px; box-shadow: 0 4px 12px rgba(180, 130, 0, .35);
+      }
+      .premium-btn:hover { filter: brightness(1.06); }
+      .premium-tag { background: #fff3bf; color: #7a5200; border-color: #e6c34a; }
+      @media (prefers-color-scheme: dark) { .premium-tag { background: #3a2f10; color: #ffd97a; } }
+      .premium-badge {
+        background: linear-gradient(180deg, #ffe066, #f5b81d); color: #5c3a00;
+        font-weight: 800; font-size: .8rem; padding: 3px 12px; border-radius: 999px;
+        border: 2px solid #d9a406; white-space: nowrap;
+      }
+      .premium-on .pr-slot { display: none !important; }
+      .premium-panel h3 { margin: 16px 0 0; font-size: 1.02rem; font-weight: 800; }
+      .premium-status {
+        font-weight: 800; padding: 10px 12px; border-radius: 10px; margin-top: 12px;
+        background: var(--surface-2); border: 2px solid var(--line);
+      }
+      .premium-status.on { border-color: #e6c34a; background: #fff7e0; color: #6b4e00; }
+      @media (prefers-color-scheme: dark) { .premium-status.on { background: #3a2f10; color: #ffd97a; } }
+      .premium-benefits { margin: 12px 0 4px; padding-left: 1.3em; }
+      .premium-benefits li { margin: 3px 0; font-weight: 700; }
+      .premium-code-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .premium-code-input {
+        flex: 1; min-width: 180px; padding: 10px 12px; font: inherit; font-size: 1rem;
+        text-transform: uppercase; letter-spacing: .06em;
+        border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+      }
+      .premium-code-input:focus { outline: 3px solid var(--sky); outline-offset: 1px; border-color: var(--sky); }
+      .premium-msg { min-height: 1.5em; font-weight: 700; margin: 8px 0 0; }
+      .premium-msg.ok { color: var(--green-dark); }
+      .premium-msg.ng { color: #d64545; }
+      .theme-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+      .theme-btn[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: #4a2f00; }
+      .theme-btn:disabled { opacity: .5; cursor: not-allowed; }
+      .premium-theme-locked { font-size: .85rem; color: var(--muted); margin: 8px 0 0; }
+      .premium-buy { margin-top: 16px; border-top: 2px dashed var(--line); padding-top: 12px; }
+      .premium-buy p { margin: 0 0 10px; font-size: .92rem; }
+      .premium-buy-btn {
+        display: inline-block; font-weight: 800; text-decoration: none;
+        color: #5c3a00; background: linear-gradient(180deg, #ffe066, #f5b81d);
+        border: 2px solid #d9a406; border-radius: 12px; padding: 10px 20px; min-height: 46px;
+      }
+      /* ---------- テーマ（プレミアム） ---------- */
+      body[data-theme="sunset"] {
+        --bg: #fdeee2; --bg-soft: #fbd9bd; --surface: #fff9f2; --surface-2: #fdeee0;
+        --ink: #40260f; --muted: #8a6248; --line: #efc39c; --green: #e05d0c; --green-dark: #b34a05;
+        --sky: #e8590c; --sun: #f76707; --pink: #e64980; --panel: #fff9f2; --stage-bg: #fdf3e7;
+        --shadow: 0 6px 20px rgba(160, 80, 20, .16);
+      }
+      body[data-theme="ocean"] {
+        --bg: #e3f0f8; --bg-soft: #c8e4f3; --surface: #f7fcff; --surface-2: #eaf5fb;
+        --ink: #10293d; --muted: #4d6b80; --line: #a9cfe4; --green: #0b7fab; --green-dark: #075e80;
+        --sky: #0b7fab; --sun: #f5a623; --pink: #4dabf7; --panel: #f7fcff; --stage-bg: #eef7fc;
+        --shadow: 0 6px 20px rgba(10, 70, 110, .16);
+      }
+      body[data-theme="sakura"] {
+        --bg: #fdeef4; --bg-soft: #fbd9e6; --surface: #fffafc; --surface-2: #fdeef4;
+        --ink: #3d1f2c; --muted: #8a5a6e; --line: #f0b9cf; --green: #d6336c; --green-dark: #a61e4d;
+        --sky: #e8598a; --sun: #f59f00; --pink: #e8598a; --panel: #fffafc; --stage-bg: #fdf0f5;
+        --shadow: 0 6px 20px rgba(170, 40, 90, .14);
+      }
+      body[data-theme="sunset"] .hero { background: linear-gradient(180deg, #ffb37a 0%, #ffd3a8 55%, #ffe3c2 100%); }
+      body[data-theme="ocean"] .hero { background: linear-gradient(180deg, #7cc4e8 0%, #a8dcf5 55%, #cdeefb 100%); }
+      body[data-theme="sakura"] .hero { background: linear-gradient(180deg, #f7a8c4 0%, #fbc9da 55%, #fde3ee 100%); }
+      @media (prefers-color-scheme: dark) {
+        body[data-theme="sunset"] {
+          --bg: #241407; --bg-soft: #33200e; --surface: #2e1c0d; --surface-2: #3a2412;
+          --ink: #f7e8d7; --muted: #cfa887; --line: #5c3d22; --green: #ffa94d; --green-dark: #ffc078;
+          --sky: #ffa94d; --sun: #ffc44d; --pink: #f783ac; --panel: #2e1c0d; --stage-bg: #241708;
+          --shadow: 0 6px 20px rgba(0, 0, 0, .45);
+        }
+        body[data-theme="ocean"] {
+          --bg: #081a26; --bg-soft: #0d2839; --surface: #10293d; --surface-2: #16344c;
+          --ink: #e3f2fb; --muted: #9dbfd4; --line: #24506e; --green: #4dabf7; --green-dark: #74c0fc;
+          --sky: #4dabf7; --sun: #ffc44d; --pink: #74c0fc; --panel: #10293d; --stage-bg: #0b2233;
+          --shadow: 0 6px 20px rgba(0, 0, 0, .45);
+        }
+        body[data-theme="sakura"] {
+          --bg: #26121c; --bg-soft: #331826; --surface: #2e1a26; --surface-2: #3a2231;
+          --ink: #fbe9f1; --muted: #d3a3b8; --line: #57304a; --green: #f783ac; --green-dark: #faa2c1;
+          --sky: #f783ac; --sun: #ffc44d; --pink: #f783ac; --panel: #2e1a26; --stage-bg: #22101a;
+          --shadow: 0 6px 20px rgba(0, 0, 0, .45);
+        }
+        body[data-theme="sunset"] .hero { background: linear-gradient(180deg, #4a2410 0%, #5c2e12 60%, #6e3a16 100%); }
+        body[data-theme="ocean"] .hero { background: linear-gradient(180deg, #0a2e44 0%, #0d3a56 60%, #11486b 100%); }
+        body[data-theme="sakura"] .hero { background: linear-gradient(180deg, #47203a 0%, #572742 60%, #683550 100%); }
+      }
+      /* ---------- プレミアム限定ゲーム ---------- */
+      .simon-pads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 320px; margin: 0 auto; }
+      .simon-pad {
+        aspect-ratio: 1.35; border: none; border-radius: 14px; opacity: .42; cursor: pointer;
+        min-height: 64px; padding: 0; box-shadow: inset 0 -6px 0 rgba(0,0,0,.18);
+      }
+      .simon-pad.lit { opacity: 1; box-shadow: 0 0 0 4px rgba(255,255,255,.75), 0 0 24px rgba(0,0,0,.3); }
+      .balloon-field {
+        position: relative; height: 320px; background: var(--surface-2);
+        border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+      }
+      .balloon {
+        position: absolute; width: 52px; height: 62px; padding: 0; min-height: 0; cursor: pointer;
+        border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+        border: 2px solid rgba(0,0,0,.15); box-shadow: inset -6px -8px 0 rgba(0,0,0,.12), inset 5px 7px 0 rgba(255,255,255,.3);
+      }
+      .schulte-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 400px; margin: 0 auto; }
+      .schulte-cell {
+        aspect-ratio: 1; font: inherit; font-weight: 800; font-size: 1.25rem; padding: 0; min-height: 0;
+        border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+        cursor: pointer; display: grid; place-items: center;
+      }
+      .schulte-cell.done { background: var(--green); border-color: var(--green); color: #fff; opacity: .55; cursor: default; }
+      .schulte-cell.wrong { background: #ffe3e3; border-color: #e03131; }
+      @media (prefers-color-scheme: dark) { .schulte-cell.wrong { background: #4a1f1f; } }
+      .dodge-field {
+        position: relative; height: 320px; background: var(--surface-2);
+        border: 2px solid var(--line); border-radius: 12px; overflow: hidden; touch-action: none;
+      }
+      .dodge-player {
+        position: absolute; bottom: 10px; width: 38px; height: 38px; border-radius: 50%;
+        background: var(--pink); border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.3);
+      }
+      .dodge-block { position: absolute; border-radius: 7px; background: #495057; box-shadow: inset 0 -5px 0 rgba(0,0,0,.25); }
     </style>
   </head>
   <body>
@@ -307,6 +434,7 @@
           <span class="badge" id="badgeMobile">スマホ対応</span>
           <span class="badge" id="badgeKb">キーボード対応</span>
         </div>
+        <div class="premium-row"><button class="premium-btn" id="premiumBtn" type="button">👑 プレミアムパス</button></div>
       </div>
       <div class="park-scene" aria-hidden="true">
         <svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice">
@@ -431,6 +559,7 @@
         <div class="rank-head">
           <h2 id="rankTitle">🏆 国別ランキング（自己ベスト）</h2>
           <label class="country-label" for="countrySelect"><span id="countryLabel">国を選ぶ</span><select class="country-select" id="countrySelect"></select></label>
+          <span class="premium-badge" id="premiumRankBadge" hidden>👑 プレミアム</span>
           <span class="rank-summary" id="rankSummary"></span>
           <button class="hbtn rank-reset" id="rankReset" type="button">記録をリセット</button>
         </div>
@@ -541,6 +670,43 @@
           <div class="pr-slot end-pr" id="endPr" role="complementary" aria-label="広告枠"></div>
         </div>
         <p class="howto" id="howto"></p>
+      </div>
+    </div>
+
+    <div class="overlay premium-overlay" id="premiumOverlay" role="dialog" aria-modal="true" aria-labelledby="premiumTitle">
+      <div class="panel premium-panel">
+        <div class="panel-head">
+          <h2 id="premiumTitle">👑 プレミアムパス</h2>
+          <button class="hbtn primary" id="premiumCloseBtn" type="button">✕ とじる</button>
+        </div>
+        <div class="premium-status" id="premiumStatus">プレミアムはまだ解放されていません</div>
+        <ul class="premium-benefits">
+          <li id="premBenefit1">限定ゲーム5本が遊べる</li>
+          <li id="premBenefit2">見た目テーマ3種（夕焼け／深海／桜）</li>
+          <li id="premBenefit3">PR枠（広告）が非表示になる</li>
+          <li id="premBenefit4">ランキングにプレミアムバッジが付く</li>
+        </ul>
+        <div id="premiumCodeArea">
+          <div class="premium-code-row">
+            <input class="premium-code-input" id="premiumCodeInput" type="text" placeholder="解除コードを入力" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button class="hbtn primary" id="premiumUnlockBtn" type="button">解放する</button>
+          </div>
+          <p class="premium-msg" id="premiumMsg" role="status"></p>
+        </div>
+        <div class="premium-theme">
+          <h3 id="premiumThemeTitle">見た目テーマ</h3>
+          <div class="theme-row">
+            <button class="hbtn theme-btn" type="button" data-theme-choice="" aria-pressed="true">デフォルト</button>
+            <button class="hbtn theme-btn" type="button" data-theme-choice="sunset" aria-pressed="false">夕焼け</button>
+            <button class="hbtn theme-btn" type="button" data-theme-choice="ocean" aria-pressed="false">深海</button>
+            <button class="hbtn theme-btn" type="button" data-theme-choice="sakura" aria-pressed="false">桜</button>
+          </div>
+          <p class="premium-theme-locked" id="premiumThemeLocked">テーマはプレミアム解放後に選べます。</p>
+        </div>
+        <div class="premium-buy">
+          <p id="premiumBuyText">プレミアムパスは itch.io で販売中（$4.99）。購入後に表示される解除コードを上の欄に入力してください。</p>
+          <a class="premium-buy-btn" id="premiumBuyBtn" href="https://suji-memo.itch.io/mini-game-park" target="_blank" rel="noopener">itch.io で購入する →</a>
+        </div>
       </div>
     </div>
 
@@ -757,7 +923,27 @@
         { id: "arrowescape", name: "矢印脱出パズル", cat: "puzzle", color: "#e8590c", kw: "矢印 脱出 Arrow Escape アロー エスケープ パズル タップ",
           desc: "矢印をタップして盤面の外へ脱出させるパズル。進路が空いている矢印だけが抜けられます。抜く順番を見極めて全部脱出させよう。盤面は必ず解ける形で生成されます。",
           howto: "矢印をタップすると、その向きの先が空いていれば盤面の外へスライドして脱出します。ほかの矢印に進路をふさがれていると脱出できずミスになります。ミス3回で終了です。ステージをクリアするごとに盤面が広くなり、クリアした面数が記録になります。",
-          icon: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#e8590c" opacity=".16" stroke="none"/><path d="M4.5 15.5h11M12.5 11.5l4 4-4 4" stroke="#e8590c" stroke-width="2.4"/><path d="M9 11V5.2M6.2 7.6L9 4.8l2.8 2.8" stroke="#1c7ed6" stroke-width="2.2"/></svg>' }
+          icon: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#e8590c" opacity=".16" stroke="none"/><path d="M4.5 15.5h11M12.5 11.5l4 4-4 4" stroke="#e8590c" stroke-width="2.4"/><path d="M9 11V5.2M6.2 7.6L9 4.8l2.8 2.8" stroke="#1c7ed6" stroke-width="2.2"/></svg>' },
+        { id: "psimon", name: "カラーメモリー", cat: "brain", color: "#9775fa", premium: true, kw: "カラー メモリー 記憶 サイモン 順番 脳トレ プレミアム",
+          desc: "4色のパッドが光る順番を覚えて、同じ順にタップする記憶ゲーム。ラウンドごとに順番が1つずつ長くなります。",
+          howto: "光る順番をよく見て、同じ順番でパッドをタップしてください。間違えると終了。到達ラウンド×10点が記録になります。",
+          icon: '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" rx="2.5" fill="#e03131"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="2.5" fill="#2f9e44"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="2.5" fill="#f5c518"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2.5" fill="#1c7ed6"/></svg>' },
+        { id: "pballoon", name: "バルーンポップ", cat: "action", color: "#e03131", premium: true, kw: "風船 バルーン ポップ 割る タップ アクション プレミアム",
+          desc: "30秒間、下から浮かび上がる風船をタップして割りまくろう。割った数がスコアになります。",
+          howto: "風船をタップ／クリックすると割れて1点。30秒間で何個割れるか挑戦しよう。",
+          icon: '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8.5" rx="6" ry="7" fill="#e03131"/><path d="M12 15.5l-1.2 2h2.4z" fill="#b02525"/><path d="M12 17.5c-1.5 1.8 1.5 2.6 0 4.5" fill="none" stroke="#868e96" stroke-width="1.4"/></svg>' },
+        { id: "pschulte", name: "ナンバータッチ", cat: "brain", color: "#1c7ed6", premium: true, kw: "数字 ナンバー タッチ シュルテ 順番 脳トレ プレミアム",
+          desc: "5×4のマスに散らばった1〜20の数字を、1から順にタップしていく脳トレ。クリアタイムを競おう。",
+          howto: "1から20まで順番にタップしてください。間違えてもそのまま続けられます。全部タップするまでのタイムが記録になります。",
+          icon: '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5" fill="#1c7ed6"/><g fill="#fff"><rect x="5" y="5" width="6" height="6" rx="1.2" opacity=".95"/><rect x="13" y="5" width="6" height="6" rx="1.2" opacity=".6"/><rect x="5" y="13" width="6" height="6" rx="1.2" opacity=".6"/><rect x="13" y="13" width="6" height="6" rx="1.2" opacity=".95"/></g><text x="8" y="10" text-anchor="middle" font-size="4.6" font-weight="800" fill="#1c7ed6" font-family="inherit">1</text><text x="16" y="18" text-anchor="middle" font-size="4.6" font-weight="800" fill="#1c7ed6" font-family="inherit">2</text></svg>' },
+        { id: "pdodge", name: "ドッジブロック", cat: "action", color: "#e8590c", premium: true, kw: "ドッジ よける ブロック 回避 生存 アクション プレミアム",
+          desc: "上から落ちてくるブロックをよけ続けよう。画面下のキャラクターを左右に動かして、生存時間を競います。",
+          howto: "ポインタのドラッグ／←→キーでキャラクターを左右に動かします。ブロックにぶつかると終了。生存秒数が記録になります。",
+          icon: '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="7" height="7" rx="1.5" fill="#495057"/><rect x="14" y="6" width="7" height="7" rx="1.5" fill="#495057" opacity=".65"/><circle cx="12" cy="18.5" r="4" fill="#e8590c"/><path d="M6 21l-2.5 0M18 21l2.5 0" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+        { id: "ptower", name: "タワースタック", cat: "puzzle", color: "#2b8a3e", premium: true, kw: "タワー 積む スタック ブロック タイミング パズル プレミアム",
+          desc: "左右に往復するブロックをタイミングよく落として積み上げていくパズル。はみ出した部分は切り落とされます。",
+          howto: "タップ／クリック／スペースでブロックを落とします。下のブロックに乗る範囲だけが残り、少しずつ細くなります。まったく乗らなければ終了。積めた段数が記録になります。",
+          icon: '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="4" rx="1" fill="#2b8a3e"/><rect x="6" y="8" width="12" height="4" rx="1" fill="#2b8a3e" opacity=".7"/><rect x="5" y="13" width="14" height="4" rx="1" fill="#2b8a3e" opacity=".45"/><rect x="4" y="18" width="16" height="3.4" rx="1" fill="#8a5a2b"/></svg>' }
       ];
 
       /* ============ ベスト記録（この端末に保存） ============ */
@@ -803,7 +989,10 @@
         colormix: { unit: "点" },
         wordsearch: { unit: "秒", lower: true, label: "クリアタイム" },
         wordlestreak: { unit: "問", label: "連続正解" },
-        arrowescape: { unit: "面", label: "クリア" }
+        arrowescape: { unit: "面", label: "クリア" },
+        psimon: { unit: "点" }, pballoon: { unit: "点" },
+        pschulte: { unit: "秒", lower: true, label: "クリアタイム" },
+        pdodge: { unit: "秒" }, ptower: { unit: "点" }
       };
       /* 国ごとに記録を分けて保存する（この端末内のみ。全ユーザーの集計は静的サイトでは不可） */
       var COUNTRIES = [
@@ -982,7 +1171,7 @@
           cats: { all: "すべて", action: "アクション", puzzle: "パズル", brain: "脳トレ", table: "テーブル" },
           gamesSuffix: " ゲーム",
           noResult: "条件に合うゲームが見つかりませんでした。検索ワードを変えてみてください。",
-          footNote: "ミニゲーム公園 — すべてのゲームは無料で遊べます。ベスト記録はこの端末のブラウザに保存されます。",
+          footNote: "ミニゲーム公園 — 無料49ゲーム＋プレミアム限定5ゲーム。ベスト記録はこの端末のブラウザに保存されます。",
           prTag: "PR", prTitle: "広告スペース", prText: "おすすめ情報はここに掲載されます。",
           adNote: "広告です。リンク先の利用は任意で、押さなくてもゲームに戻れます。",
           adClose: "閉じる", adCloseWait: function (s) { return "閉じる（あと" + s + "秒）"; },
@@ -992,6 +1181,15 @@
           rankSummary: function (p, t) { return p + " / " + t + " ゲームに記録あり"; },
           unplayed: "未プレイ", best: "自己ベスト", bestNone: "まだ記録なし", bestNew: "新記録！", bestFirst: "記録しました！",
           cardBest: "🏆 ベスト ", play: "▶ あそぶ", free: "無料",
+          premBtn: "👑 プレミアムパス", premBtnOn: "👑 プレミアム有効", premTitle: "👑 プレミアムパス",
+          premBenefitGames: "限定ゲーム5本が遊べる", premBenefitThemes: "見た目テーマ3種（夕焼け／深海／桜）", premBenefitNoAds: "PR枠（広告）が非表示になる", premBenefitBadge: "ランキングにプレミアムバッジが付く",
+          premCodePh: "解除コードを入力", premUnlock: "解放する", premChecking: "照合中…",
+          premSuccess: "🎉 プレミアムが解放されました！", premFail: "コードが一致しませんでした。入力を確認してください。",
+          premStatusOn: "✓ プレミアム解放済み", premStatusOff: "プレミアムはまだ解放されていません",
+          premBuyText: "プレミアムパスは itch.io で販売中（$4.99）。購入後に表示される解除コードを上の欄に入力してください。",
+          premBuyBtn: "itch.io で購入する →", premBuyNoteOn: "購入済みの方へ：この端末ではプレミアムが有効になっています。",
+          premThemeTitle: "見た目テーマ", premThemeDefault: "デフォルト", premThemeSunset: "夕焼け", premThemeOcean: "深海", premThemeSakura: "桜",
+          premThemeLocked: "テーマはプレミアム解放後に選べます。", premTag: "👑 プレミアム限定", premUnlockPlay: "👑 プレミアムで解放", premBadge: "👑 プレミアム",
           restart: "↻ リスタート", close: "✕ とじる", scoreZero: "スコア: 0",
           parkNote: "※ 公園を歩くキャラクターは演出用のアニメーションです。実在のプレイヤーを表示したものではありません。",
           eventLive: "開催中", eventTitle: "🏆 国別代表戦イベント",
@@ -1044,7 +1242,7 @@
           cats: { all: "All", action: "Action", puzzle: "Puzzle", brain: "Brain", table: "Table" },
           gamesSuffix: " games",
           noResult: "No games match your search. Try different keywords.",
-          footNote: "Mini Game Park — every game is free to play. Best scores are saved in this device's browser.",
+          footNote: "Mini Game Park — 49 free games plus 5 premium exclusives. Best scores are saved in this device's browser.",
           prTag: "Ad", prTitle: "Ad space", prText: "Featured offers will appear here.",
           adNote: "This is an ad. Following the link is optional — you can return to your game without clicking.",
           adClose: "Close", adCloseWait: function (s) { return "Close (" + s + "s)"; },
@@ -1054,6 +1252,15 @@
           rankSummary: function (p, t) { return "Records in " + p + " / " + t + " games"; },
           unplayed: "Not played", best: "Your best", bestNone: "no record yet", bestNew: "New record!", bestFirst: "Recorded!",
           cardBest: "🏆 Best ", play: "▶ Play", free: "Free",
+          premBtn: "👑 Premium Pass", premBtnOn: "👑 Premium Active", premTitle: "👑 Premium Pass",
+          premBenefitGames: "Play 5 exclusive games", premBenefitThemes: "3 look themes (Sunset / Ocean / Sakura)", premBenefitNoAds: "Hide all PR (ad) slots", premBenefitBadge: "A premium badge in the rankings",
+          premCodePh: "Enter your unlock code", premUnlock: "Unlock", premChecking: "Checking…",
+          premSuccess: "🎉 Premium unlocked!", premFail: "That code didn't match. Please check and try again.",
+          premStatusOn: "✓ Premium unlocked", premStatusOff: "Premium is not unlocked yet",
+          premBuyText: "The Premium Pass is on sale at itch.io ($4.99). After buying, enter the unlock code shown there in the field above.",
+          premBuyBtn: "Buy on itch.io →", premBuyNoteOn: "Already purchased? Premium is active on this device.",
+          premThemeTitle: "Look theme", premThemeDefault: "Default", premThemeSunset: "Sunset", premThemeOcean: "Ocean", premThemeSakura: "Sakura",
+          premThemeLocked: "Themes unlock with the Premium Pass.", premTag: "👑 Premium only", premUnlockPlay: "👑 Unlock with Premium", premBadge: "👑 Premium",
           restart: "↻ Restart", close: "✕ Close", scoreZero: "Score: 0",
           parkNote: "Note: The characters strolling in the park are decorative animation — they are not real players.",
           eventLive: "LIVE", eventTitle: "🏆 National Team Event",
@@ -1106,7 +1313,7 @@
           cats: { all: "Todos", action: "Acción", puzzle: "Puzles", brain: "Cerebro", table: "Mesa" },
           gamesSuffix: " juegos",
           noResult: "Ningún juego coincide con tu búsqueda. Prueba con otras palabras.",
-          footNote: "Parque de Minijuegos — todos los juegos son gratuitos. Las mejores marcas se guardan en el navegador de este dispositivo.",
+          footNote: "Parque de Minijuegos — 49 juegos gratuitos más 5 exclusivos Premium. Las mejores marcas se guardan en el navegador de este dispositivo.",
           prTag: "Anuncio", prTitle: "Espacio publicitario", prText: "Aquí aparecerán ofertas destacadas.",
           adNote: "Esto es un anuncio. Seguir el enlace es opcional: puedes volver al juego sin hacer clic.",
           adClose: "Cerrar", adCloseWait: function (s) { return "Cerrar (" + s + " s)"; },
@@ -1116,6 +1323,15 @@
           rankSummary: function (p, t) { return "Marcas en " + p + " / " + t + " juegos"; },
           unplayed: "Sin jugar", best: "Tu marca", bestNone: "sin marca aún", bestNew: "¡Nueva marca!", bestFirst: "¡Guardado!",
           cardBest: "🏆 Marca ", play: "▶ Jugar", free: "Gratis",
+          premBtn: "👑 Pase Premium", premBtnOn: "👑 Premium activo", premTitle: "👑 Pase Premium",
+          premBenefitGames: "Juega 5 juegos exclusivos", premBenefitThemes: "3 temas visuales (Atardecer / Océano / Sakura)", premBenefitNoAds: "Oculta todos los espacios publicitarios", premBenefitBadge: "Insignia premium en la clasificación",
+          premCodePh: "Escribe tu código de desbloqueo", premUnlock: "Desbloquear", premChecking: "Comprobando…",
+          premSuccess: "🎉 ¡Premium desbloqueado!", premFail: "Ese código no coincide. Revísalo e inténtalo de nuevo.",
+          premStatusOn: "✓ Premium desbloqueado", premStatusOff: "Premium aún no está desbloqueado",
+          premBuyText: "El Pase Premium está a la venta en itch.io ($4.99). Tras comprarlo, escribe arriba el código de desbloqueo que se muestra allí.",
+          premBuyBtn: "Comprar en itch.io →", premBuyNoteOn: "¿Ya lo compraste? Premium está activo en este dispositivo.",
+          premThemeTitle: "Tema visual", premThemeDefault: "Predeterminado", premThemeSunset: "Atardecer", premThemeOcean: "Océano", premThemeSakura: "Sakura",
+          premThemeLocked: "Los temas se desbloquean con el Pase Premium.", premTag: "👑 Solo Premium", premUnlockPlay: "👑 Desbloquear con Premium", premBadge: "👑 Premium",
           restart: "↻ Reiniciar", close: "✕ Cerrar", scoreZero: "Puntos: 0",
           parkNote: "Nota: los personajes que pasean por el parque son una animación decorativa, no jugadores reales.",
           eventLive: "EN CURSO", eventTitle: "🏆 Evento de selecciones nacionales",
@@ -1168,7 +1384,7 @@
           cats: { all: "全部", action: "动作", puzzle: "益智", brain: "脑力", table: "桌面" },
           gamesSuffix: " 款游戏",
           noResult: "没有符合条件的游戏，换个关键词试试。",
-          footNote: "迷你游戏公园 — 所有游戏均可免费游玩。最佳记录保存在本设备的浏览器中。",
+          footNote: "迷你游戏公园 — 49 款免费游戏 + 5 款高级限定游戏。最佳记录保存在本设备的浏览器中。",
           prTag: "广告", prTitle: "广告位", prText: "推荐信息将展示在这里。",
           adNote: "这是广告。是否点击链接完全自愿，不点也能返回游戏。",
           adClose: "关闭", adCloseWait: function (s) { return "关闭（还剩 " + s + " 秒）"; },
@@ -1178,6 +1394,15 @@
           rankSummary: function (p, t) { return p + " / " + t + " 款游戏已有记录"; },
           unplayed: "未玩过", best: "个人最佳", bestNone: "暂无记录", bestNew: "新纪录！", bestFirst: "已记录！",
           cardBest: "🏆 最佳 ", play: "▶ 开始玩", free: "免费",
+          premBtn: "👑 高级通行证", premBtnOn: "👑 高级版已激活", premTitle: "👑 高级通行证",
+          premBenefitGames: "可玩 5 款限定游戏", premBenefitThemes: "3 种外观主题（夕阳／深海／樱花）", premBenefitNoAds: "隐藏全部 PR（广告）位", premBenefitBadge: "排行榜显示高级徽章",
+          premCodePh: "输入解锁码", premUnlock: "解锁", premChecking: "验证中…",
+          premSuccess: "🎉 高级版已解锁！", premFail: "解锁码不正确，请检查后重试。",
+          premStatusOn: "✓ 高级版已解锁", premStatusOff: "高级版尚未解锁",
+          premBuyText: "高级通行证在 itch.io 有售（$4.99）。购买后，把页面上显示的解锁码填入上方输入框。",
+          premBuyBtn: "去 itch.io 购买 →", premBuyNoteOn: "已购买的用户：本设备上的高级版已激活。",
+          premThemeTitle: "外观主题", premThemeDefault: "默认", premThemeSunset: "夕阳", premThemeOcean: "深海", premThemeSakura: "樱花",
+          premThemeLocked: "解锁高级版后可以选择主题。", premTag: "👑 高级限定", premUnlockPlay: "👑 用高级版解锁", premBadge: "👑 高级",
           restart: "↻ 重新开始", close: "✕ 关闭", scoreZero: "分数： 0",
           parkNote: "注：公园里散步的角色是装饰动画，并非真实玩家。",
           eventLive: "进行中", eventTitle: "🏆 国家代表队活动",
@@ -1292,6 +1517,7 @@
         $("#link7Title").textContent = t.link7Title;
         $("#link7Meta").textContent = t.link7Meta;
         renderAds();
+        if (typeof updatePremiumTexts === "function") updatePremiumTexts();
         $("#rankTitle").textContent = t.rankTitle;
         $("#countryLabel").textContent = t.countryLabel;
         var csel = $("#countrySelect");
@@ -1376,7 +1602,12 @@
         screw: ["Screw Puzzle", "Unscrew the plates and let them drop. Plan ahead so the tray doesn't fill up. 3 stages.", "Tap a screw to move it to the tray. When all of a plate's screws are out, the plate falls and its screws are put away. Tap a tray screw to put it back. Stages cleared is your record."],
         bussort: ["Bus Passenger Sort", "Board passengers onto the bus that matches their color. Only the front person in each line can move.", "Only the front passenger of each line can be tapped. Tap one matching the bus color to board. A full bus departs and the next arrives. Board everyone to clear; passengers boarded is your record."],
         untangle: ["Untangle", "Drag the knots of a tangled string until no lines cross.", "Drag the round knots to move them. Clear when the crossing count reaches 0. Your move count is your record."],
-        survivors: ["Survivors Arena", "An auto-shooter survival: your weapon fires at the nearest enemy. Collect gems to level up and fire faster.", "Move with arrow keys / WASD / dragging. Your weapon shoots the nearest enemy automatically. Collect gems from fallen enemies to level up. Kills are your record."]
+        survivors: ["Survivors Arena", "An auto-shooter survival: your weapon fires at the nearest enemy. Collect gems to level up and fire faster.", "Move with arrow keys / WASD / dragging. Your weapon shoots the nearest enemy automatically. Collect gems from fallen enemies to level up. Kills are your record."],
+        psimon: ["Color Memory", "Memorize the order the four color pads light up and tap them back in the same order. Each round adds one more step.", "Watch the sequence, then tap the pads in the same order. One mistake ends the game. Your score is the round you reached × 10."],
+        pballoon: ["Balloon Pop", "Pop the balloons floating up from below for 30 seconds. Your score is how many you pop.", "Tap or click a balloon to pop it for 1 point. Pop as many as you can in 30 seconds."],
+        pschulte: ["Number Touch", "Numbers 1–20 are scattered on a 5×4 grid. Tap them in order from 1 and race the clock.", "Tap the numbers from 1 to 20 in order. Wrong taps are OK — keep going. Your clear time is your record."],
+        pdodge: ["Dodge Block", "Move the character left and right to dodge the falling blocks. Survive as long as you can.", "Drag the pointer or use the arrow keys to move. Hit a block and it's over. Your survival time in seconds is your record."],
+        ptower: ["Tower Stack", "Drop the sliding block at the right moment to stack a tower. Whatever hangs over the edge gets cut off.", "Tap / click / Space to drop the block. Only the part landing on the block below stays, so the tower gets narrower. Miss completely and it's over. Floors stacked is your record."]
       };
       GI18N.es = {
         blocks: ["Bloques", "Apila los bloques que caen y limpia líneas. El clásico puzle que acelera al subir de nivel.", "←→: mover / ↑: girar / ↓: bajar / Espacio: caída instantánea. También con los botones en pantalla."],
@@ -1427,7 +1658,12 @@
         screw: ["Puzle de Tornillos", "Quita los tornillos y deja caer las placas. Piensa el orden para que la bandeja no se llene. 3 niveles.", "Toca un tornillo para llevarlo a la bandeja. Cuando una placa se queda sin tornillos, cae y sus tornillos se guardan. Toca un tornillo de la bandeja para devolverlo. Tu marca es los niveles superados."],
         bussort: ["Ordena el Autobús", "Sube a los pasajeros al autobús de su color. Solo puede moverse la primera persona de cada fila.", "Solo puedes tocar al primer pasajero de cada fila. Toca uno del color del autobús para que suba. Cuando el autobús se llena, llega el siguiente. Sube a todos para ganar; tu marca es los pasajeros subidos."],
         untangle: ["Desenreda el Hilo", "Arrastra los nudos de un hilo enredado hasta que ninguna línea se cruce.", "Arrastra los nudos redondos para moverlos. Ganas cuando los cruces llegan a 0. Tu marca es el número de movimientos."],
-        survivors: ["Arena Supervivientes", "Supervivencia con disparo automático: tu arma apunta al enemigo más cercano. Recoge gemas para subir de nivel.", "Muévete con flechas / WASD / arrastrando. Tu arma dispara sola al enemigo más cercano. Recoge las gemas de los enemigos para subir de nivel. Tu marca es los enemigos derrotados."]
+        survivors: ["Arena Supervivientes", "Supervivencia con disparo automático: tu arma apunta al enemigo más cercano. Recoge gemas para subir de nivel.", "Muévete con flechas / WASD / arrastrando. Tu arma dispara sola al enemigo más cercano. Recoge las gemas de los enemigos para subir de nivel. Tu marca es los enemigos derrotados."],
+        psimon: ["Memoria de Colores", "Memoriza el orden en que se encienden los cuatro paneles de colores y repítelo en el mismo orden. Cada ronda añade un paso más.", "Mira la secuencia y toca los paneles en el mismo orden. Un error termina la partida. Tu marca es la ronda alcanzada × 10."],
+        pballoon: ["Explota Globos", "Explota los globos que suben desde abajo durante 30 segundos. Tu marca es cuántos explotas.", "Toca o haz clic en un globo para explotarlo y ganar 1 punto. Explota todos los que puedas en 30 segundos."],
+        pschulte: ["Toca el Número", "Los números del 1 al 20 están repartidos en una cuadrícula de 5×4. Tócalos en orden desde el 1 contra el reloj.", "Toca los números del 1 al 20 en orden. Si fallas no pasa nada: sigue. Tu tiempo es tu marca."],
+        pdodge: ["Esquiva Bloques", "Mueve al personaje a izquierda y derecha para esquivar los bloques que caen. Sobrevive todo lo que puedas.", "Arrastra el puntero o usa las flechas para moverte. Si un bloque te golpea, se acabó. Tu tiempo de supervivencia en segundos es tu marca."],
+        ptower: ["Torre de Bloques", "Suelta el bloque que se desplaza en el momento justo para apilar una torre. Lo que sobresalga se cortará.", "Toca / clic / Espacio para soltar el bloque. Solo queda la parte que cae sobre el bloque inferior, así que la torre se estrecha. Si fallas del todo, se acabó. Tu marca es los pisos apilados."]
       };
       GI18N.zh = {
         blocks: ["方块下落", "堆叠下落的方块并消除整行。等级越高速度越快的经典益智游戏。", "←→：移动 / ↑：旋转 / ↓：加速下落 / 空格：直接落下。也可以用屏幕按钮。"],
@@ -1478,8 +1714,220 @@
         screw: ["拆螺丝拼图", "拆下螺丝让板子掉落。注意顺序，别让托盘装满。共 3 关。", "点击螺丝将其移到托盘。板子的螺丝全部拆完后板子会掉落，其螺丝也会被收走、腾空托盘。点击托盘中的螺丝可放回原位。通关关数即为记录。"],
         bussort: ["巴士乘客排序", "让乘客登上与自己颜色相同的巴士。每列只有最前面的人能动。", "只能点击每列最前面的乘客。点击与巴士同色的乘客即可上车。巴士满员后下一辆到达。全部上车即通关，上车人数即为记录。"],
         untangle: ["解绳拼图", "拖动缠绕绳子的结，直到所有线条不再交叉。", "拖动圆形结来移动。当交叉数为 0 时通关。移动次数即为记录。"],
-        survivors: ["幸存者竞技场", "自动射击生存游戏：武器会自动瞄准最近的敌人。收集宝石升级，提高射速。", "用方向键／WASD／拖动移动。武器自动射击最近的敌人。收集敌人掉落的宝石升级。击破数即为记录。"]
+        survivors: ["幸存者竞技场", "自动射击生存游戏：武器会自动瞄准最近的敌人。收集宝石升级，提高射速。", "用方向键／WASD／拖动移动。武器自动射击最近的敌人。收集敌人掉落的宝石升级。击破数即为记录。"],
+        psimon: ["颜色记忆", "记住四个彩色面板亮起的顺序，再按相同顺序点击。每回合顺序会多一个。", "看清亮起的顺序后，按相同顺序点击面板。点错即结束。成绩为到达回合 × 10 分。"],
+        pballoon: ["气球爆破", "在 30 秒内点击从下方飘上来的气球把它们戳破。戳破的数量就是成绩。", "点击气球即可戳破得 1 分。在 30 秒内尽量多戳。"],
+        pschulte: ["数字点触", "1〜20 的数字随机散布在 5×4 的格子里，从 1 开始依次点击，与时间赛跑。", "从 1 到 20 依次点击。点错了也没关系，继续即可。全部点完的时间即为记录。"],
+        pdodge: ["躲避方块", "左右移动角色，躲开从上方落下的方块。坚持得越久越好。", "拖动指针或用方向键移动。撞到方块游戏结束。生存秒数即为记录。"],
+        ptower: ["叠塔", "看准时机放下左右移动的方块，叠起高塔。超出下面的部分会被切掉。", "点击／点触／空格放下方块。只有落在下方块上的部分会保留，塔会越来越窄。完全没落上就结束。叠起的层数即为记录。"]
       };
+
+      /* ============ プレミアムパス ============ */
+      var PREMIUM_HASH = "d9e7c65a0ba70cf40e48fa9c75d5702e2c4ff006aef66e31be7c543750d2e4b6";
+      var PREMIUM_KEY = "minigamepark_premium_v1";
+      var THEME_KEY = "minigamepark_theme_v1";
+      var THEMES = ["sunset", "ocean", "sakura"];
+      /* 純JavaScriptのSHA-256（crypto.subtle が使えない環境向けフォールバック） */
+      function sha256Sync(ascii) {
+        function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+        var maxWord = Math.pow(2, 32), i, j, result = "";
+        var words = [], asciiBitLength = ascii.length * 8;
+        var hash = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [];
+        var primeCounter = k.length, isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += "\x80";
+        while (ascii.length % 64 - 56) ascii += "\x00";
+        for (i = 0; i < ascii.length; i++) {
+          j = ascii.charCodeAt(i);
+          if (j >> 8) return "";
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = ((asciiBitLength / maxWord) | 0);
+        words[words.length] = asciiBitLength;
+        for (j = 0; j < words.length;) {
+          var w = words.slice(j, j += 16), oldHash = hash;
+          hash = hash.slice(0, 8);
+          for (i = 0; i < 64; i++) {
+            var w15 = w[i - 15], w2 = w[i - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 = hash[7]
+              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                  w[i - 16]
+                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                  + w[i - 7]
+                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+                ) | 0);
+            var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            var b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? "0" : "") + b.toString(16);
+          }
+        }
+        return result;
+      }
+      function sha256Hex(str) {
+        try {
+          if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder) {
+            return window.crypto.subtle.digest("SHA-256", new window.TextEncoder().encode(str)).then(function (buf) {
+              var out = "", bytes = new Uint8Array(buf);
+              for (var i = 0; i < bytes.length; i++) out += ("0" + bytes[i].toString(16)).slice(-2);
+              return out;
+            }, function () { return sha256Sync(unescape(encodeURIComponent(str))); });
+          }
+        } catch (e) { /* フォールバックへ */ }
+        return Promise.resolve(sha256Sync(unescape(encodeURIComponent(str))));
+      }
+      var PREMIUM = false;
+      var THEME = "";
+      try {
+        PREMIUM = window.localStorage.getItem(PREMIUM_KEY) === "1";
+        var savedTheme = window.localStorage.getItem(THEME_KEY);
+        if (savedTheme && THEMES.indexOf(savedTheme) !== -1) THEME = savedTheme;
+      } catch (e) { PREMIUM = false; }
+      function effectiveTheme() { return PREMIUM ? THEME : ""; }
+      function applyPremiumState() {
+        document.body.classList.toggle("premium-on", PREMIUM);
+        var th = effectiveTheme();
+        if (th) document.body.setAttribute("data-theme", th);
+        else document.body.removeAttribute("data-theme");
+        var btn = $("#premiumBtn");
+        if (btn && typeof T !== "undefined") btn.textContent = T[LANG][PREMIUM ? "premBtnOn" : "premBtn"];
+        var badge = $("#premiumRankBadge");
+        if (badge) {
+          badge.hidden = !PREMIUM;
+          if (typeof T !== "undefined") badge.textContent = T[LANG].premBadge;
+        }
+      }
+      function setTheme(name) {
+        if (THEMES.indexOf(name) === -1) name = "";
+        THEME = name;
+        try {
+          if (name) window.localStorage.setItem(THEME_KEY, name);
+          else window.localStorage.removeItem(THEME_KEY);
+        } catch (e) {}
+        applyPremiumState();
+        renderPremiumPanel();
+      }
+      function renderPremiumPanel() {
+        if (typeof T === "undefined") return;
+        var t = T[LANG];
+        var status = $("#premiumStatus");
+        if (!status) return;
+        status.textContent = PREMIUM ? t.premStatusOn : t.premStatusOff;
+        status.className = "premium-status" + (PREMIUM ? " on" : "");
+        var codeArea = $("#premiumCodeArea");
+        if (codeArea) codeArea.style.display = PREMIUM ? "none" : "";
+        var buyText = $("#premiumBuyText");
+        if (buyText) buyText.textContent = PREMIUM ? t.premBuyNoteOn : t.premBuyText;
+        var buyBtn = $("#premiumBuyBtn");
+        if (buyBtn) buyBtn.textContent = t.premBuyBtn;
+        var lockNote = $("#premiumThemeLocked");
+        if (lockNote) {
+          lockNote.textContent = PREMIUM ? "" : t.premThemeLocked;
+          lockNote.style.display = PREMIUM ? "none" : "";
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".theme-btn"), function (b) {
+          var v = b.getAttribute("data-theme-choice") || "";
+          b.disabled = !PREMIUM;
+          b.setAttribute("aria-pressed", v === effectiveTheme() ? "true" : "false");
+        });
+      }
+      function updatePremiumTexts() {
+        var t = T[LANG];
+        applyPremiumState();
+        var title = $("#premiumTitle"); if (title) title.textContent = t.premTitle;
+        var b1 = $("#premBenefit1"); if (b1) b1.textContent = t.premBenefitGames;
+        var b2 = $("#premBenefit2"); if (b2) b2.textContent = t.premBenefitThemes;
+        var b3 = $("#premBenefit3"); if (b3) b3.textContent = t.premBenefitNoAds;
+        var b4 = $("#premBenefit4"); if (b4) b4.textContent = t.premBenefitBadge;
+        var input = $("#premiumCodeInput"); if (input) input.placeholder = t.premCodePh;
+        var ub = $("#premiumUnlockBtn"); if (ub) ub.textContent = t.premUnlock;
+        var tt = $("#premiumThemeTitle"); if (tt) tt.textContent = t.premThemeTitle;
+        var pc = $("#premiumCloseBtn"); if (pc) pc.textContent = t.close;
+        Array.prototype.forEach.call(document.querySelectorAll(".theme-btn"), function (b) {
+          var v = b.getAttribute("data-theme-choice") || "";
+          b.textContent = v === "sunset" ? t.premThemeSunset : v === "ocean" ? t.premThemeOcean : v === "sakura" ? t.premThemeSakura : t.premThemeDefault;
+        });
+        renderPremiumPanel();
+      }
+      function openPremiumPanel() {
+        var ov = $("#premiumOverlay");
+        if (!ov) return;
+        renderPremiumPanel();
+        var msg = $("#premiumMsg");
+        if (msg) { msg.textContent = ""; msg.className = "premium-msg"; }
+        ov.classList.add("open");
+        document.body.classList.add("locked");
+      }
+      function closePremiumPanel() {
+        var ov = $("#premiumOverlay");
+        if (ov) ov.classList.remove("open");
+        var gov = $("#overlay");
+        if (!gov || !gov.classList.contains("open")) document.body.classList.remove("locked");
+      }
+      (function initPremium() {
+        applyPremiumState();
+        var btn = $("#premiumBtn");
+        if (btn) btn.addEventListener("click", openPremiumPanel);
+        var closeBtn = $("#premiumCloseBtn");
+        if (closeBtn) closeBtn.addEventListener("click", closePremiumPanel);
+        var ov = $("#premiumOverlay");
+        if (ov) ov.addEventListener("click", function (e) { if (e.target === ov) closePremiumPanel(); });
+        Array.prototype.forEach.call(document.querySelectorAll(".theme-btn"), function (b) {
+          b.addEventListener("click", function () {
+            if (!PREMIUM) return;
+            setTheme(b.getAttribute("data-theme-choice") || "");
+          });
+        });
+        var unlockBtn = $("#premiumUnlockBtn");
+        var input = $("#premiumCodeInput");
+        function doUnlock() {
+          if (PREMIUM) return;
+          var msg = $("#premiumMsg");
+          var code = input ? (input.value || "").trim().toUpperCase() : "";
+          if (!code) {
+            if (msg) { msg.textContent = T[LANG].premFail; msg.className = "premium-msg ng"; }
+            return;
+          }
+          if (msg) { msg.textContent = T[LANG].premChecking; msg.className = "premium-msg"; }
+          sha256Hex(code).then(function (hex) {
+            if (hex === PREMIUM_HASH) {
+              PREMIUM = true;
+              try { window.localStorage.setItem(PREMIUM_KEY, "1"); } catch (e) {}
+              applyPremiumState();
+              buildCards();
+              applyFilter();
+              renderRanking();
+              renderPremiumPanel();
+              var m2 = $("#premiumMsg");
+              if (m2) { m2.textContent = T[LANG].premSuccess; m2.className = "premium-msg ok"; }
+            } else {
+              var m3 = $("#premiumMsg");
+              if (m3) { m3.textContent = T[LANG].premFail; m3.className = "premium-msg ng"; }
+            }
+          });
+        }
+        if (unlockBtn) unlockBtn.addEventListener("click", doUnlock);
+        if (input) input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); doUnlock(); }
+        });
+      })();
 
       /* ============ カード描画 & 絞り込み ============ */
       var grid = $("#gameGrid");
@@ -1490,14 +1938,16 @@
         card.className = "card";
         card.dataset.cat = g.cat;
         card.dataset.search = (g.name + " " + g.kw + " " + catName(g.cat) + " " + gname(g)).toLowerCase();
+        var locked = !!g.premium && !PREMIUM;
         card.innerHTML =
           '<div class="icon">' + g.icon + "</div>" +
           "<h2>" + gname(g) + "</h2>" +
           "<p>" + gdesc(g) + "</p>" +
-          '<div class="meta"><span class="tag">' + catName(g.cat) + '</span><span class="tag">' + T[LANG].free + '</span></div>' +
-          '<div class="card-best" data-best="' + g.id + '"></div>' +
-          '<button class="play-btn" type="button">' + T[LANG].play + '</button>';
-        card.querySelector(".play-btn").addEventListener("click", function () { openGame(g.id); });
+          '<div class="meta"><span class="tag">' + catName(g.cat) + "</span>" +
+          (g.premium ? '<span class="tag premium-tag">' + T[LANG].premTag + "</span>" : '<span class="tag">' + T[LANG].free + "</span>") + "</div>" +
+          (locked ? "" : '<div class="card-best" data-best="' + g.id + '"></div>') +
+          '<button class="play-btn" type="button">' + (locked ? T[LANG].premUnlockPlay : T[LANG].play) + '</button>';
+        card.querySelector(".play-btn").addEventListener("click", function () { if (locked) openPremiumPanel(); else openGame(g.id); });
         grid.appendChild(card);
         if (i === 5) {
           var pr = document.createElement("div");
@@ -1632,6 +2082,7 @@
         var meta = null;
         GAMES.forEach(function (g) { if (g.id === id) meta = g; });
         if (!meta || !IMPL[id]) return;
+        if (meta.premium && !PREMIUM) { closeGame(false); openPremiumPanel(); return; }
         currentId = id;
         $("#modalTitle").textContent = gname(meta);
         $("#howto").textContent = ghowto(meta);
@@ -1660,14 +2111,18 @@
       $("#restartBtn").addEventListener("click", function () { if (currentId) openGame(currentId); });
       overlay.addEventListener("click", function (e) { if (e.target === overlay) closeGame(false); });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && overlay.classList.contains("open")) closeGame(false);
+        if (e.key === "Escape") {
+          if (overlay.classList.contains("open")) closeGame(false);
+          var pov = $("#premiumOverlay");
+          if (pov && pov.classList.contains("open")) closePremiumPanel();
+        }
       });
 
       /* ============ ゲーム終了後の「つぎに遊ぶ」+ PR ============ */
       var endPanel = $("#endPanel");
       function showEndPanel() {
         if (!endPanel || !currentId || endPanel.classList.contains("open")) return;
-        var others = GAMES.filter(function (g) { return g.id !== currentId; });
+        var others = GAMES.filter(function (g) { return g.id !== currentId && !(g.premium && !PREMIUM); });
         var box = $("#endGames");
         if (!box || others.length < 3) return;
         box.innerHTML = "";
@@ -1698,6 +2153,7 @@
       var AD_COOLDOWN = 150000, lastAdAt = 0, adIntId = null;
       function maybeAd() {
         showEndPanel();
+        if (PREMIUM) return;
         var now = Date.now();
         if (now - lastAdAt < AD_COOLDOWN) return;
         if (adOverlay.classList.contains("open")) return;
@@ -6747,6 +7203,404 @@
           stageNo = 0; mistakes = 0; cleared = 0; busy = false; over = false;
           nextStage();
         }
+        reset();
+      };
+
+      /* ============ 50. カラーメモリー（プレミアム） ============ */
+      IMPL.psimon = function (stage, ctx) {
+        var COLORS = ["#e03131", "#2f9e44", "#f5c518", "#1c7ed6"];
+        stage.innerHTML =
+          '<div class="simon-pads">' +
+          COLORS.map(function (c, i) { return '<button class="simon-pad" data-i="' + i + '" type="button" style="background:' + c + '" aria-label="パッド' + (i + 1) + '"></button>'; }).join("") +
+          "</div>" +
+          '<div class="center mt"><button class="big-btn simon-start" type="button">▶ スタート</button></div>' +
+          '<div class="slot"></div>';
+        var pads = stage.querySelectorAll(".simon-pad");
+        var startBtn = stage.querySelector(".simon-start");
+        var slot = stage.querySelector(".slot");
+        var seq = [], pos = 0, round = 0, accepting = false, playing = false;
+        function updScore() { ctx.score("ラウンド: " + round + "　スコア: " + round * 10 + " 点"); }
+        function flash(i, dur) {
+          pads[i].classList.add("lit");
+          ctx.after(dur || 360, function () { pads[i].classList.remove("lit"); });
+        }
+        function playSeq() {
+          accepting = false; pos = 0;
+          var idx = 0;
+          function next() {
+            if (!playing) return;
+            if (idx >= seq.length) { accepting = true; return; }
+            flash(seq[idx], 380);
+            idx++;
+            ctx.after(580, next);
+          }
+          ctx.after(550, next);
+        }
+        function newRound() {
+          round++;
+          seq.push(Math.floor(Math.random() * 4));
+          updScore();
+          playSeq();
+        }
+        function gameOver() {
+          playing = false; accepting = false;
+          var score = round * 10;
+          ctx.submit(score);
+          maybeAd();
+          startBtn.style.display = "";
+          startBtn.textContent = "▶ もう一度";
+          slot.innerHTML = '<div class="msg-overlay">まちがえました…到達ラウンド ' + round + "<br>スコア " + score + " 点</div>";
+        }
+        Array.prototype.forEach.call(pads, function (pad) {
+          ctx.on(pad, "pointerdown", function (e) {
+            e.preventDefault();
+            if (!accepting || !playing) return;
+            var i = parseInt(pad.dataset.i, 10);
+            flash(i, 200);
+            if (i === seq[pos]) {
+              pos++;
+              if (pos >= seq.length) {
+                accepting = false;
+                ctx.after(750, function () { if (playing) newRound(); });
+              }
+            } else {
+              gameOver();
+            }
+          });
+        });
+        ctx.on(startBtn, "click", function () {
+          seq = []; round = 0; pos = 0; playing = true; accepting = false;
+          slot.innerHTML = "";
+          startBtn.style.display = "none";
+          updScore();
+          newRound();
+        });
+        ctx.score("スコア: 0 点　（スタートで開始）");
+      };
+
+      /* ============ 51. バルーンポップ（プレミアム） ============ */
+      IMPL.pballoon = function (stage, ctx) {
+        var BCOLORS = ["#e03131", "#f08c00", "#e8598a", "#1c7ed6", "#2f9e44", "#9775fa"];
+        stage.innerHTML =
+          '<div class="balloon-field"></div>' +
+          '<div class="center mt"><button class="big-btn bl-start" type="button">▶ スタート（30秒）</button></div>' +
+          '<div class="slot"></div>';
+        var field = stage.querySelector(".balloon-field");
+        var startBtn = stage.querySelector(".bl-start");
+        var slot = stage.querySelector(".slot");
+        var balloons = [], score = 0, timeLeft = 30, playing = false, spawnId = null, countId = null, lastT = 0;
+        function updScore() { ctx.score("スコア: " + score + " 点　残り: " + Math.max(0, timeLeft) + " 秒"); }
+        function spawn() {
+          if (!playing) return;
+          var w = field.clientWidth || 340;
+          var el = document.createElement("button");
+          el.type = "button";
+          el.className = "balloon";
+          el.setAttribute("aria-label", "風船");
+          var size = 44 + Math.random() * 18;
+          el.style.width = size + "px";
+          el.style.height = (size * 1.18) + "px";
+          el.style.background = BCOLORS[Math.floor(Math.random() * BCOLORS.length)];
+          var b = { el: el, x: Math.random() * Math.max(10, w - size), y: -70, speed: 42 + Math.random() * 55 };
+          el.style.left = b.x + "px";
+          el.style.bottom = b.y + "px";
+          ctx.on(el, "pointerdown", function (e) {
+            e.preventDefault();
+            if (!playing) return;
+            var ix = balloons.indexOf(b);
+            if (ix === -1) return;
+            balloons.splice(ix, 1);
+            el.remove();
+            score++;
+            updScore();
+          });
+          field.appendChild(el);
+          balloons.push(b);
+        }
+        ctx.rafLoop(function (t) {
+          if (!playing) return;
+          if (!lastT) lastT = t;
+          var dt = Math.min(0.05, (t - lastT) / 1000);
+          lastT = t;
+          var h = field.clientHeight || 320;
+          for (var i = balloons.length - 1; i >= 0; i--) {
+            var b = balloons[i];
+            b.y += b.speed * dt;
+            if (b.y > h + 10) { b.el.remove(); balloons.splice(i, 1); continue; }
+            b.el.style.bottom = b.y + "px";
+          }
+        });
+        function start() {
+          balloons.forEach(function (b) { b.el.remove(); });
+          balloons = []; score = 0; timeLeft = 30; playing = true; lastT = 0;
+          slot.innerHTML = "";
+          startBtn.style.display = "none";
+          updScore();
+          spawn(); spawn();
+          if (spawnId) ctx.clearTimer(spawnId);
+          spawnId = ctx.every(620, spawn);
+          if (countId) ctx.clearTimer(countId);
+          countId = ctx.every(1000, function () {
+            timeLeft--;
+            updScore();
+            if (timeLeft <= 0) {
+              playing = false;
+              if (spawnId) ctx.clearTimer(spawnId);
+              ctx.clearTimer(countId);
+              ctx.submit(score);
+              maybeAd();
+              startBtn.style.display = "";
+              startBtn.textContent = "▶ もう一度（30秒）";
+              slot.innerHTML = '<div class="msg-overlay">終了！ ' + score + " 個われました</div>";
+            }
+          });
+        }
+        ctx.on(startBtn, "click", start);
+        ctx.score("スコア: 0 点　残り: 30 秒");
+      };
+
+      /* ============ 52. ナンバータッチ（プレミアム） ============ */
+      IMPL.pschulte = function (stage, ctx) {
+        stage.innerHTML =
+          '<div class="schulte-grid"></div>' +
+          '<div class="center mt"><button class="big-btn sc-start" type="button">▶ スタート</button></div>' +
+          '<div class="slot"></div>';
+        var gridEl = stage.querySelector(".schulte-grid");
+        var startBtn = stage.querySelector(".sc-start");
+        var slot = stage.querySelector(".slot");
+        var next = 1, playing = false, startAt = 0, tickId = null;
+        function elapsed() { return (Date.now() - startAt) / 1000; }
+        function updScore() {
+          ctx.score("つぎ: " + (next > 20 ? "—" : next) + "　タイム: " + (playing ? elapsed().toFixed(1) : "0.0") + " 秒");
+        }
+        function build() {
+          var nums = [];
+          for (var i = 1; i <= 20; i++) nums.push(i);
+          for (var j = nums.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var tmp = nums[j]; nums[j] = nums[k]; nums[k] = tmp;
+          }
+          gridEl.innerHTML = "";
+          nums.forEach(function (n) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "schulte-cell";
+            b.textContent = n;
+            ctx.on(b, "pointerdown", function (e) {
+              e.preventDefault();
+              if (!playing || b.classList.contains("done")) return;
+              if (n === next) {
+                b.classList.add("done");
+                next++;
+                if (next > 20) {
+                  playing = false;
+                  if (tickId) ctx.clearTimer(tickId);
+                  var sec = elapsed();
+                  ctx.score("クリア！ タイム: " + sec.toFixed(1) + " 秒");
+                  ctx.submit(Math.max(1, Math.round(sec)));
+                  maybeAd();
+                  startBtn.style.display = "";
+                  startBtn.textContent = "▶ もう一度";
+                  slot.innerHTML = '<div class="msg-overlay">クリア！ タイム ' + sec.toFixed(1) + " 秒</div>";
+                } else {
+                  updScore();
+                }
+              } else {
+                b.classList.add("wrong");
+                ctx.after(280, function () { b.classList.remove("wrong"); });
+              }
+            });
+            gridEl.appendChild(b);
+          });
+        }
+        function start() {
+          next = 1; playing = true; startAt = Date.now();
+          slot.innerHTML = "";
+          startBtn.style.display = "none";
+          build();
+          updScore();
+          if (tickId) ctx.clearTimer(tickId);
+          tickId = ctx.every(100, function () { if (playing) updScore(); });
+        }
+        ctx.on(startBtn, "click", start);
+        ctx.score("タイム: 0.0 秒　（スタートで開始）");
+      };
+
+      /* ============ 53. ドッジブロック（プレミアム） ============ */
+      IMPL.pdodge = function (stage, ctx) {
+        stage.innerHTML =
+          '<div class="dodge-field"><div class="dodge-player"></div></div>' +
+          '<div class="slot"></div>';
+        var field = stage.querySelector(".dodge-field");
+        var player = stage.querySelector(".dodge-player");
+        var slot = stage.querySelector(".slot");
+        var PW = 38, PH = 38;
+        var px = 150, targetX = null, keys = {}, blocks = [], alive = true, startAt = Date.now(), spawnId = null, lastT = 0;
+        function fieldW() { return field.clientWidth || 340; }
+        function fieldH() { return field.clientHeight || 320; }
+        function updScore() { ctx.score("生存: " + Math.floor((Date.now() - startAt) / 1000) + " 秒"); }
+        function spawn() {
+          if (!alive) return;
+          var w = 30 + Math.random() * 26, h = 24 + Math.random() * 22;
+          var el = document.createElement("div");
+          el.className = "dodge-block";
+          el.style.width = w + "px";
+          el.style.height = h + "px";
+          var b = { el: el, x: Math.random() * Math.max(10, fieldW() - w), y: -h - 4, w: w, h: h, speed: 120 + Math.random() * 110 + Math.min(120, (Date.now() - startAt) / 1000 * 2) };
+          el.style.left = b.x + "px";
+          el.style.top = b.y + "px";
+          field.appendChild(el);
+          blocks.push(b);
+        }
+        function gameOver() {
+          alive = false;
+          if (spawnId) ctx.clearTimer(spawnId);
+          var sec = Math.floor((Date.now() - startAt) / 1000);
+          ctx.score("生存: " + sec + " 秒　ゲームオーバー");
+          ctx.submit(sec);
+          maybeAd();
+          slot.innerHTML = '<div class="msg-overlay">ぶつかりました… 生存 ' + sec + ' 秒<br><button class="big-btn mt dg-again" type="button">もう一度</button></div>';
+          slot.querySelector(".dg-again").addEventListener("click", function () { reset(); });
+        }
+        function reset() {
+          blocks.forEach(function (b) { b.el.remove(); });
+          blocks = []; alive = true; startAt = Date.now(); lastT = 0; targetX = null;
+          px = Math.max(0, (fieldW() - PW) / 2);
+          player.style.left = px + "px";
+          slot.innerHTML = "";
+          updScore();
+          if (spawnId) ctx.clearTimer(spawnId);
+          spawnId = ctx.every(680, spawn);
+        }
+        ctx.rafLoop(function (t) {
+          if (!alive) return;
+          if (!lastT) lastT = t;
+          var dt = Math.min(0.05, (t - lastT) / 1000);
+          lastT = t;
+          var w = fieldW(), h = fieldH();
+          if (keys.left) px -= 300 * dt;
+          if (keys.right) px += 300 * dt;
+          if (targetX !== null) {
+            var want = targetX - PW / 2;
+            var diff = want - px;
+            var step = 620 * dt;
+            px += Math.max(-step, Math.min(step, diff));
+          }
+          px = Math.max(0, Math.min(w - PW, px));
+          player.style.left = px + "px";
+          var pTop = h - 10 - PH;
+          for (var i = blocks.length - 1; i >= 0; i--) {
+            var b = blocks[i];
+            b.y += b.speed * dt;
+            if (b.y > h + 6) { b.el.remove(); blocks.splice(i, 1); continue; }
+            b.el.style.top = b.y + "px";
+            if (b.x < px + PW - 5 && b.x + b.w > px + 5 && b.y < pTop + PH - 4 && b.y + b.h > pTop + 4) {
+              gameOver();
+              return;
+            }
+          }
+          updScore();
+        });
+        function setTarget(clientX) {
+          var r = field.getBoundingClientRect();
+          targetX = clientX - r.left;
+        }
+        ctx.on(field, "pointerdown", function (e) { setTarget(e.clientX); });
+        ctx.on(field, "pointermove", function (e) { if (e.buttons) setTarget(e.clientX); });
+        ctx.on(document, "keydown", function (e) {
+          if (e.key === "ArrowLeft") { keys.left = true; targetX = null; e.preventDefault(); }
+          else if (e.key === "ArrowRight") { keys.right = true; targetX = null; e.preventDefault(); }
+        });
+        ctx.on(document, "keyup", function (e) {
+          if (e.key === "ArrowLeft") keys.left = false;
+          else if (e.key === "ArrowRight") keys.right = false;
+        });
+        reset();
+      };
+
+      /* ============ 54. タワースタック（プレミアム） ============ */
+      IMPL.ptower = function (stage, ctx) {
+        stage.innerHTML =
+          '<div class="cv-wrap"><canvas class="game-cv" width="360" height="420" style="width:360px;background:#20242e"></canvas></div>' +
+          '<div class="center mt"><button class="big-btn tw-drop" type="button">⬇ おとす</button></div>' +
+          '<div class="slot"></div>';
+        var cv = stage.querySelector("canvas"), g = cv.getContext("2d");
+        var slot = stage.querySelector(".slot");
+        var dropBtn = stage.querySelector(".tw-drop");
+        var W = 360, H = 420, BH = 24;
+        var TCOLORS = ["#e8598a", "#f08a1d", "#f5c518", "#3fbf4f", "#3f7fe0", "#9775fa"];
+        var stack, cur, placed, over;
+        function reset() {
+          stack = [{ x: 90, w: 180 }];
+          placed = 0; over = false;
+          cur = { x: 0, w: 180, dir: 1, speed: 130 };
+          slot.innerHTML = "";
+          dropBtn.style.display = "";
+          ctx.score("段数: 0");
+        }
+        function updScore() { ctx.score("段数: " + placed); }
+        function draw() {
+          g.fillStyle = "#20242e"; g.fillRect(0, 0, W, H);
+          g.fillStyle = "rgba(255,255,255,.06)";
+          for (var gy = 0; gy < H; gy += BH) { g.beginPath(); g.moveTo(0, gy); g.lineTo(W, gy); g.strokeStyle = "rgba(255,255,255,.05)"; g.stroke(); }
+          var visible = 13;
+          var startIdx = Math.max(0, stack.length - visible);
+          for (var i = startIdx; i < stack.length; i++) {
+            var rowFromBottom = i - startIdx;
+            var y = H - (rowFromBottom + 2) * BH;
+            g.fillStyle = i === 0 ? "#8a5a2b" : TCOLORS[(i - 1) % TCOLORS.length];
+            g.fillRect(stack[i].x, y, stack[i].w, BH - 3);
+            g.fillStyle = "rgba(255,255,255,.25)";
+            g.fillRect(stack[i].x, y, stack[i].w, 5);
+          }
+          if (cur && !over) {
+            var cy = H - (stack.length - startIdx + 2) * BH;
+            g.fillStyle = TCOLORS[placed % TCOLORS.length];
+            g.fillRect(cur.x, cy, cur.w, BH - 3);
+            g.fillStyle = "rgba(255,255,255,.25)";
+            g.fillRect(cur.x, cy, cur.w, 5);
+          }
+          if (over) {
+            g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(0, 0, W, H);
+            g.fillStyle = "#fff"; g.font = "800 22px sans-serif"; g.textAlign = "center";
+            g.fillText("GAME OVER", W / 2, 120);
+            g.font = "700 15px sans-serif";
+            g.fillText(placed + " 段 積めました", W / 2, 150);
+          }
+        }
+        ctx.rafLoop(function (t) {
+          if (cur && !over) {
+            var dt = 0.016;
+            cur.x += cur.dir * cur.speed * dt;
+            if (cur.x <= 0) { cur.x = 0; cur.dir = 1; }
+            if (cur.x + cur.w >= W) { cur.x = W - cur.w; cur.dir = -1; }
+          }
+          draw();
+        });
+        function drop() {
+          if (over || !cur) return;
+          var prev = stack[stack.length - 1];
+          var l = Math.max(cur.x, prev.x), r = Math.min(cur.x + cur.w, prev.x + prev.w);
+          if (r <= l) {
+            over = true;
+            ctx.submit(placed);
+            maybeAd();
+            dropBtn.style.display = "none";
+            slot.innerHTML = '<div class="msg-overlay">タワーは ' + placed + ' 段でした<br><button class="big-btn mt tw-again" type="button">もう一度</button></div>';
+            slot.querySelector(".tw-again").addEventListener("click", reset);
+            draw();
+            return;
+          }
+          stack.push({ x: l, w: r - l });
+          placed++;
+          updScore();
+          cur = { x: cur.dir > 0 ? 0 : W - (r - l), w: r - l, dir: cur.dir, speed: Math.min(300, 130 + placed * 9) };
+        }
+        ctx.on(cv, "pointerdown", function (e) { e.preventDefault(); drop(); });
+        ctx.on(dropBtn, "click", function () { drop(); });
+        ctx.on(document, "keydown", function (e) {
+          if (e.key === " ") { drop(); e.preventDefault(); }
+        });
         reset();
       };
     </script>
