@@ -341,6 +341,7 @@
         color: #5c3a00; background: linear-gradient(180deg, #ffe066, #f5b81d);
         border: 2px solid #d9a406; border-radius: 12px; padding: 10px 20px; min-height: 46px;
       }
+      .premium-buy-btns { display: flex; gap: 10px; flex-wrap: wrap; }
       /* ---------- テーマ（プレミアム） ---------- */
       body[data-theme="sunset"] {
         --bg: #fdeee2; --bg-soft: #fbd9bd; --surface: #fff9f2; --surface-2: #fdeee0;
@@ -705,7 +706,10 @@
         </div>
         <div class="premium-buy">
           <p id="premiumBuyText">プレミアムパスは itch.io で近日販売開始（$4.99予定）。販売開始後に表示される解除コードを上の欄に入力してください。</p>
-          <a class="premium-buy-btn" id="premiumBuyBtn" href="https://suji-memo.itch.io/mini-game-park" target="_blank" rel="noopener">itch.io で近日開始 →</a>
+          <div class="premium-buy-btns">
+            <a class="premium-buy-btn" id="premiumBuyBtn" href="https://suji-memo.itch.io/mini-game-park" target="_blank" rel="noopener">itch.io で近日開始 →</a>
+            <a class="premium-buy-btn" id="premiumNoteBtn" href="https://note.com/sharp_aaa1234/n/nb5eaede36eaa" target="_blank" rel="noopener">noteでも販売中（¥500）</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1187,7 +1191,7 @@
           premSuccess: "🎉 プレミアムが解放されました！", premFail: "コードが一致しませんでした。入力を確認してください。",
           premStatusOn: "✓ プレミアム解放済み", premStatusOff: "プレミアムはまだ解放されていません",
           premBuyText: "プレミアムパスは itch.io で近日販売開始（$4.99予定）。販売開始後に表示される解除コードを上の欄に入力してください。",
-          premBuyBtn: "itch.io で近日開始 →", premBuyNoteOn: "購入済みの方へ：この端末ではプレミアムが有効になっています。",
+          premBuyBtn: "itch.io で近日開始 →", premNoteBtn: "noteでも販売中（¥500）", premBuyNoteOn: "購入済みの方へ：この端末ではプレミアムが有効になっています。",
           premThemeTitle: "見た目テーマ", premThemeDefault: "デフォルト", premThemeSunset: "夕焼け", premThemeOcean: "深海", premThemeSakura: "桜",
           premThemeLocked: "テーマはプレミアム解放後に選べます。", premTag: "👑 プレミアム限定", premUnlockPlay: "👑 プレミアムで解放", premBadge: "👑 プレミアム",
           restart: "↻ リスタート", close: "✕ とじる", scoreZero: "スコア: 0",
@@ -1258,7 +1262,7 @@
           premSuccess: "🎉 Premium unlocked!", premFail: "That code didn't match. Please check and try again.",
           premStatusOn: "✓ Premium unlocked", premStatusOff: "Premium is not unlocked yet",
           premBuyText: "The Premium Pass is coming soon to itch.io ($4.99 planned). Once sales open, enter the unlock code shown there in the field above.",
-          premBuyBtn: "Coming soon on itch.io →", premBuyNoteOn: "Already purchased? Premium is active on this device.",
+          premBuyBtn: "Coming soon on itch.io →", premNoteBtn: "Also on sale on note (¥500)", premBuyNoteOn: "Already purchased? Premium is active on this device.",
           premThemeTitle: "Look theme", premThemeDefault: "Default", premThemeSunset: "Sunset", premThemeOcean: "Ocean", premThemeSakura: "Sakura",
           premThemeLocked: "Themes unlock with the Premium Pass.", premTag: "👑 Premium only", premUnlockPlay: "👑 Unlock with Premium", premBadge: "👑 Premium",
           restart: "↻ Restart", close: "✕ Close", scoreZero: "Score: 0",
@@ -1329,7 +1333,7 @@
           premSuccess: "🎉 ¡Premium desbloqueado!", premFail: "Ese código no coincide. Revísalo e inténtalo de nuevo.",
           premStatusOn: "✓ Premium desbloqueado", premStatusOff: "Premium aún no está desbloqueado",
           premBuyText: "El Pase Premium llegará pronto a itch.io ($4.99 previstos). Cuando se abra la venta, escribe arriba el código de desbloqueo que se muestra allí.",
-          premBuyBtn: "Próximamente en itch.io →", premBuyNoteOn: "¿Ya lo compraste? Premium está activo en este dispositivo.",
+          premBuyBtn: "Próximamente en itch.io →", premNoteBtn: "También a la venta en note (¥500)", premBuyNoteOn: "¿Ya lo compraste? Premium está activo en este dispositivo.",
           premThemeTitle: "Tema visual", premThemeDefault: "Predeterminado", premThemeSunset: "Atardecer", premThemeOcean: "Océano", premThemeSakura: "Sakura",
           premThemeLocked: "Los temas se desbloquean con el Pase Premium.", premTag: "👑 Solo Premium", premUnlockPlay: "👑 Desbloquear con Premium", premBadge: "👑 Premium",
           restart: "↻ Reiniciar", close: "✕ Cerrar", scoreZero: "Puntos: 0",
@@ -1400,7 +1404,7 @@
           premSuccess: "🎉 高级版已解锁！", premFail: "解锁码不正确，请检查后重试。",
           premStatusOn: "✓ 高级版已解锁", premStatusOff: "高级版尚未解锁",
           premBuyText: "高级通行证即将在 itch.io 发售（$4.99，预计）。发售后，把页面上显示的解锁码填入上方输入框。",
-          premBuyBtn: "即将在 itch.io 发售 →", premBuyNoteOn: "已购买的用户：本设备上的高级版已激活。",
+          premBuyBtn: "即将在 itch.io 发售 →", premNoteBtn: "note 也有售（¥500）", premBuyNoteOn: "已购买的用户：本设备上的高级版已激活。",
           premThemeTitle: "外观主题", premThemeDefault: "默认", premThemeSunset: "夕阳", premThemeOcean: "深海", premThemeSakura: "樱花",
           premThemeLocked: "解锁高级版后可以选择主题。", premTag: "👑 高级限定", premUnlockPlay: "👑 用高级版解锁", premBadge: "👑 高级",
           restart: "↻ 重新开始", close: "✕ 关闭", scoreZero: "分数： 0",
@@ -1837,6 +1841,8 @@
         if (buyText) buyText.textContent = PREMIUM ? t.premBuyNoteOn : t.premBuyText;
         var buyBtn = $("#premiumBuyBtn");
         if (buyBtn) buyBtn.textContent = t.premBuyBtn;
+        var noteBtn = $("#premiumNoteBtn");
+        if (noteBtn) noteBtn.textContent = t.premNoteBtn;
         var lockNote = $("#premiumThemeLocked");
         if (lockNote) {
           lockNote.textContent = PREMIUM ? "" : t.premThemeLocked;
